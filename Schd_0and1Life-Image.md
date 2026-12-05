@@ -1,4 +1,4 @@
-# 0and1Life 자동 이미지 삽입 태스크 (v8.0 — 실행 본문)
+# 0and1Life 자동 이미지 삽입 태스크 (v8.1 — 실행 본문)
 
 > 📚 **이 파일은 매 실행마다 처음부터 끝까지 읽는 '실행 본문'이다.** 실측 사례, 舊 버전 이력, 드물게 쓰는 절차(설명컷 SVG/HF 제작, 리비전 복구, 헤더 B형 병합, Flow UI 장애 대응)는 `Schd_0and1Life-Image.부록.md`에 있다.
 > 부록은 **통째로 읽지 않는다.** 본문이 `→ 부록 §X`로 가리킬 때만 `grep -n "§X\|^#### X" 부록.md`로 줄 번호를 찾아 `sed -n 'a,bp'`로 그 절만 읽는다.
@@ -10,7 +10,7 @@
 - **셸 모드**(`device_bash` 있음) / **브리지 모드**(없음): 브리지 모드면 `device_list_dir`·`device_stage_files`·`device_commit_files`로 바꿔 수행한다 → 부록 §실행 환경 공통.
 - **브라우저**: Chrome(`mcp__claude-in-chrome__*`)을 쓴다. WP·Flow 로그인 세션이 Chrome에 있다. 탭은 새로 만들고, 끝나면 프리뷰 탭 1개만 남긴다.
 - **비용 0원**: 유료 모델·크레딧 차감 옵션·유료 생성 서비스(Higgsfield 등)는 쓰지 않는다.
-- **금지**: 발행·예약 전환, 제목 수정, 미디어·글 삭제(필요하면 보고만), 증빙 figure 수정, 자격증명 입력·로그인 폼 제출.
+- **금지**: 발행·예약 전환, 제목 수정, 미디어·글 삭제(필요하면 보고만), 증빙 figure 수정, 자격증명 입력·로그인 폼 제출, Flow(이미지·동영상)로 실존 캐릭터·로고·굿즈를 생성하는 것(§3-E).
 - **알림·보고는 한글**. 실행 시작 KST 시각(HH:MM)을 기억해 마지막 실행 기록에 쓴다.
 
 ### 0-1. 토큰 절약 규칙 (v8.0 신설 · 매 실행 적용)
@@ -32,7 +32,7 @@
 - **넣지 않는 위치**: 📌 요약 박스(`.o1-summary`) 앞·안, `✅ 오늘 할 일`(`.o1-todo`) 안, `p.o1-step`과 다음 H2 사이, `[ez-toc]`와 첫 `p.o1-step` 사이. **섹션의 굵은 답 문단 바로 뒤**에 넣는다.
 - **캡션은 한국어 한 줄**이다: `그림: … 직접 계산` / `{기관·브랜드} {자료명} · YYYY-MM-DD 확인` / `영상: {채널명} 공식 유튜브 · YYYY-MM-DD 확인`. 영어 `Captured`·`Source:`는 쓰지 않는다.
 
-## 2. 이미지 종류와 판정 순서 (v8.0 — '진짜처럼'의 핵심)
+## 2. 이미지 종류와 판정 순서 (v8.1 — '진짜처럼'의 핵심)
 
 > 독자가 사진을 '진짜'라고 느끼는 가장 확실한 방법은 **진짜를 쓰는 것**이다. AI 생성은 진짜를 구할 수 없을 때의 대체 수단이다.
 
@@ -40,14 +40,16 @@
 
 | 순서 | 종류 | 고르는 경우 | 절차 |
 |---|---|---|---|
+| ⓪ | **광고주 제공 소재** (`ad`) | 광고·협찬 글이고 `{CR}\blog\ad_assets\{slug}\` 폴더에 광고주가 준 이미지·영상이 있을 때 | STEP 3-E |
 | ① | **공식 실물 이미지** (`official`) | 글이 특정 제품·앱·서비스·매장·시설·기관을 다루고, 그 **실제 모습**이 독자 판단에 도움이 될 때 | STEP 3-A |
-| ② | **공식 유튜브 영상** (`video`) | 사용법·절차·현장처럼 **움직임으로 봐야 이해되는** 내용이고, 공식 채널 영상이 있을 때. 글당 1개, 이미지 장수와 별도 | STEP 3-B |
+| ② | **공식 유튜브 영상·공식 인스타그램 임베드** (`video`·`embed`) | 사용법·절차·현장처럼 **움직임이나 현장 실사로 봐야 이해되는** 내용이고, 공식 채널 게시물이 있을 때. 글당 1개, 이미지 장수와 별도 | STEP 3-B · 3-E |
 | ③ | **Claude 설명컷** (`still`/`motion`) | 차트·표에 **없는** 판단 기준(조건 분기)이나 체크리스트일 때 | STEP 3-C |
-| ④ | **Flow 촬영컷** (`photo`) | 위 셋이 없거나 맞지 않을 때. 장소·상황·분위기를 보여주는 자리 | STEP 3-D · 5 |
+| ④ | **Flow 촬영컷** (`photo`) | 위가 없거나 맞지 않을 때. 장소·상황·분위기를 보여주는 자리 | STEP 3-D · 5 |
 
-- **히어로**: 제품·앱 글이면 공식 제품·앱 대표 이미지(①)를 쓰고, 그 외 글은 Flow 촬영컷(④)을 쓴다. **UI 스크린샷과 글자가 많은 배너는 히어로로 쓰지 않는다**(제목 오버레이와 겹친다).
-- 공식 실물은 증빙(evidence)으로 분류되므로 넣으면 생성 장수가 자동으로 줄어든다. 총량 상한 3장은 그대로다.
-- 판정 결과를 `window._slotTypes = ['official']`처럼 삽입 순서대로 적는다(히어로는 따로 `window._heroType = 'photo' | 'official'`).
+- **캐릭터·브랜드 팝업 글**(제목·본문에 캐릭터명/브랜드명과 `팝업`·`팝업스토어`·`콜라보`·`굿즈`가 함께 나옴)은 **§3-E를 먼저 적용**한다. ③·④에서 캐릭터·로고·굿즈를 그리지 않는다.
+- **히어로**: 제품·앱 글이면 공식 제품·앱 대표 이미지(①)를 쓰고, 팝업 글이면 §3-E 히어로 규칙을 따르고, 그 외 글은 Flow 촬영컷(④)을 쓴다. **UI 스크린샷과 글자가 많은 배너는 히어로로 쓰지 않는다**(제목 오버레이와 겹친다).
+- 광고주 소재·공식 실물은 증빙(evidence)으로 분류되므로 넣으면 생성 장수가 자동으로 줄어든다. 총량 상한 3장은 그대로다.
+- 판정 결과를 `window._slotTypes = ['official']`처럼 삽입 순서대로 적는다(히어로는 따로 `window._heroType = 'photo' | 'official' | 'ad'`).
 
 ## STEP 1. 대상 찾기 (WP REST 1회)
 
@@ -273,6 +275,38 @@ document.body.appendChild(ov); 'overlay on'
 
 검수 항목: 손가락 개수·관절, 화면·간판의 가짜 글자, 물건 모양 왜곡, 한국 기물인지 여부. 둘 다 탈락이면 **'더 극적으로'가 아니라 '더 평범하게'** 고쳐 1회만 다시 만든다. 그래도 안 되면 그 슬롯은 비운다.
 
+### 3-E. 캐릭터·브랜드 팝업 글 (`ad`·`official`·`embed`) — v8.1 신설
+
+> 치이카와 같은 캐릭터 IP·브랜드 팝업스토어 글은 독자가 **"진짜 그 캐릭터, 그 현장"**을 보러 온다. 이 글들은 **실사(실제 현장·실제 굿즈 사진·공식 영상)**만 쓰고, AI로 캐릭터·로고를 다시 그리지 않는다.
+
+**출처 순서 (위에서부터 처음 있는 것)**
+
+| 순서 | 출처 | 절차 · 캡션 |
+|---|---|---|
+| ⓐ | **광고주 제공 소재** — `{CR}\blog\ad_assets\{slug}\` | 셸로 목록 확인 → 폭 1,000px 이상만 골라 webp(폭 1,100px)로 변환 → `evidence-{slug}-{n}.webp`로 업로드(6-1 리스너). 캡션 `{광고주} 제공 이미지` |
+| ⓑ | **공식 보도자료·공식 사이트 이미지** — IP 국내 라이선스사, 팝업 주최처(백화점·쇼핑몰 공식 뉴스룸·이벤트 페이지) | 3-A 절차 그대로. 캡션 `{주최처} 공식 안내 이미지 · YYYY-MM-DD 확인` |
+| ⓒ | **공식 인스타그램 게시물 임베드** — IP·주최처의 공식(인증 배지 또는 공식 사이트에서 링크된) 계정의 현장 사진·릴스 | 파일을 내려받지 않고 아래 임베드 마크업으로 넣는다. 글당 1개, 영상 슬롯으로 센다(유튜브와 합쳐 1개) |
+| ⓓ | **공식 유튜브 영상** | 3-B 그대로 |
+
+**지키는 것**
+- Flow(이미지·동영상)로 캐릭터·로고·굿즈를 **생성하지 않는다.** 공식 이미지를 Flow 참조로 올려 캐릭터·로고를 다시 만드는 것도 하지 않는다. 캐릭터·로고가 필요한 자리는 ⓐ~ⓓ 공식 실사를 출처와 함께 그대로 쓴다.
+- Flow 참조 이미지는 **공간·조명·색감·현장 분위기용으로만** 쓴다. 공식 현장 사진을 참조로 올릴 수 있지만, 프롬프트에 `no characters, no mascots, no logos, no branded merchandise`를 넣는다. 결과물에 캐릭터·로고·굿즈 형태가 보이면 채택하지 않는다(3-D ④ 원본 확대 검수에서 확인).
+- 개인 블로그·카페·개인 SNS 사진은 쓰지 않는다(작성자 허락 없음). 현장 실사가 필요하면 ⓒ 공식 계정 임베드를 쓴다.
+- 공식 이미지 안의 로고·캐릭터는 그대로 둔다. 크롭으로 자르거나 지우거나 고치지 않는다.
+- 캡션에 출처를 반드시 적는다.
+- 광고·협찬 글이면 본문 맨 위(요약 박스 앞)에 광고 표기가 있는지 확인한다. 없으면 STEP 8 "확인 필요"에 적는다. 이 루틴은 표기 문구를 직접 쓰지 않는다.
+- **히어로**: ⓐ·ⓑ 가운데 글자가 적은 현장·굿즈 사진을 쓴다(제목 오버레이와 겹치지 않게). 없으면 Flow 일반 장면을 쓴다.
+
+**인스타그램 임베드 마크업** (STEP 7-1 `type:'embed'`, `ig:'게시물 코드'`, `cap` — 7-1 조립 코드에 반영되어 있음)
+
+```html
+<figure class="ol-video" style="margin:20px 0">
+  <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/POST_CODE/" data-instgrm-version="14" style="max-width:540px;width:100%;margin:0 auto"></blockquote>
+  <script async src="https://www.instagram.com/embed.js"></script>
+  <figcaption style="font-size:13px;color:#777;margin-top:6px">사진·영상: {계정명} 공식 인스타그램 · YYYY-MM-DD 확인</figcaption>
+</figure>
+```
+
 ## STEP 4. 삽입 위치 확정
 
 - 위치는 **h2 개수가 아니라 문자 위치**로 정한다. 슬롯마다 "섹션 h2 → 그 뒤 첫 굵은 답 문단의 `</p>` 끝"을 삽입점으로 삼는다.
@@ -374,7 +408,7 @@ window.addEventListener('message', async e => {
 
 ## STEP 7. 삽입 · 교체 · 저장 (WP 탭 · 두 호출)
 
-**7-1. 조립 + 검증 (한 호출)** — `POST_ID`, `SLOTS`만 채운다. `SLOTS`는 삽입할 본문 슬롯 목록이다: `{n:'1', type:'photo'|'official'|'still'|'motion'|'video', h2:'섹션 제목 일부', cap:'캡션(사진은 빈 문자열)', vid:'유튜브 ID', vtitle:'영상 제목'}`.
+**7-1. 조립 + 검증 (한 호출)** — `POST_ID`, `SLOTS`만 채운다. `SLOTS`는 삽입할 본문 슬롯 목록이다: `{n:'1', type:'photo'|'official'|'still'|'motion'|'video'|'embed', h2:'섹션 제목 일부', cap:'캡션(사진은 빈 문자열)', vid:'유튜브 ID', vtitle:'영상 제목', ig:'인스타그램 게시물 코드'}`.
 
 ```javascript
 const POST_ID = 0, SLOTS = [{n: '1', type: 'photo', h2: '섹션 제목 일부', cap: ''}];
@@ -394,6 +428,7 @@ SLOTS.map((s, i) => [s, pts[i]]).sort((a, b) => b[1] - a[1]).forEach(([s, at]) =
   if (s.type === 'still' && mv[s.n]?.still) blk = '<figure style="margin:20px 0">\n    ' + imgH({...mv[s.n].still, alt: mv[s.n].alt}, true).replace('<img ', '<img width="1280" height="720" ') + capH(s.cap) + '\n  </figure>';
   if (s.type === 'motion' && mv[s.n]?.mp4) blk = '<figure class="ol-motion" style="margin:20px 0">\n    <video src="' + mv[s.n].mp4.url + '" poster="' + mv[s.n].poster.url + '" width="1280" height="720" autoplay muted loop playsinline preload="metadata" aria-label="' + mv[s.n].alt + '" style="width:100%;height:auto;display:block;border-radius:8px;"></video>' + capH(s.cap) + '\n  </figure>';
   if (s.type === 'video' && s.vid) blk = '<figure class="ol-video" style="margin:20px 0">\n    <div style="position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/' + s.vid + '?rel=0" title="' + s.vtitle + '" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>' + capH(s.cap) + '\n  </figure>';
+  if (s.type === 'embed' && s.ig) blk = '<figure class="ol-video" style="margin:20px 0">\n    <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/' + s.ig + '/" data-instgrm-version="14" style="max-width:540px;width:100%;margin:0 auto"></blockquote>\n    <script async src="https://www.instagram.com/embed.js"></script>' + capH(s.cap) + '\n  </figure>';
   if (!blk) return skipped.push(s.n + ':' + s.type);
   c = c.slice(0, at) + '\n  ' + blk + c.slice(at);
 });

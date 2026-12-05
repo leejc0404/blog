@@ -1,6 +1,6 @@
-# KoreaPlug 자동 이미지 삽입 태스크 (v8.0)
+# KoreaPlug 자동 이미지 삽입 태스크 (v8.1)
 
-> 버전 요약: **v8.0 (2026-11-28)** 실행본/참고본 분리(1,889줄 → 약 560줄) · STEP 1을 WP REST 우선으로(Notion 41만 자 조회 제거) · 사실감 강화(A 슬롯을 제품·음식까지 확대, Openverse 추가, Flow 결함 검수 7항목) · Flow 모델 목록 갱신(Pro / 2 Lite / 2.1)
+> 버전 요약: **v8.1 (2026-12-05)** 캐릭터·브랜드 글은 공식 이미지(실제 캐릭터·로고 포함)를 그대로 쓰고 Flow는 공식 이미지를 참고해 현장만 맞춤 — Flow로 캐릭터·로고 생성 금지(§3-7) · **v8.0 (2026-11-28)** 실행본/참고본 분리(1,889줄 → 약 560줄) · STEP 1을 WP REST 우선으로(Notion 41만 자 조회 제거) · 사실감 강화(A 슬롯을 제품·음식까지 확대, Openverse 추가, Flow 결함 검수 7항목) · Flow 모델 목록 갱신(Pro / 2 Lite / 2.1)
 > 이전 규칙의 근거·사고 기록·예시 프롬프트·舊 방식은 **`Schd_KoreaPlug-Image_ref.md`(v7.3 원문)** 에 있다. 매 실행마다 읽지 않는다. 본문에 `→ ref` 표시가 있는 곳만, 막혔을 때 `grep -n` 으로 그 절만 찾아 읽는다.
 
 > 🖥️ **실행 환경 공통** — 이 블록이 아래 경로·셸 전제보다 우선한다.
@@ -24,10 +24,12 @@
 
 - **제품·브랜드 음식이 피사체면 A가 의무다.** Flow는 그 제품을 본 적이 없어 그럴듯한 가짜를 만든다 (2026-11-28 #215: 스초생 실물 사진 채택 — 생성으로는 불가능했던 컷).
 - 히어로·대표이미지는 A 또는 B만. **Flow(B)는 글당 최대 2장**(히어로 포함). C는 글당 1장 기본, 최대 2장.
+- **(v8.1) 캐릭터·브랜드·IP가 주제인 글(팝업스토어, 캐릭터숍, 콜라보 행사 등)은 A·B·C보다 먼저 §3-7 공식 이미지를 찾는다.** 이 경우 히어로·대표이미지도 공식 이미지로 쓸 수 있다 (위 'A 또는 B만' 규칙의 예외).
 - **기본 배치**: 히어로 B · 슬롯1 B · 슬롯2 A · 슬롯3 C. A를 못 찾으면 슬롯2를 C(두 번째 모션) 또는 생략.
 
 **절대선 (어떤 경우에도)**
 - 💸 비용 0원. 크레딧 차감 서비스·유료 스톡·유료 MCP(Higgsfield 등) 금지.
+- 🏷 **(v8.1) 캐릭터·브랜드 글은 공식 이미지를 1순위로 쓴다** (§3-7). 주최사·공식 채널·보도자료 이미지는 실제 캐릭터·로고째 그대로 쓰고 `Image:` 출처를 붙인다. Flow에는 공식 이미지를 **참고용**으로 넣어 현장 모습만 맞추고, **결과물에 캐릭터·로고를 생성하지 않는다.** 출처 불명 사진은 금지.
 - 🔒 글 상태 불변: 모든 저장 POST에 `status: _origStatus` 동봉, 바뀌면 즉시 되돌리고 보고. 발행·예약 전환 금지. 제목 수정 금지.
 - 🧾 본문 읽기는 `context=edit` + `content.raw` 만. `rendered` 폴백 금지.
 - 🧷 증빙(`evidence-*`, `figure.evidence-capture`)은 이동·수정·삭제 금지.
@@ -293,6 +295,46 @@ out.join(' | ') + ' dup:' + (dup.join(',') || 'none')
 
 ---
 
+### 3-7. 캐릭터·브랜드 글의 공식 이미지 (v8.1 신설)
+
+> 신설 사유 (2026-12-05 사용자 지시): 캐릭터 팝업(#222 치이카와 등)은 독자가 **실제 캐릭터와 실제 현장**을 보고 싶어 하는 글이다. 캐릭터 없는 일반 인형 컷만으로는 글의 핵심이 전달되지 않는다. 실사는 **공식 이미지**를 기준으로 한다.
+
+**① 적용 대상**
+
+글의 주제가 특정 캐릭터·브랜드·IP인 경우 — 팝업스토어, 공식 캐릭터숍, 콜라보 행사, 굿즈 출시 등. 광고·협찬 확인 여부와 무관하게 적용한다 (공식 출처 이미지는 출처 표기 후 사용 가능 → ref §3-4 ①).
+
+**② 공식 이미지를 어디서 가져오나 (우선순위)**
+
+1. 주최사·운영사 공식 홈페이지·공식 SNS 게시물 (예: 대원미디어 @DAEWON_POPUP, 더현대서울 공식 채널)
+2. 주최사·권리자 보도자료(프레스킷) 사진
+3. 공공기관 공식 페이지(비짓서울 등)의 해당 장소 사진 — §3-5 라이선스 규칙 적용
+
+⛔ 개인 블로그·SNS 개인 계정·뉴스 사진·커뮤니티 후기 사진은 쓰지 않는다.
+
+**③ 사용 방법 — 두 갈래**
+
+| 용도 | 처리 |
+|---|---|
+| **본문·히어로에 그대로 사용** | 실제 캐릭터·로고·굿즈·현장 그대로. 16:10 크롭(1226×768)·WebP 변환만 허용, 캐릭터·로고를 자르거나 덮는 크롭 금지, 확대 보간 금지, 그레인 금지. 파일명 `koreaplug-official-{slug}-{n}.webp` (데코로 계산, 히어로는 `-hero.webp`). 업로드는 §3-5 ⑤ 스니펫에서 `name`·`CREDIT` 만 바꿔 쓴다. CORS가 막히면 이미지 직접 URL을 새 탭으로 열어 같은 출처에서 크롭한다 |
+| **Flow 참고 이미지로 사용** | Flow 입력바 `프롬프트 상자에 소재 추가`로 공식 이미지를 넣어 **매장 구조·벽색·조명·소품 배치·동선**을 실제와 맞춘다. 프롬프트에 `match the store layout, wall colours and fixtures of the reference photo` 를 넣고, 결과물은 **캐릭터·로고 없이** 만든다 — `the plush toys on the shelves are generic unbranded round plush toys, no characters from the reference, no logos` |
+
+ℹ️ Flow에 참고 이미지를 넣는 파일 전달 경로(WP 탭에서 받은 이미지를 Flow 파일 입력에 넣는 방법)는 첫 실행 때 실측해 이 절에 기록한다.
+
+**④ 금지**
+
+- ⛔ **Flow로 실제 캐릭터·로고를 생성하지 않는다** — 참고 이미지를 넣었어도 마찬가지다. 결과물이 권리자가 허락한 적 없는 2차 이미지가 되고, 형태가 틀린 캐릭터는 팬 독자에게 바로 들킨다
+- ⛔ 공식 이미지를 Flow로 변형·합성해 본문에 올리지 않는다 (공식 이미지는 원본 그대로, 생성 이미지는 캐릭터 없이 — 둘을 섞지 않는다)
+- 식별 가능한 일반인 얼굴이 크게 나온 공식 사진은 쓰지 않는다
+
+**⑤ 출처 표기·총량·보고**
+
+- figcaption은 `Image:` 로 시작한다 — `Image: {권리자/주최사}, {출처 채널}, checked YYYY-MM-DD`. STEP 7-1이 `koreaplug-official-` 파일에 `class="kp-official"` 을 붙이고 가드 `offCap` 이 캡션 수를 센다 — 두 수가 다르면 저장하지 않는다
+- 공식 이미지도 데코 총량(3장)과 증빙+데코 5장 상한 안에서 센다. Flow 글당 2장 상한(§0)은 그대로
+- STEP 8 보고에 이미지별로 ⓐ 출처 채널 URL ⓑ 권리자·주최사 ⓒ 확인일 ⓓ 용도(그대로 사용 / Flow 참고)를 남긴다
+- 광고·협찬 글인데 본문 첫 화면에 광고 표기(`Sponsored` 등, 공정위 추천·보증 심사지침)가 없으면 보고만 한다 (본문 텍스트는 고치지 않는다)
+
+---
+
 ## STEP 5. Flow 생성·채택·캡처 (B 슬롯만)
 
 ### 5-1. 설정 확인 (매 실행)
@@ -429,7 +471,7 @@ const by = (n, re) => window._uploadedIds.find(u => new RegExp('-' + n + re).tes
 const SLOT = n => { const cap = (window._caps || {})[n] ? '\n  <figcaption style="font-size:13px;color:#666;margin-top:6px">' + window._caps[n] + '</figcaption>' : '';
   const mp4 = by(n, '\\.mp4$'); if (mp4) { const p = by(n, '-poster\\.webp$');
     return '\n<figure class="kp-motion" style="margin:20px 0">\n  <video src="' + mp4.url + '"' + (p ? ' poster="' + p.url + '"' : '') + ' width="1226" height="768" autoplay muted loop playsinline preload="metadata" aria-label="' + mp4.alt + '" style="width:100%;height:auto;display:block;border-radius:8px;"></video>' + cap + '\n</figure>\n'; }
-  const u = by(n, '\\.webp$'); return u ? '\n<figure' + (/koreaplug-photo-/.test(u.tag) ? ' class="kp-photo"' : '') + ' style="margin:20px 0">\n  ' + IMG(u) + cap + '\n</figure>\n' : ''; };
+  const u = by(n, '\\.webp$'); return u ? '\n<figure' + (/koreaplug-photo-/.test(u.tag) ? ' class="kp-photo"' : /koreaplug-official-/.test(u.tag) ? ' class="kp-official"' : '') + ' style="margin:20px 0">\n  ' + IMG(u) + cap + '\n</figure>\n' : ''; };
 const h2 = [...c0.matchAll(/<h2[^>]*>/g)].map(x => x.index), pts = PLAN.map(([, k]) => h2[k]);
 let c = c0; for (let i = PLAN.length - 1; i >= 0; i--) c = c.slice(0, pts[i]) + SLOT(PLAN[i][0]) + c.slice(pts[i]);
 const hero = window._uploadedIds.find(u => /-hero\.webp$/.test(u.tag)), body = window._uploadedIds.filter(u => /-\d\.webp$/.test(u.tag) && !/poster/.test(u.tag));
@@ -442,12 +484,12 @@ const G = {evClass: C(c0, /evidence-capture/g) + '>' + C(c, /evidence-capture/g)
   fig: C(c, /<figure/g) + '/' + C(c, /<\/figure>/g), stock: C(c, /unsplash\.com|FEATURED_IMAGE/g), dupImg: (() => { const s = c.match(/src="[^"]*"/g) || []; return s.length - new Set(s).size; })(),
   noAlt: C(c, /<img(?![^>]*alt=)/g), video: C(c0, /<video/g) + '>' + C(c, /<video/g),
   vidAttr: (c.match(/<video[^>]*>/g) || []).filter(t => !/autoplay/.test(t) || !/muted/.test(t) || !/playsinline/.test(t) || !/poster=/.test(t)).length,
-  photoCap: C(c, /class="kp-photo"/g) + '/' + C(c, /<figcaption[^>]*>Photo:/g), noSrcset: kp.filter(t => !/srcset=/.test(t)).length,
+  photoCap: C(c, /class="kp-photo"/g) + '/' + C(c, /<figcaption[^>]*>Photo:/g), offCap: C(c, /class="kp-official"/g) + '/' + C(c, /<figcaption[^>]*>Image:/g), noSrcset: kp.filter(t => !/srcset=/.test(t)).length,
   noWH: kp.filter(t => !/width="/.test(t)).length, noLoad: kp.filter(t => !/loading="/.test(t)).length};
 'st:' + d.status + ' fm:' + d.featured_media + ' stock:' + n + ' pts:' + pts.map(p => Math.round(p / c0.length * 100) + '%') + ' srcsetN:' + Object.entries(window._srcset).map(([k, v]) => k + '=' + v.srcset.split(',').length) + '\n' + Object.entries(G).map(([k, v]) => k + ':' + v).join(' ')
 ```
 
-**저장 조건 (하나라도 어긋나면 저장 금지)**: `evClass`·`evName`·`h2`·`table` 좌우 같음 · `ezToc 0>0` · `fig` 짝 일치 · `stock 0` · `dupImg 0` · `noAlt 0` · `vidAttr 0` · `photoCap` 두 수 같음 · `noSrcset`·`noWH`·`noLoad` 0 · `srcsetN` 이미지마다 2 이상(mp4는 1이 정상 — 1이면 몇 초 뒤 재조회).
+**저장 조건 (하나라도 어긋나면 저장 금지)**: `evClass`·`evName`·`h2`·`table` 좌우 같음 · `ezToc 0>0` · `fig` 짝 일치 · `stock 0` · `dupImg 0` · `noAlt 0` · `vidAttr 0` · `photoCap`·`offCap` 각각 두 수 같음 · `noSrcset`·`noWH`·`noLoad` 0 · `srcsetN` 이미지마다 2 이상(mp4는 1이 정상 — 1이면 몇 초 뒤 재조회).
 
 ### 7-2. 저장 + 상태 복구 + 대표이미지 (1회)
 
