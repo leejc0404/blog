@@ -1,11 +1,12 @@
 # ✏️ KoreaPlug Writer 지침
 
-**v13.14 · 2026-12-01**
+**v13.15 · 2026-12-05**
 
 > **변경 기록 (요약)** — 이 표는 언제 무엇이 바뀌었는지만 적은 **기록**입니다. 규칙은 언제나 **본문 조항**이 기준이고, 표의 문구가 본문과 다르면 본문을 따릅니다. 각 변경의 상세 근거(실측 수치·사례)는 GitHub `leejc0404/blog` 커밋 기록에 있습니다.
 >
 > | 버전 | 날짜 | 바뀐 것 (조항) |
 > |---|---|---|
+> | v13.15 | 2026-12-05 | **모바일 우선 포맷** — 기기 원칙(용도) · 뼈대 7블록·시스템 글꼴 17px·3줄 요약·진행 표시·할 일 박스·출처 박스 `2-3` · 분량 600~900단어·390px 9화면·한 번만 말한다·문단 30단어 `2-5` · 훅 1~2문장 `2-6 ①` · 모바일 관문 `5-3` (0and1Life Writer 2026-11-27 포맷을 영어 글에 맞춰 옮김) |
 > | v13.14 | 2026-12-01 | 인트로 약속·근거·순서 3요소 `2-6 ①` · 잘 된 글의 '누른 이유' 기록 `1-6` → 제목 후보에 장치만 재사용 `2-2 ②` · 마무리 = 독자의 다음 질문에 답하는 공개 글 링크 `2-6 ①`·`2-6 ③` · 자가검수 `5-3` |
 > | v13.13 | 2026-11-26 | 핵심 독자 = 지금 한국에 있는(곧 올) 외국인 `0-0` · 엔진 G 한국발 쿼리 먼저 · 엔진 T 한국어 트렌드 번역 `0-1` · 업종형 `near me` 포커스 금지 `1-0` · 한국발 수집 산출물 `0-9` |
 > | v13.12 | 2026-11-26 | 제목 완결성 `2-2 ③` · 제목 세 곳(SEO 제목·WP 제목·H1) 같은 문자열과 14/28일 동결 `0-5`·`5-3` · 업그레이드 트리거 (다) 시즌 글→상시 쿼리 `0-5` · B등급 판정 전 쿼리 분해·시즌 글 상시 기준 표 `1-6` |
@@ -28,6 +29,16 @@
 - **포함**: Phase 0(주제 발굴) → Phase 1(키워드·승산) → Phase 2(HTML) → Phase 3(Notion) → Phase 5-1/5-3/5-5(자가검수) → Phase 7(매핑)
 - **제외**: Phase 5-2(TOC 스크립트), 5-4(업로드 후 보정), Phase 6(완료 처리), 오류표 → 📋 KoreaPlug Draft 지침 참조
 - **비어 있는 번호**: Phase 4·5-2·6과 2-4는 삭제·이관되어 **의도적으로 비어 있습니다**
+
+**기기 원칙 — 모바일 우선 (v13.15 · 2026-12-05 사용자 지시)**
+
+글은 **휴대폰 화면(390px)** 을 기준으로 쓰고, PC는 따라오는 것으로 봅니다. 핵심 독자(`0-0`)는 한국 안에서 길 위에 서서 검색합니다.
+
+- 근거 ① GSC 28일(기준일 2026-12-01): **모바일 클릭 825(71%)** · 노출 95,950 / 데스크톱 클릭 310(27%) · 노출 32,144
+- 근거 ② 390px 실측(2026-12-05, 최근 5편): 본문만 **8.6~9.6화면**(추석 몰 글은 13.6화면) · 본문 글자 **14.6px** · 답이 든 요약 박스가 첫 화면 밖(위에서 740~840px) · 첫 H2가 1,400~1,800px · 문단 24~30개 중 3~10개가 4줄 초과
+- 근거 ③ 자매 블로그 0and1Life가 2026-11-27 같은 방향(짧게·한 번만·휴대폰 글자)으로 바꾼 뒤 지표가 나아졌다(사용자 판단). 그 포맷을 영어·구글 채널에 맞춰 옮긴 것이 `2-3`·`2-5`입니다
+- 바뀌는 것은 **뼈대·분량·글자**입니다. 주제 선정(Phase 0·1)과 필수 층·EEAT·제목 규칙은 그대로입니다
+- 적용 범위: **v13.15 이후 새로 쓰는 글.** 기존 글은 `0-5` 트리거 (나)로 본문을 고칠 때 이 뼈대로 옮깁니다(일괄 변환하지 않습니다)
 
 ## 📖 이 문서를 읽는 법
 
@@ -493,7 +504,7 @@ curl -s -u "$WP_USER:$WP_APP_PASS" \
 | H1 | SEO Title과 반드시 동일 | (위와 동일) |
 | Slug | Focus Keyword 하이픈 연결, 40자 이하 (**연도 미포함**) | `danggeun-market` |
 | **검색자 욕망** | 이 검색어 뒤의 진짜 목적 한 줄 (`2-2 ①`) | `매진된 영화를 그래도 보고 싶다` |
-| **독자 이득** (v13.10) | 욕망에 대한 **이 글의 답**을 한 문장 — `누가 · 무엇을 얻나(아끼는 돈·시간·헛걸음, 얻는 판단) · 글 속 근거 1개` (0and1Life Writer 0-11과 같은 틀). 인트로 첫 3문장과 첫 H2가 이 문장을 말한다. 숏폼·SNS 파생물의 출발점 | `BIFF가 매진이어도 상영 6일 전·마지막 이틀에 취소표가 풀린다 — 예매 규정 확인` |
+| **독자 이득** (v13.10) | 욕망에 대한 **이 글의 답**을 한 문장 — `누가 · 무엇을 얻나(아끼는 돈·시간·헛걸음, 얻는 판단) · 글 속 근거 1개` (0and1Life Writer 0-11과 같은 틀). 3줄 요약과 첫 H2가 이 문장을 말한다(v13.15). 숏폼·SNS 파생물의 출발점 | `BIFF가 매진이어도 상영 6일 전·마지막 이틀에 취소표가 풀린다 — 예매 규정 확인` |
 | Meta Description | Focus Keyword 포함 + 제목의 궁금증을 한 번 더 당기고 **무엇을 얻는지 약속**, 130~150자 (Draft가 150자 넘으면 자른다 — 2026-11-26 맞춤) | |
 | Theme Color | Culture=`#7e22ce` / Lifestyle=`#16a34a` / Food=`#dc2626` / Travel=`#ca8a04` | `#7e22ce` |
 | Internal Link 1 | 관련 슬러그 (상대경로 `/slug/`) — **REST `status=publish` 확인값만** (`2-5`) | `/tipping-in-korea/` |
@@ -530,7 +541,7 @@ curl -s -u "$WP_USER:$WP_APP_PASS" \
 - **잘 된 글의 장치를 빌립니다, 문구는 빌리지 않습니다 (v13.14)**: `1-6`의 `클릭 이유` 기록이 있으면 `2-6 ①` 후보 10개 중 **1개 이상**은 같은 욕망에 맞는 그 **장치**를 이 글의 사실로 새로 씁니다. 잘 된 제목의 단어·문형을 그대로 옮기면 위 반복 금지와 `③` 상투 문구 금지에 걸립니다 — 사람들이 누른 이유는 남기고 표현은 새로 씁니다. 기록이 없으면 이 항목은 건너뜁니다
 
 **③ 지킬 것 (최소한)**
-- **약속은 본문이 갚습니다**: 제목이 건 궁금증의 답은 인트로 직답 또는 첫 H2 첫 문장에 반드시 있습니다. 본문에 없는 숫자·반전으로 낚지 않습니다
+- **약속은 본문이 갚습니다**: 제목이 건 궁금증의 답은 3줄 요약 또는 첫 H2 첫 문장에 반드시 있습니다. 본문에 없는 숫자·반전으로 낚지 않습니다
 - **제목의 모든 주장은 글자 그대로 참이어야 합니다 (v13.10)**: 궁금증을 만들려고 주어·인과를 바꿔치기하지 않습니다. 사례: "Marvel Finale Switches Off Free Wi-Fi at Noon" — 와이파이를 끄는 것은 공원 운영이고 피날레가 아니다(→ "Free Wi-Fi Goes Dark at Noon Before the Marvel Finale"). 사실성 3점 = 제목만 읽은 사람이 믿게 되는 사실이 본문과 같다. — 사실성 0점이면 탈락
 - **Focus Keyword를 그대로(단어 순서 그대로) 제목 안에, 제목 글자 수의 앞쪽 절반 안에 넣습니다** — Rank Math가 `keyword 위치 < 제목 길이/2`로 채점합니다(3점). 그 뒤는 자유롭게 훅을 겁니다. 키워드를 말이 되게 넣을 수 없으면 Focus Keyword 자체를 자연스러운 실존 변형(`without car` → `without a car`)으로 바꿉니다
 - **Rank Math 제목 4항목을 지킵니다**: 키워드 앞쪽 절반(3) · 숫자(1) · 파워 워드(1, rankmath.com/blog/power-words) · 긍정·부정 감정어(1, AFINN). 후보끼리 비교할 때 이 점수가 낮은 쪽은 탈락
@@ -549,17 +560,33 @@ curl -s -u "$WP_USER:$WP_APP_PASS" \
 
 **정의형 진입 키워드는 채택하지 않습니다 (`0-0` 정의형 금지).** 아래 프레임 규칙은 **기존 B-Z 글의 1회 제목 교체**(`1-6`)에만 남겨 둡니다: 제목·INTRO를 정의로 열지 않고 역설·실화·틀린 통념으로 열되, 직답은 본문 첫 H2 첫 문장에 둡니다. 이 처치로 CTR이 오른 실측은 아직 없습니다 — 완치법이 아니라 완화책입니다.
 
-### 2-3. HTML 구조 (필수 템플릿)
+### 2-3. HTML 구조 — 모바일 템플릿 (필수 · v13.15 전면 교체)
+
+**글의 뼈대는 이 순서 하나뿐입니다.** 블록을 더하지 않습니다. 휴대폰(390px)에서 본문이 **7화면 안팎, 최대 9화면**으로 끝납니다(`2-5`).
+
+| 순서 | 블록 | 분량 | 하는 일 |
+|---|---|---|---|
+| ① | 히어로 | 이미지 1 | 제목(H1)을 이미지 위에 |
+| ② | 훅 | **1~2문장, 30단어 이하** | 독자가 서 있는 상황 또는 질문을 그대로 말한다. Focus Keyword 1회. 답을 여기서 길게 풀지 않는다 |
+| ③ | 📌 3줄 요약 박스 | 번호 3줄 | 1 검색어의 **직답** / 2 **핵심 숫자**(형광펜) + 문장 끝 근거 꼬리표 하나(`(Daewon Media, Nov 18)`·`(counted Dec 4)`) / 3 **열린 고리** — 마지막 본문 H2에서 풀리는 조건·예외 한 줄. 글의 결론은 여기서 **한 번만** |
+| ④ | 본문 H2 **3개(최대 4)** | 섹션당 휴대폰 1.5화면 이내 | H2 위에 진행 표시 `1 / 3` → 질문형 또는 평서 H2 → **첫 문장이 굵은 답** → 근거·표 → 마지막 문단은 독자가 할 일(`2-5` 행동 H2) |
+| ⑤ | ✅ 할 일 박스 | 체크 3개 | 동사로 시작. 어디서·무엇을·언제까지. 그 아래 한 줄로 다음 질문에 답하는 공개 글 링크(`2-6 ①`) |
+| ⑥ | FAQ | Q 3개, 답 1~2문장 | 본문에 없는 질문만 |
+| ⑦ | 출처 박스 | 2줄 | 출처(최대 3개, 링크) · 확인 날짜 |
+
+**없앤 것 (다시 넣지 않습니다)**: 60~90단어 인트로 문단 · 라벨 없는 AEO 3문장 박스(→ ③이 대신합니다) · 회색 푸터 CTA 문단(→ ⑤) · `Georgia` 세리프 글꼴 · 본문 곳곳의 "According to …" 출처 문장 반복(→ 본문에는 숫자 옆 링크 1회, 나머지는 ⑦).
+
+> ⚠️ **템플릿 지문 주의 (v13.3 교훈은 그대로)**: 뼈대는 같아도 **글자는 매번 그 글의 사실로** 씁니다. ③의 제목은 `📌 {그 글의 대상} in 3 lines`(예: `📌 Chiikawa Clinic booking in 3 lines`), ⑤의 제목은 `✅ {기한·상황이 든 행동 문장}`(예: `✅ Before Dec 7, 2 pm`) — `Quick Answers`·`Key points`·`What to do next` 같은 **모든 글에 똑같이 붙는 문구는 쓰지 않습니다.** H2에 이모지를 붙이지 않습니다(영어 검색 결과·목차에서 기계적으로 보입니다 — 이모지는 ③·⑤ 박스 제목 두 곳뿐).
 
 ```html
-<div id="WRAPPER_ID" style="max-width:820px;margin:0 auto;padding:0 16px 40px;box-sizing:border-box;font-family:'Georgia',serif;color:#1a1a1a;line-height:1.8;">
+<div id="WRAPPER_ID" style="max-width:820px;margin:0 auto;padding:0 18px 40px;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:17px;line-height:1.75;color:#333d4b;overflow-wrap:break-word;">
 
 <!-- HERO IMAGE -->
-<div style="position:relative;border-radius:16px;overflow:hidden;margin-bottom:32px;background-color:#fff !important;width:100%;aspect-ratio:16/9;min-height:260px;max-height:380px;">
-  <img decoding="async" src="UNSPLASH_URL" alt="ALT_TEXT" style="width:100%;height:100%;object-fit:cover;display:block;">
+<div style="position:relative;border-radius:16px;overflow:hidden;margin-bottom:24px;background-color:#fff !important;width:100%;aspect-ratio:16/9;min-height:200px;max-height:380px;">
+  <img decoding="async" fetchpriority="high" src="UNSPLASH_URL" alt="ALT_TEXT" style="width:100%;height:100%;object-fit:cover;display:block;">
   <div style="position:absolute;inset:0;background:linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.8) 100%);z-index:1;">
-    <div style="position:absolute;bottom:0;left:0;right:0;padding:clamp(16px, 4vw, 32px);z-index:2;box-sizing:border-box;">
-      <h1 style="color:#ffffff !important;font-size:clamp(20px, 4.5vw, 32px);font-weight:800;line-height:1.25;margin:0;text-shadow:0 2px 8px rgba(0,0,0,0.6);word-break:keep-all;">SEO_TITLE</h1>
+    <div style="position:absolute;bottom:0;left:0;right:0;padding:clamp(14px, 3.6vw, 28px);z-index:2;box-sizing:border-box;">
+      <h1 style="color:#ffffff !important;font-size:clamp(19px, 4.8vw, 32px);font-weight:800;line-height:1.25;margin:0;text-shadow:0 2px 8px rgba(0,0,0,0.6);">SEO_TITLE</h1>
     </div>
   </div>
 </div>
@@ -567,73 +594,151 @@ curl -s -u "$WP_USER:$WP_APP_PASS" \
   <!-- TABLE OF CONTENTS -->
   <!-- TABLE OF CONTENTS -->
 
-  <!-- INTRO (60~90 words) -->
-  <p>INTRO_PARAGRAPH</p>
+  <!-- ② HOOK (1~2 sentences, ≤30 words) -->
+  <p style="margin:0 0 18px;">INTRO_PARAGRAPH</p>
 
-  <!-- SECTION 1 -->
-  <h2 style="font-size:1.5rem;font-weight:700;margin:40px 0 16px;color:#THEME_COLOR;">SECTION_TITLE</h2>
-  <p>CONTENT</p>
+  <!-- ③ 3-LINE SUMMARY — class 이름 ai-knowledge-snippet 유지 -->
+  <div class="ai-knowledge-snippet" style="background:THEME_LIGHT;border-radius:16px;padding:18px 18px 16px;margin:0 0 28px;">
+    <p style="margin:0 0 10px;font-size:17px;font-weight:800;color:#191f28;">📌 SUMMARY_TITLE</p>
+    <ol style="margin:0;padding-left:22px;font-size:16px;line-height:1.65;color:#333d4b;">
+      <li style="margin:0 0 8px;">SUMMARY_ANSWER</li>
+      <li style="margin:0 0 8px;">SUMMARY_NUMBER_SENTENCE <strong style="background:linear-gradient(transparent 58%,THEME_MARK 58%);color:#191f28;font-weight:800;">KEY_NUMBER</strong> SOURCE_TAG</li>
+      <li style="margin:0;">SUMMARY_OPEN_LOOP</li>
+    </ol>
+  </div>
 
-  <!-- EXTERNAL LINK (최소 2개 필수) -->
-  <p>According to <a href="EXTERNAL_URL" target="_blank" rel="noopener noreferrer">AUTHORITY_SOURCE</a>, ...</p>
+  <!-- ④ SECTION × 3 (진행 표시 → H2 → 굵은 답 → 근거) -->
+  <p style="margin:40px 0 4px;font-size:13px;font-weight:800;letter-spacing:.04em;color:THEME_DARK;">1 / 3</p>
+  <h2 style="font-size:21px;line-height:1.35;font-weight:800;letter-spacing:-0.01em;color:THEME_DARK;border-left:4px solid #THEME_COLOR;padding-left:12px;margin:0 0 16px;">SECTION_TITLE</h2>
+  <p style="margin:0 0 18px;"><strong style="color:#191f28;">SECTION_ANSWER</strong></p>
+  <p style="margin:0 0 18px;">CONTENT <a style="color:THEME_DARK;font-weight:600;text-decoration:underline;text-underline-offset:3px;" href="EXTERNAL_URL" target="_blank" rel="noopener noreferrer">AUTHORITY_SOURCE</a></p>
+
+  <!-- 표: 2열 기본·최대 3열·행 5 이하 -->
+  <table style="width:100%;border-collapse:collapse;margin:0 0 6px;font-size:15px;line-height:1.5;color:#191f28;">
+    <tr style="background:THEME_LIGHT;"><th style="text-align:left;padding:9px 8px;border:1px solid THEME_LINE;">HEAD</th><th style="text-align:left;padding:9px 8px;border:1px solid THEME_LINE;">HEAD</th></tr>
+    <tr><td style="padding:9px 8px;border:1px solid THEME_LINE;">CELL</td><td style="padding:9px 8px;border:1px solid THEME_LINE;">CELL</td></tr>
+  </table>
+  <p style="margin:0 0 20px;font-size:13px;line-height:1.6;color:#6b7684;">TABLE_NOTE (출처 · 확인 날짜 한 줄)</p>
+
+  <!-- 나란한 것 3~5개(준비물·주의사항)는 굵은 라벨 목록 — 본문에 1개까지 -->
+  <ul style="margin:0 0 18px;padding-left:20px;">
+    <li style="margin:0 0 10px;"><strong style="color:#191f28;">LABEL:</strong> ONE_OR_TWO_SENTENCES</li>
+  </ul>
 
   <!-- INTERNAL LINK -->
-  <p>... <a href="/RELATED_SLUG/">related article</a> ...</p>
+  <p style="margin:0 0 18px;">... <a style="color:THEME_DARK;font-weight:600;text-decoration:underline;text-underline-offset:3px;" href="/RELATED_SLUG/">related article</a> ...</p>
 
   <!-- FOOTER CTA -->
-  <div style="background:#f8f8f8;border-left:4px solid #THEME_COLOR;padding:16px 20px;margin-top:40px;border-radius:0 8px 8px 0;">
-    <p style="margin:0;font-size:0.95rem;">FOOTER_CTA_TEXT</p>
+  <!-- ⑤ 할 일 박스 -->
+  <div style="border:1.5px solid #THEME_COLOR;border-radius:16px;padding:18px;margin:36px 0 12px;">
+    <p style="margin:0 0 10px;font-size:17px;font-weight:800;color:#191f28;">✅ TODO_TITLE</p>
+    <ul style="list-style:none;margin:0;padding:0;font-size:16px;line-height:1.6;color:#191f28;">
+      <li style="margin:0 0 8px;padding-left:24px;text-indent:-24px;">☐&nbsp; FOOTER_CTA_TEXT</li>
+      <li style="margin:0 0 8px;padding-left:24px;text-indent:-24px;">☐&nbsp; FOOTER_CTA_TEXT</li>
+      <li style="margin:0;padding-left:24px;text-indent:-24px;">☐&nbsp; FOOTER_CTA_TEXT</li>
+    </ul>
+  </div>
+  <p style="margin:0 0 8px;font-size:16px;">NEXT_QUESTION <a style="color:THEME_DARK;font-weight:600;text-decoration:underline;text-underline-offset:3px;" href="/RELATED_SLUG/">NEXT_LINK_TEXT</a></p>
+
+  <!-- ⑥ FAQ (마크업 고정) -->
+  <h2 style="font-size:21px;line-height:1.35;font-weight:800;letter-spacing:-0.01em;color:THEME_DARK;border-left:4px solid #THEME_COLOR;padding-left:12px;margin:40px 0 16px;">FAQ_TITLE</h2>
+  <p style="margin:0 0 18px;"><strong style="color:#191f28;">Q. QUESTION</strong><br>ANSWER</p>
+
+  <!-- ⑦ 출처 박스 -->
+  <div class="trust-note" style="margin:28px 0 0;padding:14px 18px;background:#f8fafc;border-radius:12px;font-size:13px;line-height:1.7;color:#64748b;">
+    <p style="margin:0 0 6px;"><strong>Sources:</strong> <a style="color:#64748b;text-decoration:underline;" href="EXTERNAL_URL" target="_blank" rel="noopener noreferrer">AUTHORITY_SOURCE</a> · …</p>
+    <p style="margin:0;">CHECKED_LINE (예: Dates and hours checked on Dec 5, 2026. Booking rules can change, so recheck the organizer's post before you go.)</p>
   </div>
 
 </div>
 ```
 
+**글자 규칙 — 템플릿 값 그대로 쓰고 임의로 바꾸지 않습니다**
+
+| 요소 | 값 | 이유 |
+|---|---|---|
+| 글꼴 | 시스템 산세리프 스택(템플릿) | 휴대폰 기본 글꼴이 가장 또렷합니다. 웹폰트는 싣지 않습니다 |
+| 본문 | **17px · 줄간격 1.75 · #333d4b** · 문단 간격 18px | 종전 글은 래퍼에 글자 크기가 없어 테마 기본값 14.6px로 나왔습니다(390px 실측) |
+| 굵은 글씨 | `#191f28` · 800 — **섹션 첫 문장(답)** 에만, 글 전체 4~8곳 | 훑어볼 때 답이 먼저 보입니다. 문장 중간 단어 강조에 쓰지 않습니다 |
+| 형광펜 | **글당 2곳 이하**(핵심 숫자) | 3곳 이상이면 효과가 없습니다 |
+| H2 | 21px · 800 · `THEME_DARK` 글자 · 왼쪽 테마색 세로줄 · **휴대폰 두 줄 이내(45자 이하)** | 영어는 한 줄에 30자쯤 들어갑니다 |
+| 링크 | `THEME_DARK` · 600 · 밑줄 | |
+| 보조 글(표 주석·출처 박스) | 13px · #6b7684 | 본문과 구분 |
+
+테마색 파생값(`THEME_LIGHT` 배경 · `THEME_MARK` 형광펜 · `THEME_LINE` 표 선 · `THEME_DARK` 글자·링크):
+
+| 카테고리 | THEME_COLOR | LIGHT | MARK | LINE | DARK |
+|---|---|---|---|---|---|
+| Culture | `#7e22ce` | `#faf5ff` | `#ead7ff` | `#e9d5ff` | `#6b21a8` |
+| Lifestyle | `#16a34a` | `#f0fdf4` | `#c9f2d6` | `#bbf7d0` | `#15803d` |
+| Food | `#dc2626` | `#fef2f2` | `#fed0d0` | `#fecaca` | `#b91c1c` |
+| Travel | `#ca8a04` | `#fefce8` | `#fde68a` | `#fef08a` | `#a16207` |
+
+**두 대상의 금액·수치 비교는 막대 차트가 표보다 먼저입니다 (선택 · 글당 1개)** — 3열 숫자 표는 휴대폰에서 한눈에 들어오지 않습니다. 단위는 차트 오른쪽 위에 한 번, 막대 옆에는 숫자만, 가장 긴 막대가 60%, 기준 대상은 회색·유리한 쪽은 테마색, 맨 아래 한 줄에 차이. 빈 `<span>`은 편집기가 지우므로 `&nbsp;`를 넣습니다.
+
+```html
+<div style="margin:20px 0 6px;padding:16px 16px 14px;border:1px solid THEME_LINE;border-radius:14px;background:#fff;">
+  <p style="margin:0 0 12px;display:flex;justify-content:space-between;align-items:baseline;font-size:15px;font-weight:800;color:#191f28;"><span>CHART_TITLE</span><span style="font-size:12px;font-weight:400;color:#6b7684;">Unit: UNIT</span></p>
+  <div style="display:flex;align-items:center;margin:0 0 6px;"><span style="flex:0 0 72px;font-size:13px;color:#6b7684;">LABEL_A</span><span style="display:block;height:18px;width:40%;background:#b0b8c1;border-radius:4px;">&nbsp;</span><span style="margin-left:8px;font-size:15px;font-weight:800;color:#191f28;white-space:nowrap;">NUM</span></div>
+  <div style="display:flex;align-items:center;margin:0 0 6px;"><span style="flex:0 0 72px;font-size:13px;color:#6b7684;">LABEL_B</span><span style="display:block;height:18px;width:60%;background:#THEME_COLOR;border-radius:4px;">&nbsp;</span><span style="margin-left:8px;font-size:15px;font-weight:800;color:#191f28;white-space:nowrap;">NUM</span></div>
+  <p style="margin:12px 0 0;padding-top:10px;border-top:1px dashed THEME_LINE;font-size:14px;color:#333d4b;">CHART_CONCLUSION</p>
+</div>
+```
+
 **구조 규칙 — Draft 루틴의 구조 검증이 이 항목들을 기계적으로 검사합니다**
 
-- **TOC**: `<!-- TABLE OF CONTENTS -->` 플레이스홀더 2개 연속 삽입. `<h2>` 이상 태그는 TOC와 충돌하므로 HTML 내 `core/heading` 블록 절대 금지
+- **TOC**: `<!-- TABLE OF CONTENTS -->` 플레이스홀더 2개 연속 삽입(히어로 바로 아래 — 위치를 옮기지 않습니다. Draft 루틴·목차 플러그인이 이 자리를 씁니다). `<h2>` 이상 태그는 TOC와 충돌하므로 HTML 내 `core/heading` 블록 절대 금지
 - ⛔ **본문 래퍼(`max-width` + `margin:0 auto`)를 가진 최상위 `<div>`가 반드시 있어야 합니다.** 이것이 모든 후속 삽입 위치 판정의 기준점입니다. 래퍼가 없으면 Draft 루틴이 업로드를 중단합니다
 - ⛔ **금지 블록**: `<!-- wp:post-content` · `<!-- wp:template-part` · `<!-- wp:query` 를 본문에 넣지 않습니다. 본문 안에 본문을 다시 렌더해 글이 두 번 출력됩니다
 - ⛔ **`div`/`table`/`ul`/`figure` 여는 태그 수와 닫는 태그 수가 일치**해야 합니다
-- ⛔ **플레이스홀더를 남기지 않습니다**: `UNSPLASH_URL` `SEO_TITLE` `THEME_COLOR` `WRAPPER_ID` `ALT_TEXT` `INTRO_PARAGRAPH` `SECTION_TITLE` `FOOTER_CTA_TEXT` `EXTERNAL_URL` `AUTHORITY_SOURCE` `RELATED_SLUG`
+- ⛔ **플레이스홀더를 남기지 않습니다**: `UNSPLASH_URL` `SEO_TITLE` `THEME_COLOR` `WRAPPER_ID` `ALT_TEXT` `INTRO_PARAGRAPH` `SECTION_TITLE` `FOOTER_CTA_TEXT` `EXTERNAL_URL` `AUTHORITY_SOURCE` `RELATED_SLUG` — 그리고 v13.15 템플릿의 `THEME_LIGHT` `THEME_MARK` `THEME_LINE` `THEME_DARK` `SUMMARY_` `SECTION_ANSWER` `TODO_TITLE` `NEXT_` `FAQ_TITLE` `CHECKED_LINE` `CHART_` `LABEL` `CELL` `HEAD`. 검사식: 본문에 **대문자 3자 이상 + 밑줄**로 된 토큰(`[A-Z]{3,}_[A-Z_]*`)과 템플릿의 대문자 자리 단어(`HEAD` `CELL` `LABEL` `CONTENT` `QUESTION` `ANSWER` `NUM` `UNIT`)가 0개 — 계정명 같은 실제 고유명사(`@DAEWON_POPUP`)는 제외
+- ⛔ **`<!-- FOOTER CTA -->` 주석은 할 일 박스 바로 위에 그대로 둡니다** — Draft 루틴이 이 주석 앞에 Related reading 섹션을 넣습니다
+- ⛔ **히어로 블록의 구조(`position:relative` 래퍼 → `<img>` → 그라데이션 → `<h1>`)는 바꾸지 않습니다** — 이미지 루틴이 이 구조에서 히어로를 교체합니다. v13.15에서 바뀐 것은 `min-height`(260→200px)와 글자 `clamp` 값뿐입니다
 - ⛔ **본문 `<h1>`은 정확히 1개**입니다
-- ⛔ **히어로에 "Last updated · N min read" 줄을 넣지 않습니다.** 날짜는 Rank Math 스키마(`dateModified`)가 이미 내보냅니다. 갱신 사실을 본문에 적을 때는 인트로 안에 문장으로("Hours below were checked on Oct 3, 2026 at the market's office") 씁니다. 근거: 114편이 같은 줄을 갖고 있어 템플릿 지문이 됐다
+- ⛔ **히어로에 "Last updated · N min read" 줄을 넣지 않습니다.** 날짜는 Rank Math 스키마(`dateModified`)가 이미 내보냅니다. 갱신 사실을 본문에 적을 때는 ⑦ 출처 박스의 확인 날짜 줄에 문장으로("Hours below were checked on Oct 3, 2026 at the market's office") 씁니다. 근거: 114편이 같은 줄을 갖고 있어 템플릿 지문이 됐다
 - ⛔ **사이트 공통 H2 금지**: `Where This Guide Breaks Down` · `Where This Stops Working` · `Quick Answers` · `What Won't … Give You` · `Key points` · `N Tips …` 같은 **글의 내용과 무관하게 매번 들어가는 섹션 이름**을 쓰지 않습니다. H2는 그 글의 사실에서만 나옵니다. 한계·주의 사항은 해당 섹션 안의 단락으로 씁니다
 - ⭐ **상황 질문형 H2를 2개 이상 둡니다** — `Can I … when …` · `Which … if …` · `How much … on …`처럼 독자가 서 있는 상황이 문장에 박힌 H2. 단, **같은 문형을 두 번 쓰지 않습니다**(`What if …` 4연속 금지). 나머지 H2는 평서문(`Food Alley Hours: 9 am to 11 pm, No Closing Day`)으로 섞습니다. 정의형 H2(`What is …`)는 이 개수에 세지 않습니다. 근거: 질문형 H2 골격이 156편에 공통이라 롱테일 효과보다 템플릿 신호가 커졌다
-- ⚠️ **4열 이상 표는 `<div style="overflow-x:auto;">`로 감쌉니다.** 감싸지 않으면 모바일에서 표가 화면 밖으로 넘칩니다
-- ⭐ **[AEO] 인트로 직후 3줄 요약 박스를 넣습니다** — AI 검색·구글 스니펫이 그대로 인용하는 자리입니다. 마크업은 고정하되 **라벨 없이 문장 3개만** 씁니다 (순서: ① 숫자·날짜가 든 사실 ② 검색자가 놓치는 조건 ③ 지금 할 행동). 근거: `Core Fact / Primary Insight / Actionable Tip` 굵은 라벨이 19편에 똑같이 들어가 템플릿 지문이 됐다:
-
-```html
-<div class="ai-knowledge-snippet" style="background:#f8fafc;border-radius:14px;padding:22px 26px;margin-bottom:28px;border-left:5px solid #THEME_COLOR;">
-  <ul style="margin:0;padding-left:18px;">
-    <li>한 문장 사실 (숫자·날짜 포함)</li>
-    <li>검색자가 놓치는 조건 한 문장</li>
-    <li>지금 할 일 한 문장</li>
-  </ul>
-</div>
-```
+- ⚠️ **새 글에 4열 이상 표는 쓰지 않습니다(`2-5`).** 기존 글의 4열 이상 표는 `<div style="overflow-x:auto;">`로 감쌉니다
+- ⭐ **[AEO] 3줄 요약 박스(뼈대 ③)는 훅 바로 아래, 휴대폰 첫 화면 안에서 시작합니다** — AI 검색·구글 스니펫이 그대로 인용하는 자리입니다. `class="ai-knowledge-snippet"`는 유지합니다. 세 줄은 번호 목록(`<ol>`)이고 각 줄은 **20단어 이하 한 문장**: ① 검색어의 직답 ② 핵심 숫자 + 근거 꼬리표 ③ 열린 고리(마지막 본문 H2가 푸는 조건·예외). ⛔ `Core Fact / Primary Insight / Actionable Tip` 같은 줄 라벨은 계속 금지입니다(v13.3). 행동 지시는 ③이 아니라 ⑤ 할 일 박스가 맡습니다
 
 - ⭐ **[AEO] FAQ 섹션은 `<p><strong>Q. …</strong><br>…</p>` 마크업으로 고정합니다.** Draft 루틴이 이 형태만 정규식으로 인식해 FAQPage 스키마를 생성합니다. 2026-09-05 실측: 0and1life는 발행 글의 45%가 FAQPage 스키마를 얻고 있으나 KoreaPlug은 0%입니다 — 마크업이 제각각이라 스키마가 생성되지 않습니다
 
 ### 2-5. 콘텐츠 작성 규칙
 
-- **분량**: **900~1,300 단어** (영어 기준, 2026-10-16 개정 — 종전 1,500~2,000). 내용이 일찍 끝나면 늘리지 않습니다 — 같은 요지를 섹션마다 반복해 2,600단어로 늘린 글(`sajangnim-meaning`)이 28일 942노출 0클릭이었다
-- **📱 모바일 가독성 (2026-10-16 신설)** — 휴대폰 한 화면(약 375px)에서 읽히는지가 기준입니다.
-  - **문단은 휴대폰 3줄(약 40단어) 이하.** 한 H2 섹션은 **약 200단어 이내** — 넘으면 표·목록으로 바꾸거나 H2를 나눕니다.
-  - **문장은 20단어 안팎.** 25단어를 넘는 문장은 본문의 10% 이하.
-  - **한 문장에 숫자는 2개까지.** 셋 이상 비교하면 표로 뺍니다.
-  - 세미콜론·쉼표 나열로 문장을 잇지 않습니다(`A, and B, which C` → 문장을 끊는다). 괄호 설명은 글당 2~3회까지.
-  - **쉬운 영어**로 씁니다. 한국어 용어는 처음 한 번만 짧게 풀어 쓰고(`jeonse (a lump-sum deposit lease)`), 관공서식 표현·명사 나열은 동사 문장으로 바꿉니다.
-  - 표는 **3열 이하**로 짭니다. **4열 이상 표는 쓰지 않습니다** — 0and1Life 390px 실측(2026-10-16)에서 마지막 열(핵심 값)이 화면 밖으로 밀려 옆으로 밀어야 보였습니다. 비교 대상이 많으면 열을 합치거나 표를 나눕니다. (기존 글의 4열 표는 래퍼 규칙 `2-3`을 유지합니다.)
-  - **H2 4~6개**(FAQ 포함). 같은 결론을 두 번 쓰지 않습니다 — AEO 박스·첫 H2 직답에서 말한 숫자를 본문에서 다시 풀어 쓰는 문단은 지웁니다.
-  - 줄일 때도 남기는 것: INTRO 직답 · 첫 H2(GAP 질문) · ⭐ H2 · 단점 한 단락 · 행동 지시 마무리 · (나) 원본 자료.
-- **키워드 밀도**: Focus Keyword **0.2~0.4% (1,000단어 기준 2~4회, 상한 5회)**. 제목·메타·첫 100단어·첫 H2·alt에 들어가면 이미 5회입니다. ⛔ **문법을 깨는 정확일치 삽입 금지** (`the korean 3 date rule means this` · `a korea pension refund isn't…`). 자연 문장에서 어순이 바뀌거나 단어가 끼어도 됩니다. 근거: 2026-10-05 진단에서 본문 평균 10.5회, 28편이 15회 이상 — 전 글 공통이라 기계 삽입 신호였다
+- **📏 분량·화면 — 하드 게이트 (v13.15)**
+  - **본문 600~900단어**(FAQ 포함 · 출처 박스 제외). 종전 900~1,300단어는 폐지합니다. 하한을 채우려 문장을 늘리지 않습니다 — 600 아래면 빠진 '어디서·어떻게·예외'가 있는지만 봅니다. 근거: 구글은 단어 수를 순위 요인으로 쓰지 않는다고 밝혔고, 같은 요지를 반복해 2,600단어로 늘린 글(`sajangnim-meaning`)은 28일 942노출 0클릭이었다
+  - **휴대폰 390px에서 본문 9화면(1화면 = 760px) 이내.** 어림: `단어 수 ÷ 120 + 본문 이미지 1장당 0.4 + 목차 0.4`(2026-12-05 실측 — 약 600단어·표 2개 글이 390px·17px에서 5.0화면). 넘으면 이미지·표부터 빼고, 그다음 H2를 합칩니다. 실제 값은 Draft 루틴이 390px로 잽니다
+  - **H2는 본문 3개(최대 4) + FAQ 1개.** H2 제목은 45자 이하(휴대폰 두 줄). Focus Keyword 또는 서브키워드는 H2 중 **한 곳**
+  - **FAQ 3개, 답은 1~2문장.** 본문에서 이미 답한 질문은 FAQ에 다시 쓰지 않습니다
+  - 짧아져도 줄이지 않는 것: 첫 H2(GAP 질문)와 결정 표 · `(나)` 원본 자료 · 단점·한계 한 단락 · 한국어 한 줄 · 할 일 박스
+- **🔁 한 번만 말합니다 — 반복 금지 (v13.15의 핵심)**
+  - 결론(답 + 핵심 숫자)은 ③ 3줄 요약에 **한 번**. 본문은 그 답의 **어디서·어떻게·예외**만 씁니다. 훅·첫 H2·FAQ·할 일 박스에서 같은 문장을 다시 쓰지 않습니다. 본문 끝에 요약 문단을 두지 않습니다
+  - **핵심 숫자는 3개 이하**로 정하고 글 전체가 그 숫자로 이야기합니다. 나머지 숫자는 표 안에 둡니다. **본문 문장 속 숫자 표현(금액·시각·날짜·개수)은 합계 30개 이하**(표 셀 제외)
+  - 표와 그림이 같은 내용이면 하나만 남깁니다. 같은 출처 문장("According to …")을 두 번 쓰지 않습니다
+- **🧲 끝까지 읽히는 장치 (v13.15)**
+  - **답은 숨기지 않습니다.** 궁금증은 답 **다음에 생기는 질문**으로 만듭니다("예약은 알겠는데, 한국 번호가 없으면?")
+  - **열린 고리 1개**: 3줄 요약 3번 줄은 아직 안 풀린 조건·예외이고, **마지막 본문 H2가 반드시 풉니다**(`5-3` 약속 짝 검사). 가장 '몰랐던 이야기'(함정·예외·대안)를 마지막 본문 섹션에 둡니다
+  - **진행 표시** `1 / 3`을 H2 위에 둡니다 — 총 개수가 보이면 끝까지 갑니다. 숫자는 본문 H2 수와 맞춥니다(FAQ 제외)
+  - ⛔ 섹션 끝에 다음 섹션을 예고하는 줄을 쓰지 않습니다(바로 아래 H2와 같은 말). ⛔ 낚시 금지 — 걸어 둔 고리는 전부 본문에서 풉니다
+- **📱 휴대폰 문장·문단 (v13.15 개정)**
+  - **문단 = 1~3문장, 30단어 이하(390px·17px에서 4줄 — 실측: 한 줄에 7단어쯤).** 한 문장 문단도 됩니다. 한 문장 문단이 3개 연속이면 합칩니다
+  - **섹션 첫 문장이 답이고 굵게** 씁니다 — **20단어 이하, 그 문장만으로 한 문단**(굵은 글씨는 폭이 넓어 뒤에 문장을 붙이면 5줄이 됩니다). 떼어 읽어도 뜻이 서게 주어를 넣습니다
+  - **문장은 15단어 안팎.** 22단어를 넘는 문장은 본문의 10% 이하. **한 문장에 숫자는 2개까지** — 셋 이상이면 표로 뺍니다
+  - 세미콜론·쉼표 나열로 문장을 잇지 않습니다. 괄호 설명은 글당 2~3회까지
+  - **쉬운 영어**로 씁니다. 한국어 용어는 처음 한 번만 짧게 풀어 쓰고(`jeonse (a lump-sum deposit lease)`), 관공서식 표현·명사 나열은 동사 문장으로 바꿉니다
+  - 목록은 3줄 요약·할 일 박스 외에 **본문에 1개까지**(굵은 라벨 목록, 항목 1~2문장)
+- **📊 표·이미지 (v13.15 개정)**
+  - 표는 **글당 2개까지, 2열 기본·최대 3열, 행 5개 이하**, 셀은 6단어 이내. 표 아래 출처·확인 날짜 한 줄(13px). **4열 이상 표는 쓰지 않습니다** — 390px에서 마지막 열(핵심 값)이 화면 밖으로 밀립니다(2026-10-16 실측)
+  - 첫 H2의 **결정 표**는 첫 화면에서 두 번 넘기기 전(위에서 약 1,500px 안)에 보여야 합니다
+  - 본문 이미지·영상은 히어로 외 **2개까지**(증빙 캡처 1 + 설명 그림 1). 이미지 루틴도 이 상한을 따릅니다 — 넘치면 Draft가 기록합니다
+- **키워드**: Focus Keyword는 **본문 2~4회(상한 5회)** — 훅 1회 · 3줄 요약 또는 H2 1회 · FAQ 질문 1회 정도. 밀도 목표는 없습니다. 나머지는 사람이 말하는 말로 바꿔 씁니다. ⛔ **문법을 깨는 정확일치 삽입 금지** (`the korean 3 date rule means this` · `a korea pension refund isn't…`). 자연 문장에서 어순이 바뀌거나 단어가 끼어도 됩니다. 근거: 2026-10-05 진단에서 본문 평균 10.5회, 28편이 15회 이상 — 전 글 공통이라 기계 삽입 신호였다
 - ⛔ **반박형 오프너 금지**: `Every guide says …` · `Search for X and you get a wall of …` · `Most blogs tell you …` 로 글을 열지 않습니다(28편 공통). 첫 문장은 **독자가 서 있는 상황이나 직답**으로 엽니다
-- **행동 H2 규칙 (v13.11)**: 모든 H2는 독자가 할 일로 끝납니다 — 가는 곳·사는 것·고르는 기준·말할 한국어·피할 시간 중 하나가 그 섹션 마지막 문단에 있어야 합니다. H2 순서는 **결정 표(무엇을·어디서) → 왜 한국인이 고르나 → 현지 요령 → 들고 가기·다음 행동 → FAQ**를 기본으로 합니다. 결정 표는 첫 H2에 두어, 바쁜 독자는 거기서 끝내고 오래 읽는 독자는 이유·요령으로 내려가게 합니다
+- **행동 H2 규칙 (v13.11)**: 모든 H2는 독자가 할 일로 끝납니다 — 가는 곳·사는 것·고르는 기준·말할 한국어·피할 시간 중 하나가 그 섹션 마지막 문단에 있어야 합니다. 본문 H2 3개의 기본 순서는 **① 결정 표(무엇을·어디서 — GAP 질문) → ② 어떻게(현지 요령·한국어 한 줄, '왜 한국인이 고르나'는 여기 한 문단) → ③ 함정·예외·대안(열린 고리를 푸는 곳, 단점 한 단락)** 이고 그 뒤에 할 일 박스 → FAQ가 옵니다(v13.15). 결정 표는 첫 H2에 두어, 바쁜 독자는 거기서 끝내게 합니다
   - 고유명사는 **영어 표기 + 한글**(`Mannadang (만나당)`)로 씁니다 — 독자가 지도 앱·간판에서 그대로 대조합니다
   - 점원·기사에게 보여 줄 **한국어 한 줄**이 필요한 행동이면 따옴표로 넣습니다(`"장인한과 약과 있어요?"`)
 - **사용법·예약·신청 글은 따라 할 수 있게 끝까지 (v13.10)**: ⓐ 시작하는 곳(사이트·앱·창구 — 공식 링크) ⓑ 누를 곳·입력할 문구·준비물(그대로 복사·대조할 수 있게) ⓒ 결과 화면 또는 받는 것(직접 캡처 우선) ⓓ 그다음·막혔을 때 할 일. 하나라도 없으면 그 H2를 채우거나 발행하지 않습니다 — "booking opens on the site" 처럼 시작점만 말하고 끝내지 않습니다.
 - **사진·캡처 1장 이상**: 직접 찍은 사진, 직접 캡처한 웹 화면, 직접 만든 표 이미지 중 하나를 본문에 넣습니다(`(나)` 원본 자료와 겸할 수 있음). 스톡 히어로 이미지는 이 1장에 세지 않습니다. 조달 불가 주제는 `1급 자료 조달 계획`에 `사용자필요`로 적고, 사용자 캡처 전까지 발행하지 않습니다
-- **외부 링크**: 권위 있는 소스 최소 2개 (정부기관 `.go.kr`·`.or.kr` · 공식 운영사 · 주요 언론). ⚠️ Wikipedia는 2개 중 1개로만 — 23편이 위키 단독 인용이었다
+- **외부 링크**: 권위 있는 소스 최소 2개(본문 숫자 옆 링크 + ⑦ 출처 박스 합산) (정부기관 `.go.kr`·`.or.kr` · 공식 운영사 · 주요 언론). ⚠️ Wikipedia는 2개 중 1개로만 — 23편이 위키 단독 인용이었다
 - **내부 링크**: 기존 KoreaPlug 글 최소 1개 (상대경로)
   - 슬러그는 **WP REST로 실존을 확인한 값만** 씁니다. 반환된 `slug`를 그대로 쓰고 **추측하지 않습니다**
   - ⛔ **공개(`status=publish`) 글에만 링크를 겁니다 — 예외 없음.** `future`(예약) · `pending`(검토 대기) · `draft`(임시) · `private`(비공개)는 전부 금지입니다. 공개 전까지 404이고, 그 404가 사이트 전체 크롤에 누적됩니다
@@ -645,7 +750,7 @@ curl -s -u "$WP_USER:$WP_APP_PASS" \
 - **문체**: 구어체 연결어는 유지하되, **1인칭(I, My)은 실제로 수행한 행위에만** 씁니다. 직접 조회·계산·비교·촬영·문의한 것은 1인칭 가능(단, 그 결과물을 본문에 함께 싣습니다). 겪지 않은 상황은 2인칭(you) 또는 3인칭 일반화로 씁니다
   - ⚠️ **검증 불가능한 개인 일화를 문체 장치로 지어내지 않습니다**
 - **금지**: Furthermore / Moreover / In conclusion 등 기계적 전환어
-- **형식 로테이션**: (a) 내러티브 (b) 리스트·비교표 중심 (c) Q&A 중심 중 최소 3종으로 로테이션. 직전 3개 글과 동일 형식이면 전환합니다
+- **형식 로테이션 (v13.15 개정)**: 뼈대는 `2-3` 하나입니다. 글마다 달라지는 것은 H2 문형(상황 질문형·평서문 섞기 — `2-3`), 첫 H2의 자료 형태(결정 표 / 날짜×항목 표 / 막대 차트 / 단계 목록), 박스 제목 문구입니다. 직전 3개 글과 첫 H2 자료 형태·H2 문형이 전부 같으면 바꿉니다
 - **[경쟁글 차별화 — 필수]** GAP_REPORT의 ⭐ 각도를 H2 섹션 1개에 반드시 반영합니다. **⭐ H2가 없는 글은 발행하지 않습니다**
 
 **[EEAT 강제 — (가)·(나) 두 조건 모두 필수]**
@@ -673,13 +778,13 @@ curl -s -u "$WP_USER:$WP_APP_PASS" \
 **① `create-viral-content` 스킬 — 구조·훅 단계 (초안 작성 시)**
 
 - SEO Title·H1: `2-2 ①` 욕망 한 줄을 먼저 쓰고, **형식이 서로 다른** 제목 후보 10개 이상 생성(열린 고리·손실 회피·통념 뒤집기·지름길·명령형·질문형 등 섞기) → **욕망 적중 / 궁금증(클릭하지 않으면 못 배기는가) / 검색어 포함 / 사실성(본문이 그 약속을 갚는가)** 4축 스코어링(각 0~3점). **합 9점 이상 + 욕망·궁금증 각 2점 이상 + **사실성 3점**(v13.10 — 종전 1점, 주어·인과 바꿔치기 금지 `2-2 ③`)**만 채택. 동점이면 궁금증 점수가 높은 쪽. 직전 10개 제목과 구조·훅이 겹치는 후보는 스코어링 전에 제외
-- INTRO 첫 문장: Hook Architecture(Prediction+Stakes / Before-After Compression / 문제 직격 중 택1)
-- **INTRO는 약속·근거·순서 3요소로 씁니다 (v13.14)** — 휴대폰 첫 화면 안에서 "이 글을 계속 읽을 가치가 있나"에 답합니다. 분량은 `2-3` INTRO 60~90단어 그대로이고, 문장을 늘리지 않고 기존 인트로 문장 안에서 채웁니다
-  - **약속(Promise)**: 제목이 건 궁금증에 대한 직답 — 검색자가 누른 이유가 맞다고 확인시켜 줍니다(`5-5 ①` 직답과 같은 문장이어도 됩니다)
+- 훅(뼈대 ②) 첫 문장: Hook Architecture(Prediction+Stakes / Before-After Compression / 문제 직격 중 택1)
+- **첫 화면은 약속·근거·순서 3요소를 담습니다 (v13.14 · v13.15에서 자리 이동)** — 휴대폰 첫 화면 안에서 "이 글을 계속 읽을 가치가 있나"에 답합니다. 인트로 문단을 늘리지 않고 `2-3` 뼈대의 자리에 나눠 담습니다: **약속 = 3줄 요약 1번 줄 · 근거 = 2번 줄 끝 꼬리표 · 순서 = 3번 줄 열린 고리 + 진행 표시 `1 / 3`**. 훅(②)은 1~2문장·30단어 이하로 독자의 상황만 말합니다
+  - **약속(Promise)**: 제목이 건 궁금증에 대한 직답 — 검색자가 누른 이유가 맞다고 확인시켜 줍니다(3줄 요약 1번 줄)
   - **근거(Proof)**: 이 글을 믿을 이유 한 줄 — 확인 날짜·공식 출처·직접 센 수치·`(나)` 원본 자료 중 하나. 1인칭은 `2-5` 문체 규칙대로 **실제 수행한 것에만** 씁니다(지어낸 경험 금지)
-  - **순서(Plan)**: 이 글이 무엇을 어떤 순서로 알려 주는지 한 줄(예: 날짜별 숙소 고르기 → 온천 → 파업 대비). ⛔ `In this guide, we'll cover …` 같은 매번 같은 문구로 쓰지 않습니다 — 그 글의 사실 단어로 씁니다(`2-3` 템플릿 지문 금지)
+  - **순서(Plan)**: 별도 문장으로 쓰지 않습니다 — 열린 고리와 진행 표시, 목차가 맡습니다. ⛔ `In this guide, we'll cover …` 같은 매번 같은 문구로 쓰지 않습니다 — 그 글의 사실 단어로 씁니다(`2-3` 템플릿 지문 금지)
 - 마무리: engagement bait 금지, 독자가 지금 할 행동 중심 클로저
-  - **판매 말고 다음 단계 (v13.14)**: 마지막 행동 지시 바로 옆에, 이 글을 다 읽은 독자가 **다음으로 물을 질문**에 답하는 기존 글 1개를 내부 링크로 겁니다(예: 숙소를 골랐다 → 가는 방법·파업 대비 글). `2-5` 내부 링크 규칙(`status=publish`만 · REST 실존 확인 · 상대경로)을 그대로 따르고, 본문에 이미 건 링크와 같은 글이어도 됩니다. 맞는 공개 글이 없으면 행동 지시만 둡니다
+  - **판매 말고 다음 단계 (v13.14)**: ⑤ 할 일 박스 바로 아래 한 줄에, 이 글을 다 읽은 독자가 **다음으로 물을 질문**에 답하는 기존 글 1개를 내부 링크로 겁니다(예: 숙소를 골랐다 → 가는 방법·파업 대비 글). `2-5` 내부 링크 규칙(`status=publish`만 · REST 실존 확인 · 상대경로)을 그대로 따르고, 본문에 이미 건 링크와 같은 글이어도 됩니다. 맞는 공개 글이 없으면 행동 지시만 둡니다
 - 정제 패스 최소 3개: Skeptic → Scroller → Editor
 
 **② `avoid-ai-writing` 스킬 — 최종 패스 (HTML 완성 직후, Notion 업로드 전)**
@@ -692,7 +797,7 @@ curl -s -u "$WP_USER:$WP_APP_PASS" \
 
 > ⚠️ 지문은 한국어 코퍼스에서 추출됐습니다. **종결어미·금지어 목록은 영어 글에 적용하지 않고, 언어와 무관한 구조·리듬 항목만** 가져옵니다.
 
-- **짧은 문장 우위** — 영어도 **한 문장에 한 가지만** 담고 접속으로 늘이지 않습니다. 수치 기준은 `2-5` 📱 모바일 가독성(문장 20단어 안팎·25단어 초과 10% 이하)
+- **짧은 문장 우위** — 영어도 **한 문장에 한 가지만** 담고 접속으로 늘이지 않습니다. 수치 기준은 `2-5` 📱 휴대폰 문장·문단(문장 15단어 안팎·22단어 초과 10% 이하)
 - (참고) 0and1Life의 `~고요` 종결 금지는 한국어 전용이라 영어 글에는 해당하지 않습니다
 - **기계적 전환어 0** — `Furthermore` `Moreover` `In conclusion` `Additionally` `It is worth noting` `Importantly`
 - **실용 정보 선배치** — 조건·금액·소요시간·준비물을 서두에
@@ -718,27 +823,42 @@ curl -s -u "$WP_USER:$WP_APP_PASS" \
 
 ## Phase 5-1: 목표 점수
 
-- **목표**: Rank Math SEO **78점 이상** (81점 권장)
+- **목표**: Rank Math SEO **78점 이상** (81점 권장) — 단 **점수를 올리려고 분량을 늘리거나 키워드를 더 넣지 않습니다**(v13.15). 600~900단어는 Rank Math 분량 항목에서 종전보다 1~2점 덜 받는 구간입니다. 분량 때문에 78점에 못 미치면 Draft가 기록만 합니다
 - TOC 스크립트 및 블록구조·820px 체크는 → 📋 KoreaPlug Draft 지침 참조
 
 ### 5-3. Focus Keyword 배치 체크리스트 (writer 자가검수)
 
-- [ ] SEO Title에 Focus Keyword 포함(위치 자유) · 욕망을 짚고 궁금증을 남기는가 · 그 답이 인트로/첫 H2에 있는가 (`2-2`)
+**📱 모바일 포맷 관문 (v13.15 — 하나라도 불통과면 Notion에 올리지 않습니다)**
+
+- [ ] 뼈대가 `2-3` 순서 그대로인가: 히어로 → (TOC 주석 2개) → 훅 → 📌 3줄 요약 → (`n / N` → H2 → 굵은 답) × 3~4 → ✅ 할 일 박스 + 다음 글 한 줄 → FAQ 3 → 출처 박스
+- [ ] 래퍼에 `font-size:17px` · `line-height:1.75` · 시스템 글꼴 스택이 있는가 (`Georgia` 0건)
+- [ ] 본문 **600~900단어** · 9화면 이내(어림식 `2-5`) · 본문 H2 3~4개 · H2 제목 45자 이하 · H2 이모지 0
+- [ ] 훅 30단어 이하 · 3줄 요약 각 줄 20단어 이하 · 3번 줄이 열린 고리이고 마지막 본문 H2가 푸는가 · 진행 표시 `n / N`이 본문 H2 수와 맞는가
+- [ ] 결론(답 + 핵심 숫자)이 3줄 요약에 **한 번만** 있고 훅·본문·FAQ·할 일 박스에서 같은 문장으로 다시 나오지 않는가
+- [ ] 핵심 숫자 3개 이하 · 본문 문장 속 숫자 표현 30개 이하 · 한 문장 숫자 2개 이하 · 형광펜 2곳 이하
+- [ ] 문단 30단어 이하 · 22단어 초과 문장 10% 이하 · 섹션 첫 문장이 굵은 답(20단어 이하, 단독 문단) · 굵은 글씨 4~8곳
+- [ ] 표 2개 이하·3열 이하·행 5 이하 · 본문 목록 1개 이하 · 본문 이미지 계획 2개 이하
+- [ ] 할 일 3개가 모두 동사로 시작하고 본문 섹션의 행동과 짝이 맞는가 · 박스 제목 두 곳이 이 글의 사실로 쓰였는가(고정 문구 0)
+- [ ] 플레이스홀더 검사식 `[A-Z]{3,}_[A-Z_]*` 0건 · `<!-- FOOTER CTA -->` 주석 존재
+
+**키워드·제목·사실**
+
+- [ ] SEO Title에 Focus Keyword 포함(위치 자유) · 욕망을 짚고 궁금증을 남기는가 · 그 답이 3줄 요약/첫 H2에 있는가 (`2-2`)
 - [ ] Meta Description 첫 문장에 Focus Keyword 포함
 - [ ] H1이 SEO Title과 동일한가? — **WP `title` · 본문 `<h1>` · `rank_math_title` 세 곳이 글자 하나까지 같은 문자열**인가(v13.12). 60자 이내 · 마지막 단어까지 뜻이 끝나는 완결 문장 · Rank Math 변수 없음 · 오타 없음
-- [ ] 본문 첫 100단어 내 Focus Keyword 1회 이상 등장
+- [ ] 훅(첫 문단) 안에 Focus Keyword 1회
 - [ ] H2 섹션 중 1개 이상에 Focus Keyword 또는 서브키워드 포함
 - [ ] 이미지 alt text에 Focus Keyword 포함
-- [ ] **첫 H2가 기본 정보 표의 `GAP 질문`과 같은가?** 그리고 그 아래 첫 문장이 20~30단어 직답인가?
-- [ ] (시즌·날짜 이벤트) SEO Title에 연도, INTRO 첫 100단어에 D-day·컨텍스트 2~3문장, 팩트 출처 외부 링크가 있는가?
+- [ ] **첫 H2가 기본 정보 표의 `GAP 질문`과 같은가?** 그리고 그 아래 첫 문장이 20단어 이하의 굵은 직답인가?
+- [ ] (시즌·날짜 이벤트) SEO Title에 연도, 훅 또는 3줄 요약에 날짜(D-day), 팩트 출처 외부 링크가 있는가?
 - [ ] 기본 정보 표의 `수요 증거`·`승산 판정`·`클릭 필연성`이 **숫자로** 적혀 있는가?
 - [ ] GAP_REPORT의 ⭐ 각도가 H2 섹션으로 반영되었는가?
 - [ ] EEAT (가)·(나) 두 조건이 모두 충족되어 있는가?
 - [ ] **`2-3` 구조 규칙을 전부 지켰는가?** — 본문 래퍼 존재 · 금지 블록 없음 · 태그 개폐 균형 · 플레이스홀더 0 · `<h1>` 1개 · 4열 이상 표 래퍼
 - [ ] **본문의 모든 내부 링크가 REST 재조회에서 `status=publish`인가?** (`future`·`pending`·`draft`·`private` 0개 — `2-5`)
-- [ ] **(v13.10) `독자 이득` 한 문장이 기본 정보 표에 있고 인트로 첫 3문장·첫 H2가 그 문장을 말하는가?** · **약속 짝 검사** — 제목·인트로의 주장·약속마다 본문의 답하는 자리를 짝지어 적었고, 제목만 읽은 사람이 믿게 되는 사실이 본문과 같은가(사실성 3) · **정의형 최종 재확인** — 제목·슬러그에 `meaning`·`what is`·`explained`·`why do koreans` 가 없는가(엔진 T 화제여도 독자 행동이 첫 H2에 없으면 정의형)
-- [ ] **(v13.14) INTRO에 약속·근거·순서가 다 있는가?** — 직답 1 · 근거 한 줄(확인 날짜·출처·직접 센 수치 중 하나, 1인칭은 실제 수행한 것만) · 이 글의 순서 한 줄(고정 문구 아님) · 마무리에 다음 질문에 답하는 `publish` 글 링크(맞는 글이 없으면 생략 가능) · `클릭 이유` 기록이 있으면 제목 후보에 그 장치 1개 이상
-- [ ] **v13.3 템플릿 지문 0건인가?** — 히어로 "Last updated · min read" 줄 없음 · AEO 박스에 `Core Fact/Primary Insight/Actionable Tip` 라벨 없음 · 사이트 공통 H2(`Where This … Breaks Down`·`Quick Answers`·`Key points`) 없음 · `*Key points` 꼬리 없음 · 반박형 오프너 없음 · 제목 상투 문구 재탕 없음 · 포커스 키워드 본문 2~5회 · 사진·캡처 1장 · 같은 대상 기존 글 없음(`1-3`)
+- [ ] **(v13.10) `독자 이득` 한 문장이 기본 정보 표에 있고 3줄 요약·첫 H2가 그 문장을 말하는가?** · **약속 짝 검사** — 제목·인트로의 주장·약속마다 본문의 답하는 자리를 짝지어 적었고, 제목만 읽은 사람이 믿게 되는 사실이 본문과 같은가(사실성 3) · **정의형 최종 재확인** — 제목·슬러그에 `meaning`·`what is`·`explained`·`why do koreans` 가 없는가(엔진 T 화제여도 독자 행동이 첫 H2에 없으면 정의형)
+- [ ] **(v13.14) 첫 화면에 약속·근거·순서가 다 있는가?** — 3줄 요약 1번 줄 직답 · 2번 줄 근거 꼬리표(확인 날짜·출처·직접 센 수치 중 하나, 1인칭은 실제 수행한 것만) · 3번 줄 열린 고리 · 할 일 박스 아래에 다음 질문에 답하는 `publish` 글 링크(맞는 글이 없으면 생략 가능) · `클릭 이유` 기록이 있으면 제목 후보에 그 장치 1개 이상
+- [ ] **v13.3 템플릿 지문 0건인가?** — 히어로 "Last updated · min read" 줄 없음 · AEO 박스에 `Core Fact/Primary Insight/Actionable Tip` 라벨 없음 · 사이트 공통 H2(`Where This … Breaks Down`·`Quick Answers`·`Key points`) 없음 · `*Key points` 꼬리 없음 · 반박형 오프너 없음 · 제목 상투 문구 재탕 없음 · 포커스 키워드 본문 2~4회(상한 5) · 사진·캡처 1장 · 같은 대상 기존 글 없음(`1-3`)
 
 ---
 
@@ -746,9 +866,9 @@ curl -s -u "$WP_USER:$WP_APP_PASS" \
 
 > AEO는 구글 AI 개요·답변엔진에 **발췌(직답)**되기 위한 것, GEO는 ChatGPT·Gemini·Perplexity 답변에 **인용(출처)**되기 위한 것입니다.
 
-- [ ] **① [AEO] INTRO에 직답 포함**: 첫 100단어 안에 핵심 답 1~2문장
-  - ⚠️ 첫 H2는 `2-1`의 `GAP 질문`이며, 그 아래 첫 문장이 직답입니다 — INTRO의 직답과 중복돼도 됩니다(발췌 자리가 둘)
-- [ ] **② [AEO] 질문형 H2 + 직답 첫 문장**: H2 중 2개 이상을 실제 검색 질문 형태로, 바로 아래 첫 문장에서 20~30단어로 먼저 답합니다
+- [ ] **① [AEO] 3줄 요약 1번 줄이 검색어의 직답**(핵심 숫자·날짜 포함, 떼어 읽어도 뜻이 서는 한 문장)
+  - ⚠️ 첫 H2는 `2-1`의 `GAP 질문`이며, 그 아래 굵은 첫 문장이 **그 질문의** 직답입니다 — 요약 1번 줄과 같은 문장을 다시 쓰지 않습니다(v13.15)
+- [ ] **② [AEO] 질문형 H2 + 직답 첫 문장**: H2 중 2개 이상을 실제 검색 질문 형태로, 바로 아래 굵은 첫 문장에서 20단어 이하로 먼저 답합니다
 - [ ] **③ [AEO] FAQ 섹션 필수화**: **자동완성 실존 변형·Reddit 반복 질문**과 일치하는 Q&A **3개**(2026-10-16 — 분량 상한 때문에 고정) (People Also Ask는 이 실행 환경에서 수집 불가 — 요건의 원천으로 삼지 않습니다)
 - [ ] **④ [GEO] 통계·수치 3개 이상 + 출처 병기**
 - [ ] **⑤ [GEO] 전문가·공식 인용 1개 이상** (인용 부호 + 출처 링크)
