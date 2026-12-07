@@ -1,4 +1,4 @@
-# Schd_0and1Life-Insta — 발행 글 → 인스타그램 릴스 제작·전달 루틴 (Cowork 예약 작업용, v4.5 2026-12-05 — 내레이션 일레븐랩스 · 크레딧 아끼기)
+# Schd_0and1Life-Insta — 발행 글 → 인스타그램 릴스 제작·전달 루틴 (Cowork 예약 작업용, v4.5.1 2026-12-08 — 일레븐랩스 받기 경로 먼저 확인 · 정리·피크 기준 바로잡기)
 
 > 🖥️ **실행 환경 공통(2026-11-18 새 PC 이전)** — 이 블록이 문서 안의 옛 경로·셸 전제보다 우선한다.
 > - **연결 폴더 루트 `CR`** = `get_device_info.connectedFolders` 첫 항목(현재 `C:\Users\USER\Documents\Claude`, 이전 PC는 `C:\Users\win\Documents\Claude`). 문서의 `{CR}`·`$HOME/mnt/Claude`·`~/mnt/Claude`는 모두 이 폴더를 가리킨다. 사용자 이름(`win`/`USER`)을 경로에 박아 쓰지 않는다.
@@ -9,6 +9,8 @@
 >   - Windows에서만 되는 일(네이버 확장 큐·`py -3.12` 스크립트) = `{CR}\naver_blog\tasks\run\` · `tasks\pending\`에 JSON을 커밋하고 `device_list_dir`로 `run_done`·`done`을 기다린다(클라우드 `sleep 60`). 큐 서버가 60초 안에 ping에 답하지 않으면 그 부분만 건너뛰고 보고에 `⛔ 큐 서버 꺼짐`을 적는다
 >   - 삭제는 어떤 모드에서도 문서가 허용한 것만, 브리지 모드에서는 할 수 없으므로 보고에 남긴다
 >   - 마지막 '실행 기록 한 줄'은 `{CR}\control_tower\runs\YYYY-MM.jsonl`을 스테이징해 클라우드에서 한 줄 덧붙이고(코드의 `root`를 스테이징 폴더로) `expectedMtimeMs`와 함께 같은 경로로 커밋한다(없으면 새로 만든다)
+
+**v4.5.1에서 바뀐 것**(2026-12-08 사용자 지시 "문제는 해결해라. 지침이나 루틴 수정해야 하면 해라"): ① STEP 5-EL ① — 일레븐랩스를 부르기 **전에** 받기 경로(`elevenlabsusercontent.com`)를 클라우드·PC 셸에서 확인하고, 둘 다 막히면 생성하지 않고 Edge(12-08 회차: 132.5크레딧을 쓰고도 받지 못함) ② STEP 5-EL ③·일간 흐름 Chrome 예외 ③ — Chrome·WP 사이드로드 받기 폐지(자동 승인 분류기 거절) ③ STEP 7 ③ — 피크 기준을 완성 영상 -3dBFS(`mix.py` v2) / 효과음 트랙 -12dBFS 로 나눔(지침 v4.5) ④ STEP 12 — 커버는 허브 썸네일이라 정리 제외 · 휴지통 미지원은 `held` 로 정확히 보고(`cleanup_reel_temp.py` 수정) ⑤ 지침 v4.5 로 I-2-11 ⑤·I-3-1 음성 상충 해소 — `📐 지침-루틴 상충` 줄은 지침 v4.5 커밋 뒤 더 쓰지 않는다. **그 밖의 단계·문구는 v4.5 그대로다.**
 
 **v4.5에서 바뀐 것**(2026-12-05 사용자 지시 "일레븐랩스를 연동했다. 이제 목소리는 일레븐랩스로 · 10000크레딧이니까 최대한 아껴서 써야 한다" → "루틴에 규칙을 포함시켜라"): ① **STEP 5-EL 신설 — 최종 내레이션 = 일레븐랩스**(커넥터 `Elevenlabs_MCP` · 모델 `eleven_flash_v2_5` · 목소리 suzy `RiILOnUDO6p7SKXkjTWr` · 문장마다 1개씩 · 한 번만). Edge 음성은 대본 길이 재기·대본 시험용 초안과 크레딧이 모자랄 때의 대체로만 쓴다 ② **크레딧 규칙**(생성 전 무료 견적·잔량 확인 · 같은 생성 재호출 금지 · 바뀐 문장만 다시 · 한 영상 안에 두 목소리 섞지 않기 · 잔량이 모자라면 그 회차는 Edge) ③ 내려받기: 클라우드 → PC 셸 → Claude in Chrome(→ WP 미디어 `reelsrc-el-*`) 순 — 일간 흐름 Chrome 예외 ③ 추가 ④ `tts_el.py`(문장 파일 → `tts/{키}.mp3` + `tts/timing.json`, 일레븐랩스를 다시 부르지 않음) ⑤ STEP 8 `meta.json.voice` · ledger `voice` ⑥ STEP 11 `🎙 목소리` 줄 ⑦ 오류 처리·전제조건(허용 도메인 `elevenlabsusercontent.com` · 상업적 이용 확인). 지침 I-2-11 ⑤·I-3-1 의 'Edge 음성' 지정은 지침이 개정될 때까지 **이 루틴(사용자 지시 12/5)이 앞선다** — 알림에 `📐 지침-루틴 상충: I-2-11 ⑤(음성 → 일레븐랩스)` 한 줄. **그 밖의 단계·문구는 v4.4 그대로다.**
 
@@ -52,7 +54,7 @@
 
 이 루틴은 **WP 글(post)의 본문·상태·슬러그·카테고리·대표이미지를 절대 바꾸지 않는다.** 쓰는 곳은 네 군데뿐이다: ① WP 미디어(릴스 mp4·커버 JPEG) ② 전달 페이지 `reel-dl-latest` ③ 허브 페이지 `page 1922` 본문(카드 1장) ④ `instagram\` 폴더. **게시된 인스타 게시물은 어떤 경우에도 삭제하지 않는다.**
 
-- **일간 흐름(STEP 0~12)은 Chrome MCP·브라우저 조작을 쓰지 않는다.** 예외는 ① STEP W 주간 레퍼런스 스캔(Chrome MCP로 인스타를 읽기만 — 좋아요·팔로우·댓글·DM 금지) ② (v4.4) STEP 4 브랜드 공식 이미지 받기(셸로 공식 사이트가 막힐 때만 — 공식 사이트 읽기·이미지 받기와 0and1life.com wp-admin 미디어 업로드만, 로그인 입력·구매·폼 제출·장바구니 금지) ③ (v4.5) STEP 5-EL 일레븐랩스 음성 파일 받기(클라우드·PC 셸이 `elevenlabsusercontent.com` 에 닿지 못할 때만 — 생성 결과 URL 열기·받기와 0and1life.com wp-admin 미디어 업로드만, elevenlabs.io 화면 조작·결제·설정 변경 금지) 세 가지다.
+- **일간 흐름(STEP 0~12)은 Chrome MCP·브라우저 조작을 쓰지 않는다.** 예외는 ① STEP W 주간 레퍼런스 스캔(Chrome MCP로 인스타를 읽기만 — 좋아요·팔로우·댓글·DM 금지) ② (v4.4) STEP 4 브랜드 공식 이미지 받기(셸로 공식 사이트가 막힐 때만 — 공식 사이트 읽기·이미지 받기와 0and1life.com wp-admin 미디어 업로드만, 로그인 입력·구매·폼 제출·장바구니 금지) 두 가지다. (v4.5.1) 일레븐랩스 결과 파일을 Chrome·WP 사이드로드로 받는 길은 쓰지 않는다 — 2026-12-08 자동 승인 분류기가 서명 URL 을 다루는 동작을 두 번 거절했다(우회 시도 금지).
 - 인스타 API는 클라우드·PC 모두 `graph.instagram.com`이 차단이라 **사이트 릴레이 `POST https://0and1life.com/wp-json/o1/v1/ig`**(WPCode 스니펫 `ig-relay`)로만 호출한다. 토큰은 헤더 `X-O1-IGT`로만 전달되고 서버에 저장되지 않는다.
 
 ⚠️ [지침 출처] `https://raw.githubusercontent.com/leejc0404/blog/main/0and1Life-Insta.md?cb={epoch_ms}` — STEP 0에서 매번 읽고 세션 내 재사용한다. 캐시버스터 없이 조회하지 않는다. 조항이 안 보이면 Draft 지침 5-0-A 3단 검증을 준용하고, 그래도 없으면 전달하지 않고 알림한다. **요약 모델을 거치는 `web_fetch` 대신 `curl` 로 원문을 받아 전체를 읽는다.**
@@ -212,7 +214,7 @@ curl -s "https://0and1life.com/wp-json/wp/v2/posts/{ID}?_fields=id,slug,title,da
 ## STEP 5-EL. 최종 내레이션 — 일레븐랩스 (v4.5 기본 · 크레딧을 아낀다)
 대본 시험(STEP 4.5-0 ③)을 **통과한 뒤에만** 부른다. 대본을 쓰고 고치는 동안은 Edge(`tts.py`)로 길이만 잰다 — 일레븐랩스를 초안·시험용으로 부르지 않는다.
 
-1. **부르기 전에 (크레딧 0)**: `ToolSearch` 로 `mcp__Elevenlabs_MCP__account_get_usage`·`creative_generate_speech`·`creative_get_flow_run_status`·`creative_get_generations` 를 한 번에 불러온다(없으면 커넥터 미연결 → Edge 로, `E-EL`).
+1. **부르기 전에 (크레딧 0)**: (v4.5.1 — 맨 먼저) **받기 경로 확인** — 클라우드 `curl -s -o /dev/null -w "%{http_code}" -m 10 https://elevenlabsusercontent.com/` 와 PC 셸의 같은 명령이 **둘 다 `000`** 이면 일레븐랩스를 부르지 않고 그 회차는 Edge(`E-EL` · 사유 `받기 경로 없음` · 크레딧 0). 2026-12-08 실측: 생성 132.5크레딧을 쓴 뒤 받지 못해 Edge 로 만듦. 그다음 `ToolSearch` 로 `mcp__Elevenlabs_MCP__account_get_usage`·`creative_generate_speech`·`creative_get_flow_run_status`·`creative_get_generations` 를 한 번에 불러온다(없으면 커넥터 미연결 → Edge 로, `E-EL`).
    - `account_get_usage` → 남은 크레딧 `R = character_limit − character_count`, 다음 충전 `next_character_count_reset_unix` 까지 남은 날 `D`(1 이상).
    - 이번 회차 대본 전체(문장마다 `say` 가 있으면 `say`, 없으면 `text`)를 한 줄로 이어 `creative_generate_speech(estimate_only=true, model_id="eleven_flash_v2_5", voice_id="RiILOnUDO6p7SKXkjTWr", generations_count=1)` 로 견적 `C` 를 받는다(무료).
    - **Edge 로 가는 조건(하나라도)**: `R − C < EL_CREDIT_FLOOR(300)` · `(R − C) ÷ D < EL_DAILY_PACE(150)` · `C > EL_REEL_CAP(400)`. 이때는 Edge `tts.py` 결과를 그대로 최종으로 쓰고 `meta.json.voice = {engine:"edge", reason}` · 알림 `🎙 목소리: Edge(사유)`.
@@ -222,8 +224,8 @@ curl -s "https://0and1life.com/wp-json/wp/v2/posts/{ID}?_fields=id,slug,title,da
    - ⛔ **같은 생성을 다시 부르지 않는다**(재호출 = 새 과금). 결과는 `creative_get_flow_run_status(flow_id, session_ids)` 를 `poll_after_seconds` 간격으로 불러 `all_completed` 를 기다리고, 실패(`has_failures`)한 문장이 하나라도 있으면 **그 회차 전체를 Edge 로** 만든다(한 영상에 두 목소리를 섞지 않는다). 이미 쓴 크레딧은 `meta.json.voice.spent` 에 적는다.
    - 완료되면 `creative_get_generations(flow_id, [generation_id…])`(4개씩, 무료)로 `preview_url` 을 모은다 — `el_urls.json = [{key, i, url, credits}]`.
 3. **받기 — 순서대로**(받은 파일은 `tts/el/{키}_{번호}.mp3`):
-   ① 클라우드 `curl -s -o tts/el/{키}_{번호}.mp3 "{url}"`(200 + `file` 이 Audio 면 끝) → ② PC 셸에서 같은 `curl` 후 스테이징 → ③ **Claude in Chrome**(2026-12-05 실측 — 클라우드·PC 모두 `elevenlabsusercontent.com` 차단): `tabs_context_mcp` → 새 탭 1개 → 문장마다 ⓐ 그 `url` 로 이동 ⓑ `fetch(location.href)` → blob → dataURL ⓒ `location.href = "https://0and1life.com/wp-admin/upload.php#" + encodeURIComponent(dataURL)` ⓓ 그 페이지에서 `fetch('/wp-admin/admin-ajax.php?action=rest-nonce')` nonce 로 `/wp-json/wp/v2/media` 에 `reelsrc-el-{slug}-{키}_{번호}.mp3`(Content-Type `audio/mpeg`)로 올리고 `history.replaceState` 로 주소의 데이터를 지운다 → 다 올리면 탭을 닫는다 ⓔ 클라우드에서 `curl -s -A "Mozilla/5.0" -o tts/el/{키}_{번호}.mp3 {source_url}` (⚠️ `-A` 없이 받으면 호스팅의 'One moment, please' HTML 이 내려온다 — 2026-12-05 실측. `file` 로 Audio 인지 확인).
-   - ⛔ wp-admin 이 로그인돼 있지 않으면 비밀번호를 넣지 않는다 · elevenlabs.io 화면을 조작하지 않는다 · 세 길이 다 막히면 그 회차는 Edge(`E-EL`, 이미 쓴 크레딧 기록). `reelsrc-el-*` 미디어는 STEP 12 정리 대상이 아니다.
+   ① 클라우드 `curl -s -o tts/el/{키}_{번호}.mp3 "{url}"`(200 + `file` 이 Audio 면 끝) → ② PC 셸에서 같은 `curl` 후 스테이징. (v4.5.1) 이 두 길만 쓴다 — 사용자 Chrome 으로 열어 WP 미디어로 옮기기·WordPress.com 커넥터의 `source_url` 사이드로드는 자동 승인 분류기가 거절하므로 시도하지 않는다(2026-12-08 실측). ① 의 경로 확인을 통과했는데도 받기가 실패하면 그 회차는 Edge.
+   - ⛔ wp-admin 이 로그인돼 있지 않으면 비밀번호를 넣지 않는다 · elevenlabs.io 화면을 조작하지 않는다 · 두 길이 다 막히면 그 회차는 Edge(`E-EL`, 이미 쓴 크레딧 기록). `reelsrc-el-*` 미디어는 STEP 12 정리 대상이 아니다.
    - 생성 결과 URL 은 몇 시간 뒤 만료된다 — 만들고 바로 받는다.
 4. **조립 — `tts_el.py`**(크레딧 0): 회차 폴더에서 `python3 tts_el.py` → `tts/{키}.mp3` + `tts/timing.json`(문장 앞뒤 무음을 깎고 0.16초 간격). 총 길이가 30초를 넘으면(종료코드 4) `python3 tts_el.py 1.05` → 그래도 넘으면 1.12 까지 → 그래도 넘으면 지침 I-2-11 ⑤ 대로 **문장 하나를 뺀다**(뺀 문장은 다시 만들 필요가 없다 — 파일만 안 쓴다. `script.json` 에서 지우고 `tts/el/` 번호를 당긴다). 처음 1회는 `instagram\relay\tts_el.py` 를 회차 폴더로 복사한다(없으면 아래 코드로 만든다):
 ```python
@@ -403,7 +405,7 @@ for t in 0.0 0.3 0.6 1.0 1.6 2.2; do ffmpeg -y -v error -ss $t -i reel-final.mp4
 0. **⓪ OM 검사 (v4.1)**: STEP 6-OM 경로면 `om_check.json` 의 `errors` 가 0 이고, 경고 집계를 `meta.json.om.check` 에 붙인다(대체 경로면 `om.check = "skipped"`). `om_index.html` 에서 주석을 뺀 코드의 따옴표 안에 한글·숫자 문구가 있으면 `R-NUM`(화면 글자는 `V.txt` 로만 — STEP 5-OM ③).
 1. **① 숫자 전수 대조**: `hf_vars.json`(엔진이면 `reel_spec.json`)의 모든 `text`·`parts`·`rows`·`tag` 글자와 `caption.txt` 에서 숫자 토큰(`\d[\d,\.]*(억|만원|만|%|년|월|원|가지|개|줄)?`)을 뽑아 `post_text.txt`(공백 제거)에 있는지 본다. 기준일 표기·장면 길이·효과음 시각은 제외. 하나라도 없으면 `R-NUM` → 본문 표현으로 고쳐 재렌더(2026-10-11 실측: '1개'·'2줄' → '1가지'·'따로 적어 두기').
 2. **② 안전영역 · ⑩ 겹침·빈 곳**: `stills.jpg` 를 `Read` 로 본다(글자 x 60~1020·y 410~1560 — (v4.2) 자막 상자만 아래 끝 y 1610, 우측 버튼 구간 x 900~1010·y 700~1500 글자 없음).
-3. **③ 규격**: 1080×1920 · 30fps · yuv420p · 모드 행의 총 길이(12~20초 안) · AAC 스테레오 · 피크 ≤ -12dBFS.
+3. **③ 규격**: 1080×1920 · 30fps · yuv420p · 모드 행의 총 길이(12~20초 안) · AAC 스테레오 · 완성 영상 피크 ≤ -3dBFS(`mix.py` v2 리미터 — 지침 I-3-1 v4.5) · 효과음 트랙(`sfx.wav`)만 피크 -12dBFS.
 4. **④ 커버** `Read`. **⑤ 날짜·잠정**(I-2-4). **⑥ 엔딩·유도**(v3.10): `meta.json.ending` 이 I-2-10 대로 · `E4` 는 최근 4회차 중 1회 이하 · 캡션 2번째 줄 블로그 안내 · `E4` 가 아니면 영상 안에 '블로그에' 문구 없음.
 5. **⑦ 화자·금지어·저작권** — I-2-6·I-2-7·I-3-5.
 6. **⑧ 싱크** 🚨 · **⑨ 훅** 🚨: 검증 스크립트가 실패하면 **즉시 중단**(`R-SYNC`/`R-HOOK`). `hook_*.png` 를 보고 "넘기지 않을 이유" 한 문장(`meta.json.checks.hook`) · 첫 사건 ≤0.8초 · 쉬운 3초(제도 용어 없음·숫자 1개 이하·문장 2개 이하, 예/아니오 질문 단독 금지) — "초등학교 고학년이 이해하는가" 한 문장(`checks.easy`).
@@ -474,10 +476,10 @@ PushNotification 1회. 첫 문장은 한 줄 요약, 그 뒤 줄들. 모두 한�
 cd "$R" && python3 cleanup_reel_temp.py --days 3 --dry    # 먼저 목록 확인
 python3 cleanup_reel_temp.py --days 3                      # dry 목록에 대상이 있을 때만
 ```
-- 대상: 슬러그가 `reel-dl-` 로 시작하는 페이지(단 `reel-dl-latest`는 **제외 — 고정 주소**), 파일명이 `reel-*-final.mp4` / `reel-*-cover.jpg` 인 미디어 중 **생성 후 3일 경과분**.
+- 대상: 슬러그가 `reel-dl-` 로 시작하는 페이지(단 `reel-dl-latest`는 **제외 — 고정 주소**), 파일명이 `reel-*-final.mp4` 인 미디어 중(v4.5.1 — `-cover.jpg` 는 허브 카드 썸네일이라 정리하지 않는다) **생성 후 3일 경과분**.
 - **휴지통으로만 보낸다.** `force` 영구 삭제는 어떤 경우에도 하지 않는다.
 - `ledger.reels`에 `status="posted"` 기록이 없는 회차의 미디어는 **보류**하고 알림에 남긴다.
-- WP 미디어가 휴지통을 지원하지 않아 삭제가 영구 삭제(`force`)로만 되는 경우에는 **실행하지 않고 보류**한다(사용자 지침 ①: 삭제는 사용자 확인 후). 알림에 `🗑 정리 보류({n}건 · 휴지통 미지원)` 한 줄.
+- WP 미디어가 휴지통을 지원하지 않아 삭제가 영구 삭제(`force`)로만 되는 경우에는 **실행하지 않고 보류**한다(사용자 지침 ①: 삭제는 사용자 확인 후). (v4.5.1) `cleanup_reel_temp.py` 는 실제로 휴지통에 들어간 것만 `media` 로 세고, `rest_trash_not_supported` 는 `held` 로 돌려준다 — `held` 건수를 알림에 `🗑 정리 보류({n}건 · 휴지통 미지원)` 한 줄. 보류분의 영구 삭제는 사용자가 채팅에서 승인한 회차에만 한다.
 - 정리 건수를 STEP 11에 `🗑 임시 자산 {n}건 정리`로 붙인다.
 
 ---
@@ -498,7 +500,7 @@ python3 cleanup_reel_temp.py --days 3                      # dry 목록에 대�
 | **⑰ 처음 보는 사람 시험 실패 (v3.13 → v3.16)** | 🚨 `R-BLIND` — 지침 I-5-A 단계표대로 **통과할 때까지** 수정 → 재렌더 → 재시험(보류 없음). 통과 전에는 전달하지 않는다 · 실행이 끊기면 `retry` 로 다음 회차가 이어받음 |
 | 이득 근거가 본문에 없음 (v3.13) | `X-BENEFIT` — 전달하지 않음, 알림에 Writer 0-11·2-6 ① 위반 |
 | Edge 음성 실패 (v3.13) | 1회 재시도 → `E-TTS` held. 내레이션 없는 판은 전달하지 않는다 |
-| 일레븐랩스 커넥터 없음·생성 실패·파일을 받을 길이 없음 (v4.5) | **재호출하지 않는다** — 그 회차 전체를 Edge 로(`E-EL`, 반려 아님) · 쓴 크레딧은 `meta.json.voice.spent` · 알림 `🎙 목소리: Edge(사유)` |
+| 일레븐랩스 커넥터 없음·생성 실패·파일을 받을 길이 없음 (v4.5) | **재호출하지 않는다** — 그 회차 전체를 Edge 로(`E-EL`, 반려 아님) · (v4.5.1) 받기 경로 확인(STEP 5-EL ①)에서 막히면 생성하지 않는다 · 쓴 크레딧은 `meta.json.voice.spent` · 알림 `🎙 목소리: Edge(사유)` |
 | 남은 크레딧 부족 (v4.5) | STEP 5-EL ① 조건 — 그 회차는 Edge · 다음 충전일 이후 자동 복귀 |
 | OpenMontage 준비 실패(GitHub·npm·pip) (v4.1) | 1회 재시도 → **반려 아님** — STEP 6(F27c) 대체 · 알림 `🎞 렌더: HF 대체 F27c(OM 준비 실패)` |
 | OM 검사 오류(`om_check.json.errors`) (v4.1) | `om_index.html` 을 고쳐 재검사 — 두 번 고쳐도 남으면 STEP 6 대체(반려 아님) |
@@ -541,9 +543,9 @@ python3 cleanup_reel_temp.py --days 3                      # dry 목록에 대�
 | `PUBLISH_MODE` | `HANDOFF` | 유행 음원 때문에 기본은 반자동. AUTO는 회차별 지시로만 |
 | 허용 도메인 `speech.platform.bing.com` (Edge 음성) | ✅ 2026-10-19 사용자 추가 | `edge-tts` 는 `--proxy $HTTPS_PROXY`(파이썬은 `proxy=`)로 호출해야 연결된다 |
 | 일레븐랩스 커넥터 `Elevenlabs_MCP` (v4.5) | ✅ 2026-12-05 사용자 연동 · 무료 플랜 월 10,000크레딧 · 시험 1문장 14크레딧 사용 | 없으면 STEP 5-EL → Edge |
-| 허용 도메인 `elevenlabsusercontent.com` (일레븐랩스 결과 파일) | ⬜ 추가 권장(2026-12-05 클라우드·PC 셸 모두 차단 실측) | 추가 전에는 STEP 5-EL ③ Chrome 경로 — 새벽 실행 때 사용자 Chrome 이 켜져 있어야 한다 |
+| 허용 도메인 `elevenlabsusercontent.com` (일레븐랩스 결과 파일) | ⬜ **추가 필요**(2026-12-05·12-08 클라우드·PC 셸 모두 차단 실측) | 추가 전에는 STEP 5-EL ① 경로 확인에서 막혀 일레븐랩스를 부르지 않고 Edge 로 만든다(Chrome 경로 폐지 — 12-08 자동 승인 분류기 거절) |
 | 일레븐랩스 상업적 이용 조건(무료 플랜) | ⬜ 사용자 확인 필요 | 무료 플랜은 상업적 이용·출처 표기 조건이 있을 수 있다 — 수익 계정이므로 약관 확인 |
-| 지침 `0and1Life-Insta.md` I-2-11 ⑤·I-3-1 음성 조항 → 일레븐랩스 | ⬜ 지침 개정 필요 | 개정 전까지 이 루틴이 앞선다(알림 `📐 지침-루틴 상충` 한 줄) |
+| 지침 `0and1Life-Insta.md` **v4.5**(I-2-11 ⑤·I-3-1 음성 → 일레븐랩스 · 피크 기준) GitHub 커밋 | ⬜ 커밋 필요(전문 저장 2026-12-08) | 커밋 전까지는 이 루틴이 앞선다(알림 `📐 지침-루틴 상충` 한 줄) · 커밋 뒤에는 그 줄을 쓰지 않는다 |
 | 지침 `0and1Life-Insta.md` **v3.13** · Writer 0-11 GitHub 커밋 | ⬜ 커밋 필요(전문 저장 2026-10-19) | 미배포면 `📐 지침 v3.13 미배포` 한 줄, 루틴의 v3.13 항목은 그대로 수행 |
 | 지침 `0and1Life-Insta.md` **v3.16**(보류 폐지·I-5-A 단계표·모름 분류·I-2-11 ⑪~⑬) GitHub 커밋 | ⬜ 커밋 필요(전문 저장 2026-10-27) | 미배포면 `📐 지침 v3.16 미배포` 한 줄, 통과할 때까지 수정은 루틴 문구대로 수행 |
 | 지침 `0and1Life-Insta.md` **v3.15**(I-5-A 고치는 법 표) GitHub 커밋 | ⬜ 커밋 필요(전문 저장 2026-10-20) | 미배포면 `📐 지침 v3.15 미배포` 한 줄, 3회 수정은 루틴 문구대로 수행 |

@@ -1,6 +1,6 @@
-# KoreaPlug 자동 이미지 삽입 태스크 (v8.1)
+# KoreaPlug 자동 이미지 삽입 태스크 (v8.2)
 
-> 버전 요약: **v8.1 (2026-12-05)** 캐릭터·브랜드 글은 공식 이미지(실제 캐릭터·로고 포함)를 그대로 쓰고 Flow는 공식 이미지를 참고해 현장만 맞춤 — Flow로 캐릭터·로고 생성 금지(§3-7) · **v8.0 (2026-11-28)** 실행본/참고본 분리(1,889줄 → 약 560줄) · STEP 1을 WP REST 우선으로(Notion 41만 자 조회 제거) · 사실감 강화(A 슬롯을 제품·음식까지 확대, Openverse 추가, Flow 결함 검수 7항목) · Flow 모델 목록 갱신(Pro / 2 Lite / 2.1)
+> 버전 요약: **v8.2 (2026-12-08)** 모션 업로드 기본 경로를 클라우드 REST(pw.txt Basic Auth)로 변경 — 브라우저 file_upload 도구가 없는 세션 대응(§3-6) · **v8.1 (2026-12-05)** 캐릭터·브랜드 글은 공식 이미지(실제 캐릭터·로고 포함)를 그대로 쓰고 Flow는 공식 이미지를 참고해 현장만 맞춤 — Flow로 캐릭터·로고 생성 금지(§3-7) · **v8.0 (2026-11-28)** 실행본/참고본 분리(1,889줄 → 약 560줄) · STEP 1을 WP REST 우선으로(Notion 41만 자 조회 제거) · 사실감 강화(A 슬롯을 제품·음식까지 확대, Openverse 추가, Flow 결함 검수 7항목) · Flow 모델 목록 갱신(Pro / 2 Lite / 2.1)
 > 이전 규칙의 근거·사고 기록·예시 프롬프트·舊 방식은 **`Schd_KoreaPlug-Image_ref.md`(v7.3 원문)** 에 있다. 매 실행마다 읽지 않는다. 본문에 `→ ref` 표시가 있는 곳만, 막혔을 때 `grep -n` 으로 그 절만 찾아 읽는다.
 
 > 🖥️ **실행 환경 공통** — 이 블록이 아래 경로·셸 전제보다 우선한다.
@@ -274,7 +274,24 @@ ffmpeg -y -loglevel error -ss 3 -i koreaplug-motion-SLUG-N.mp4 -frames:v 1 mid.p
 - ⛔ `Read` 로 `mid.png`·`poster.png` 2장을 직접 보고(겹침·잘림·오타·숫자 대조) 통과한 뒤에만 `mkdir -p /mnt/user-data/outputs/kp_motion && cp koreaplug-motion-SLUG-N* /mnt/user-data/outputs/kp_motion/`.
 - 600KB 초과·종료코드 2·시간 초과면 canvas 경로(→ ref §3-6 ③)로 한 번 만든다. 실패하면 슬롯 생략.
 
-**업로드** — 리스너 탭에서 전용 입력 생성 → `find "kp motion picker"` → `file_upload` → REST:
+**업로드 — 클라우드 REST (v8.2 기본 경로)**
+브라우저 파일 업로드 도구가 없는 세션이 있다(2026-12-08 실측). 모션·포스터는 클라우드에서 바로 올린다.
+1. `device_stage_files` 로 `{CR}\pw.txt` 를 스테이징한다. 값은 출력하지 않는다.
+2. 클라우드 Bash:
+```bash
+F=/mnt/user-data/uploads/Claude/pw.txt
+U=$(grep '^KOREAPLUG_WP_USER' $F | cut -d'=' -f2- | tr -d ' \r\n'); P=$(grep '^KOREAPLUG_WP_APP_PASSWORD' $F | cut -d'=' -f2- | tr -d '\r\n' | sed 's/^ *//')
+for f in koreaplug-motion-SLUG-N.mp4 koreaplug-motion-SLUG-N-poster.webp; do
+  T=$([[ $f == *.mp4 ]] && echo video/mp4 || echo image/webp)
+  curl -s -u "$U:$P" -X POST https://koreaplug.com/wp-json/wp/v2/media -H "Content-Disposition: attachment; filename=$f" -H "Content-Type: $T" --data-binary @$f | python3 -c "import sys,json;d=json.load(sys.stdin);print(d.get('id'),d.get('source_url'))"
+done
+rm -f $F
+```
+3. 받은 id·URL을 LT 탭의 `window._uploadedIds.push({id, url, alt, tag: 파일명})` 로 넣으면 STEP 7이 그대로 돈다. alt는 같은 방식으로 `/media/{id}` POST.
+4. 업로드 전 용량 축소: `ffmpeg -i in.mp4 -c:v libx264 -preset veryfast -crf 34 -pix_fmt yuv420p -an -movflags +faststart out.mp4` (7.4초 그래픽 약 45KB, 2026-12-08 실측). 축소 후 마지막 프레임을 Read로 다시 확인한다.
+- 브라우저에 file_upload 도구가 있는 세션에서만 아래 「kp motion picker」 경로를 쓴다.
+
+**업로드(대체 경로)** — 리스너 탭에서 전용 입력 생성 → `find "kp motion picker"` → `file_upload` → REST:
 ```javascript
 const i = document.createElement('input'); i.type = 'file'; i.multiple = true; i.setAttribute('aria-label', 'kp motion picker');
 i.style.cssText = 'position:fixed;top:120px;left:20px;z-index:99999'; document.body.appendChild(i); 'added'
