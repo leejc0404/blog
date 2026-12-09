@@ -1,21 +1,3 @@
-<!-- AGENT-CARD:START v1 -->
-## 🧭 에이전트 카드 (표준 틀 v1 · 원문: `AgentCard-Standard.md` §5)
-
-> 이 카드는 **요약과 색인**이다. 규칙은 본문 조항이 기준이며, 카드와 본문이 다르면 본문을 따른다. 카드에 수치를 새로 복사하지 않는다. 루틴의 상태는 실행 여부가 아니라 **결과물이 나왔는지**로 판단한다.
-
-| 요소 | 내용 | 본문 위치 |
-|---|---|---|
-| 역할 | KoreaPlug Writer가 Notion에 쓴 원고를 WP 초안으로 올리고, Astra·Rank Math SEO 설정과 발행 차단 관문 판정까지 끝낸다 | 머리말 역할 분담 |
-| 결과물 ✳ | 후보 글마다 WP 초안 1편과 SEO 게이트 통과 기록, Notion `Draft일`, 완료 알림 1건. 후보가 없는 날은 예약 큐 처리 결과와 알림 | STEP 5·6·7 |
-| 믿을 수 있는 데이터 | GitHub `KoreaPlug-Draft.md`(판정 기준, `?cb=` 필수), Notion 후보·서브페이지, WP REST | STEP 0·2·4 |
-| 행동 | 지침 검증 → 후보 수집 → 인증 → 관문 판정 → 업로드 → SEO 설정 → 알림 | STEP 0~7 |
-| 하지 말아야 할 작업 | AdSense 로더 건드리기(스니펫 999 끄기·전역 헤더에 넣기), 옛 방식(v12) 초안 업로드, 앱 전용 화면 캡처 시도, 이중 슬래시 URL | STEP -1 · [2-v13] · STEP 4 앱 전용 판정 |
-| 채널 | WP REST(앱 비밀번호) · Claude in Chrome(점수·Schema만) · Notion · 알림 200자 | STEP 3·6·7 |
-| 언제 | 예약 작업 설정 시각 (문서에 시각 없음) | — |
-| 무엇을 / 왜 | 작성된 영어 원고를 SEO 기준을 통과한 초안으로 만들어, 발행 대기열이 끊기지 않게 한다 | — |
-| KPI ✳ | 선행: 후보 대비 초안 업로드 성공 수 · SEO 게이트 통과율 / 결과: 발행 글의 노출·클릭(이상은 5번이 잡음) | STEP 6 [6h] · STEP 7 |
-<!-- AGENT-CARD:END -->
-
 > 🖥️ **실행 환경 공통(2026-11-18 새 PC 이전)** — 이 블록이 문서 안의 옛 경로·셸 전제보다 우선한다.
 > - **연결 폴더 루트 `CR`** = `get_device_info.connectedFolders` 첫 항목(현재 `C:\Users\USER\Documents\Claude`, 이전 PC는 `C:\Users\win\Documents\Claude`). 문서의 `{CR}`·`$HOME/mnt/Claude`·`~/mnt/Claude`는 모두 이 폴더를 가리킨다. 사용자 이름(`win`/`USER`)을 경로에 박아 쓰지 않는다.
 > - **실행 모드**: 도구 목록에 `mcp__remote-devices__device_bash`가 있으면 **셸 모드**(문서의 bash 블록을 PC 셸에서 그대로). 없으면 **브리지 모드** — PC 미연결이 아니므로 종료하지 않고 아래로 바꿔 수행한다(새 PC 기본).

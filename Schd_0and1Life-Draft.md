@@ -1,23 +1,5 @@
 # Schd_0and1Life-Draft — WordPress Draft 업로드 루틴 (Cowork 예약 작업용)
 
-<!-- AGENT-CARD:START v1 -->
-## 🧭 에이전트 카드 (표준 틀 v1 · 원문: `AgentCard-Standard.md` §5)
-
-> 이 카드는 **요약과 색인**이다. 규칙은 본문 조항이 기준이며, 카드와 본문이 다르면 본문을 따른다. 카드에 수치를 새로 복사하지 않는다. 루틴의 상태는 실행 여부가 아니라 **결과물이 나왔는지**로 판단한다.
-
-| 요소 | 내용 | 본문 위치 |
-|---|---|---|
-| 역할 | 0and1Life 원고를 WP 초안으로 올리고 Rank Math·GeneratePress 설정, 발행 관문 판정까지 한다 | 머리말 |
-| 결과물 ✳ | 후보 글마다 WP 초안과 Notion `Draft일`(또는 `보류(오래된 초안)`), 반려 시 반려 로그 행, 완료 알림 1건 | STEP 5·6 · [4f] · STEP 7 |
-| 믿을 수 있는 데이터 | GitHub `0and1Life-Draft.md`(`?cb=` 필수), Notion 현황표·서브페이지, WP REST | STEP 0·2·4 |
-| 행동 | 지침 검증 → 후보 수집 → 인증·카테고리 → 필드 추출 → 업로드 → 에디터 설정 → 알림 | STEP 0~7 |
-| 하지 말아야 할 작업 | 에디터 탭이 열린 채로 REST 본문 쓰기, Notion에 정해진 2곳 외 기록, 불필요한 승인 요청 호출 | 저장 순서 규약 · Notion 기록 최소화 · 무인 실행 원칙 |
-| 채널 | WP REST · Claude in Chrome(에디터) · Notion · 알림 | STEP 3·6·7 |
-| 언제 | 예약 작업 설정 시각 (문서에 시각 없음) | — |
-| 무엇을 / 왜 | 네이버 모바일 독자가 읽을 글을 SEO와 화면 기준을 통과한 상태로 발행 대기열에 올린다 | — |
-| KPI ✳ | 선행: 초안 업로드 성공 수 · 반려 건수와 사유 / 결과: 서치어드바이저 모바일 클릭·CTR(6번 레이더 데이터) | STEP 7 · [4f] |
-<!-- AGENT-CARD:END -->
-
 > 🖥️ **실행 환경 공통(2026-11-18 새 PC 이전)** — 이 블록이 문서 안의 옛 경로·셸 전제보다 우선한다.
 > - **연결 폴더 루트 `CR`** = `get_device_info.connectedFolders` 첫 항목(현재 `C:\Users\USER\Documents\Claude`, 이전 PC는 `C:\Users\win\Documents\Claude`). 문서의 `{CR}`·`$HOME/mnt/Claude`·`~/mnt/Claude`는 모두 이 폴더를 가리킨다. 사용자 이름(`win`/`USER`)을 경로에 박아 쓰지 않는다.
 > - **실행 모드**: 도구 목록에 `mcp__remote-devices__device_bash`가 있으면 **셸 모드**(문서의 bash 블록을 PC 셸에서 그대로). 없으면 **브리지 모드** — PC 미연결이 아니므로 종료하지 않고 아래로 바꿔 수행한다(새 PC 기본).
