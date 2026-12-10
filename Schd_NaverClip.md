@@ -1,4 +1,4 @@
-# Schd_NaverClip — (15번 aipick · 16번 kids) 9번·12번 글의 상품 → 네이버 클립(쇼핑 커넥트) 제작·업로드 루틴 (Cowork 예약 작업용, v2.7 2026-12-09)
+# Schd_NaverClip — (15번 aipick · 16번 kids) 9번·12번 글의 상품 → 네이버 클립(쇼핑 커넥트) 제작·업로드 루틴 (Cowork 예약 작업용, v2.8 2026-12-10 — 일레븐랩스 확정 설정: Multilingual v2 · Suzy · 속도 1.2 · 대본 통째 1회 · 원음 그대로)
 
 > 🖥️ **실행 환경 공통** — 이 블록이 문서 안의 경로·셸 전제보다 우선한다.
 > - **연결 폴더 루트 `CR`** = `get_device_info.connectedFolders` 첫 항목(현재 `C:\Users\USER\Documents\Claude`). 문서의 `{CR}`·`$HOME/mnt/Claude` 는 모두 이 폴더. 사용자 이름을 경로에 박아 쓰지 않는다.
@@ -63,6 +63,11 @@
 - → **16번 소재 = kidspick 블로그(`wishnote_`) RSS 에서 공개 시각이 어제(KST)인 글**(STEP 1-K). `run_state.json` 의 발행 예정일은 쓰지 않는다(12/09 실측: 낮잠이불은 1209 예정 · RSS 공개 12/09 06:38, 예정일과 실제 공개일이 다를 수 있음).
 - → 그 글의 1위 클립이 이미 있으면 **만들지 않고 하루 쉰다**(지난 글로 거슬러 가지 않는다). v1.1 의 '하루씩 거슬러 가기'·'최근 7일'을 대신한다.
 - → 12/09 확인: 클라우드·PC 셸 둘 다 `https://rss.blog.naver.com/wishnote_.xml` 200.
+
+**사용자 지시(2026-12-10, v2.8 — 15·16 둘 다 · 일레븐랩스 설정만)**
+- (8번 인스타 루틴 치이카와 해피밀 회차 검수) "소리가 커졌다가 작아졌다가 한다 · 잡음" → "물속에 들어가 있는 듯한 음질" → (Flash 원본) "이것도 물소리가 나는데?" → (Multilingual v2 시험) "깨끗하다" → (속도 1.2 샘플) "굿. 이설정으로 모든걸 뽑는다. 그리고 추가적으로 15,16번 루틴도 해당 일레븐렙스의 설정을 지침에 넣어줘."
+- "일레븐랩스에서의 속도를 너는 변경하지 마라" · "기존에 뽑았던걸 다시 뽑진 않는다".
+- → **STEP V 전면 개정**: 모델 `eleven_v4` → **`eleven_multilingual_v2`** · 목소리 Anna Kim → **Suzy**(`RiILOnUDO6p7SKXkjTWr`) · 일레븐랩스 `speed 1.2` 고정 · 문장마다 생성 → **대본 통째 1회** · 받은 뒤 배속·잡음 제거 금지, 문장별 볼륨만(`_tools\el\el_level.py`) · 이미 받은 음성은 다시 만들지 않는다(문장 삭제는 원음에서 잘라 냄). 그 밖의 단계는 v2.7 그대로.
 
 **사용자 지시(2026-12-07, v2.6 — 15·16 둘 다 · 내레이션 앞 1초 · 4단 흐름 · 실사+제품 사진)**
 - "영상을 올릴때 나레이션이 1초 정도 앞에서 짤린다. 다음부터 감안해줘."
@@ -135,7 +140,7 @@
 | 레퍼런스 | `{CR}\naver_clip\refs\{YYYY-Www}.md` · (v1.4) 받은편지함 `{CR}\naver_clip\refs\inbox\` | STEP W — 받은편지함 = 사용자가 폰에서 본 잘된 클립의 캡처(jpg/png)·링크 메모(txt). 읽기만, 처리한 것은 `refs\inbox\_seen.json` 에 이름만 적는다 |
 | (v2.6) 4단 흐름 레퍼런스 | 12/07 사용자 캡처 4장(숏폼 'STEP 1~4' 자막 — 장면으로 시작 · 잃는 것 · 바뀐 것 · 해결법) — 파일이 있으면 `{CR}\naver_clip\refs\screen_2026-12-07_4step_{1~4}.png` | S-2 · S-4 4번의 근거. 형식(흐름·두 줄 큰 자막·머리 칩)만 쓰고 인물·문구는 쓰지 않는다 |
 | 내레이션(초안·예비) | 아래 STEP 4 `tts.py` | Edge SunHi +42%, 낱말 시각 기록 — 대본을 고치고 시험하는 동안, 그리고 STEP V 조건이 안 될 때 |
-| (v2.5) 내레이션(완성본) | ElevenLabs MCP `creative_generate_speech`(STEP V) | 목소리 `Anna Kim - Tender, Calm and Clear`(`voice_id uyVNoMrnUku1dZyVEXwD` · 12/06 사용자 지시 "가장 많이 사용하는 목소리로" — `creative_list_voices`(ko · 최근 1년 사용량 순·인기 순) 둘 다 1위. 사용자가 다른 목소리를 정하면 이 줄만 바꾼다) · 모델 `eleven_v4` · 문장마다 1개씩 · 회차 폴더 `eleven\`(문장별 mp3 + `manifest.json`) |
+| (v2.8) 내레이션(완성본) | ElevenLabs MCP(STEP V) — `creative_generate_speech`(견적·노드) → `creative_update_node`(speed 1.2) → `creative_run_flow_nodes` · 정리 `{CR}\naver_clip\_tools\el\el_level.py` | 목소리 **Suzy `RiILOnUDO6p7SKXkjTWr`** · 모델 **`eleven_multilingual_v2`** · 속도 **1.2**(12-10 사용자 확정 — 8·15·16번 공통) · **대본 통째 1회** · 회차 폴더 `eleven\`(`full.mp3`·`words.json`·`sentences.json`·`narr_el.wav`·`manifest.json`) · (구) Anna Kim·`eleven_v4`·문장마다 생성은 쓰지 않는다 |
 | 렌더 | OpenMontage `hyperframes_compose`(커밋 `2e003e65fa99a0f329478a2c1cdcf26bc481933a`, HyperFrames `0.9.80`) + HF 키트(`leejc0404/blog` `tools/hf`) | 8번 루틴과 같은 준비 코드(STEP 5 ①) |
 | 효과음·믹스·싱크 | `{CR}\instagram\relay\build_reel_sfx_v2.py` · `{CR}\instagram\2026-11-28\base-rate-hike-loan-interest\mix.py`·`verify_hf_sync.py` | 스테이징해서 복사 |
 | 업로드 폴더 | 구글 드라이브 `naver_clip` (folder id `1TKOhyXntKPEDlLSLGla8IgN8rwCa1AOs` · https://drive.google.com/drive/folders/1TKOhyXntKPEDlLSLGla8IgN8rwCa1AOs) | 파일 이름 `{YYYY-MM-DD}_{src}_{영문 slug}.mp4` = PC 작업 폴더 이름 + `.mp4` (예: `2026-11-28_aipick_neck-warmer.mp4`) · **영상 크기 제한 없음(v1.2)** — 경로는 STEP 8 ③ |
@@ -147,7 +152,7 @@
 | (v2.0) 순위형 키트(15번 예비) | `{CR}\naver_clip\_tools\rank_v1\` — `index.html`(화면 · 시간 함수 `window.seek(t)`) · `data.js`(회차 데이터 — **회차마다 이것만 새로 쓴다**) · `audio.js`(120BPM 비트 → `track.wav`) · `render.js`(60fps · 서브프레임 3 · tmix) · `snap.js`(박 점검) | 견본 회차 `naver_clip\2026-11-30_aipick_humidifier\rank\` |
 | 견본 회차 | `{CR}\instagram\2026-11-28\neck-warmer-review-4005\v2_2d\` | 2D 점판 → 막대(`om_index.html`·`build_hf_vars.py`) — 구조 참고용. **이 루틴의 구성(STEP 3)은 견본보다 구매 중심이다** |
 
-설정값(v2.4 스토리형 · 15번 기본): `DUR = 21~25초(문장 8개 안팎 · v2.6 앞 여백 1초 포함)` · `FPS = 30` · `SIZE = 1080×1920` · `VOICE = 완성본 ElevenLabs(STEP V) · 초안·예비 Edge ko-KR-SunHiNeural +42% · 내레이션만` · `LEAD = 첫 내레이션 1.1초 시작(v2.6)` · `FONT = Pretendard` · `색 = 사진 위 흰 글자 + 강조 노랑 띠` · `광고 = 끝 가격 장면 2초` · `UPLOAD = 아래 줄과 같음`
+설정값(v2.4 스토리형 · 15번 기본): `DUR = 21~25초(문장 8개 안팎 · v2.6 앞 여백 1초 포함)` · `FPS = 30` · `SIZE = 1080×1920` · `VOICE = 완성본 ElevenLabs(STEP V — Multilingual v2 · Suzy · 속도 1.2 · 통째 1회 · 원음 그대로) · 초안·예비 Edge ko-KR-SunHiNeural +42% · 내레이션만` · `LEAD = 첫 내레이션 1.1초 시작(v2.6)` · `FONT = Pretendard` · `색 = 사진 위 흰 글자 + 강조 노랑 띠` · `광고 = 끝 가격 장면 2초` · `UPLOAD = 아래 줄과 같음`
 설정값(v2.0 순위형 · 15번 예비): `DUR = 20초(120BPM 10마디)` · `FPS = 60(서브프레임 3 모션블러)` · `SIZE = 1080×1920` · `VOICE = Edge ko-KR-SunHiNeural +42% 내레이션 · BGM·비트 없음(v2.3)` · `앞 3초 = 썸네일 장면(R-2b · v2.6 앞 여백 포함) → 전체 23초` · `LEAD = 첫 내레이션 1.0초 이후(v2.6)` · `FONT = Pretendard 하나` · `색 = 바탕 #E7E5E0 · 글자 #111 · 강조 노랑(별·장면 핵심 단어에만)` · `UPLOAD = 아래 줄과 같음`
 설정값(구성 A·B·C): `DUR = 21~31초(v2.6 앞 여백 1초 포함)` · `FPS = 30` · `SIZE = 1080×1920` · `VOICE = Edge ko-KR-SunHiNeural +42%, 문장 간격 0.16초` · `LEAD = 첫 내레이션 1.0초 이후(v2.6)` · `BGM = 없음` · `PRODUCT_PER_CLIP = 1(15번) · 3(16번 순위형 — 스티커 기준은 1위)` · `TECHNIQUES = 회차마다 3~4개, 직전 3회차와 시그니처 기법 겹치지 않음` · `UPLOAD = 구글 드라이브 naver_clip 폴더(네이버 클립 게시는 사용자) · 영상 크기 제한 없음 — 크기 때문에 재압축·화질 낮추기 금지(v1.2)`
 
@@ -419,34 +424,49 @@
 **대본 시험**: Agent 도구로 새 서브에이전트에게 대본 문장만 주고 "(1) 무슨 상품인지 (2) 사고 싶어졌는지 0~10과 이유 (3) 막힌 말 (4) 첫 문장만 듣고 계속 볼지"를 받는다. (2) ≥ 7 · (3) '모름' 0 · (4) 본다 — 아니면 고쳐 다시(최대 3판, 그래도 안 되면 훅을 다른 공식으로 1판 더).
    - **v1.1: 대본 시험 점수로 회차를 멈추지 않는다.** 4판 뒤에도 7 미만이면 가장 좋은 판으로 STEP 4 이하를 계속하고, 걸림돌(예: 데이터에 없는 크기·옵션)을 `concepts.md` 와 알림에 적는다. 데이터에 없는 정보를 지어 넣지 않는다.
 
-## STEP V. 완성본 음성 — ElevenLabs (v2.5 · 15·16 둘 다 · 모든 구성)
-> 목표: 크레딧을 대본이 굳은 뒤에만, 문장 단위로, 한 번씩만 쓴다. 12/06 확인: 무료 요금제 월 10,000 크레딧(`account_get_usage` — 남은 크레딧 = `character_limit − character_count`).
+## STEP V. 완성본 음성 — ElevenLabs (v2.8 · 15·16 둘 다 · 모든 구성 · 2026-12-10 사용자 확정 설정)
+> 목표: 크레딧을 대본이 굳은 뒤에만, **편마다 한 번**, 원음 그대로 쓴다. 무료 요금제 월 10,000 크레딧(`account_get_usage` — 남은 크레딧 = `character_limit − character_count`) · 8번 인스타 루틴과 같은 계정을 쓴다.
 
-**V-1. 초안은 Edge** — 대본 쓰기·대본 시험(STEP 3 방식: 새 서브에이전트에게 **문장만** 주고 무슨 상품인지·사고 싶은지·막힌 말·첫 문장만 듣고 계속 볼지 — 스토리형 STEP S·S-K 에도 이 시험을 넣는다)·박 점검·화면 맞추기는 지금처럼 STEP 4 `tts.py`/`narr.py`(Edge)로 한다. 이 동안 ElevenLabs 를 부르지 않는다.
+> **확정 설정(2026-12-10 사용자 청취 확인 "굿. 이 설정으로 모든걸 뽑는다" · 8·15·16번 공통)** — 바꾸지 않는다.
+> | 항목 | 값 |
+> |---|---|
+> | 모델 | `eleven_multilingual_v2` |
+> | 목소리 | Suzy `RiILOnUDO6p7SKXkjTWr`(v2.5 의 Anna Kim·`eleven_v4` 를 대신한다) |
+> | 속도 | 일레븐랩스 `voice_settings.speed = 1.2`(일레븐랩스가 받는 최대값 — 1.3·1.5 를 넣어도 1.2 로 잘린다, 12-10 실측) |
+> | 그 밖의 음성 설정 | 보내지 않는다(목소리 기본값) |
+> | 출력 | `mp3_44100_128`(커넥터 기본) |
+> | 생성 단위 | **대본 전체를 한 번에 1개**(`generations_count = 1`) — 문장마다 따로 만들지 않는다 |
+> | 받은 뒤 | **원음 그대로.** 문장별 고정 이득(볼륨)만 맞춘다 |
+>
+> ⛔ **금지 — 2026-12-09~10 8번 회차 실측으로 음질을 망가뜨린 것들**: Flash v2.5 모델(전문가 클론 목소리를 Flash 로 돌리면 원본부터 '물소리') · 문장마다 따로 생성해 이어 붙이기(문장마다 크기가 6~7 LU 달라 '커졌다 작아졌다') · 받은 뒤 배속(`atempo`·`rubberband` — '뭉개짐·물속 소리') · 잡음 제거(`afftdn`) · 24kHz 다운샘플·mp3 재인코딩 · 이미 받은 음성을 다시 생성하기.
 
-**V-2. 부르기 전 확인(대본 시험을 통과한 — v1.1 규칙으로 가장 좋은 판을 정한 — 뒤 한 번)**
-1. 도구가 있는지: 없으면 ToolSearch 로 `Elevenlabs` 를 1번 찾는다. 없으면 그 편은 Edge.
-2. **받을 길 확인(크레딧 0 · 12/06 실측으로 추가)**: 클라우드 셸에서 `curl -s -o /dev/null -m 8 -w '%{http_code}' https://elevenlabsusercontent.com/` — `000` 이면 만든 음성을 가져올 수 없다. PC 셸(`device_bash`)에서도 같은 명령이 `000` 이면 **생성하지 않고 그 편은 Edge**(만들어도 받지 못해 크레딧만 쓴다). 둘 중 닿는 쪽에서 받는다.
+**V-1. 초안은 Edge** — 대본 쓰기·대본 시험(STEP 3 방식: 새 서브에이전트에게 **문장만** 주고 무슨 상품인지·사고 싶은지·막힌 말·첫 문장만 듣고 계속 볼지 — 스토리형 STEP S·S-K 에도 이 시험을 넣는다)·박 점검·화면 맞추기는 지금처럼 STEP 4 `tts.py`/`narr.py`(Edge)로 한다. 이 동안 ElevenLabs 를 부르지 않는다. (v2.8) Edge 초안 길이 × 1.15 가 그 구성의 최대 길이를 넘으면 **생성 전에** 문장을 줄여 놓는다(12-10 실측: Edge +42% 23.0초 → Multilingual v2 speed 1.2 25.5초).
+
+**V-2. 부르기 전 확인(대본 시험을 통과한 — v1.1 규칙으로 가장 좋은 판을 정한 — 뒤 한 번 · 크레딧 0)**
+1. 도구: ToolSearch 로 `mcp__Elevenlabs_MCP__account_get_usage`·`creative_generate_speech`·`creative_update_node`·`creative_get_flow_node`·`creative_run_flow_nodes`·`creative_get_flow_run_status` 를 한 번에 불러온다. 없으면 그 편은 Edge.
+2. **받을 길 확인**: 클라우드 셸에서 `curl -s -o /dev/null -m 8 -w '%{http_code}' https://elevenlabsusercontent.com/` — `000` 이면 PC 셸(`device_bash`)에서도 같은 명령. **둘 다 `000` 이면 생성하지 않고 그 편은 Edge**(만들어도 받지 못해 크레딧만 쓴다). 둘 중 닿는 쪽에서 받는다(12-09·12-10 실측: 둘 다 403 = 열림).
 3. `account_get_usage` 1번 → **남은 크레딧이 300보다 적으면 그 편은 Edge.**
-4. 첫 문장을 `creative_generate_speech`(`estimate_only: true`)로 1번 값을 본다(12/06 실측: `eleven_v4` 1글자 = 1크레딧 — 22자 문장 22크레딧)(크레딧 안 씀) → 글자당 값으로 편 전체 예상(읽는 말 `say` 글자 수 합)을 셈한다. **예상이 남은 크레딧보다 크면 그 편은 Edge**(한 편에 두 목소리를 섞지 않는다).
+4. **대본 한 덩어리** `P` = 문장마다 읽는 말(`say` — 숫자는 한글로)을 공백 하나로 이은 것(문장 끝 `.`·`?` 를 꼭 남긴다 — 받은 뒤 낱말 시각으로 문장을 다시 나누는 기준이다). `creative_generate_speech(estimate_only: true, prompt: P, model_id: "eleven_multilingual_v2", voice_id: "RiILOnUDO6p7SKXkjTWr", generations_count: 1)` → 견적(크레딧 안 씀 · Multilingual v2 = 글자당 1크레딧 — 12-10 실측 255자 255크레딧) + 이 호출이 만든 `flow_id`·`node_id`(이 노드를 그대로 쓴다). **견적이 남은 크레딧 − 300 보다 크면 그 편은 Edge**(한 편에 두 목소리를 섞지 않는다).
 
-**V-3. 만들기 — 문장마다 따로, 한 번에 1개**
-- 문장(자막 조각) 하나에 `creative_generate_speech` 한 번: `prompt` = 그 문장의 읽는 말(`say` — 숫자는 한글로) · `voice_id` = 실행 자산 표의 값 · `model_id: "eleven_v4"` · **`generations_count: 1`**(기본값 2 를 쓰지 않는다) · 둘째 문장부터는 첫 호출이 돌려준 `flow_id` 를 넘긴다.
-- 결과는 `creative_get_flow_run_status`(`flow_id`·`session_ids`)를 `poll_after_seconds` 간격으로 확인한다 — **확인은 다시 만들기가 아니다.**
-- 받은 음성은 `eleven/{두 자리 순번}_{문장 sha1 앞 8자}.mp3` 로 저장하고 `eleven/manifest.json` 에 `{text, say, file, generation_id, dur}` 를 적는다(결과 주소 = `creative_get_flow_run_status` 의 `media[].url` — `elevenlabsusercontent.com` 의 서명된 mp3 주소. 닿는 셸에서 `curl -s -o` 로 받는다. **12/06 실측: 생성은 무료 요금제에서 성공(Suzy · 22자 · 3.36초 · 22크레딧)했지만 클라우드 셸·PC 셸은 이 주소에 닿지 못했고(`000`), 웹 가져오기는 `robots_disallowed`, 브라우저에서 base64 로 꺼내는 길은 도구가 막는다** — 그래서 V-2 의 2번 확인이 통과하기 전에는 생성하지 않는다. 전제조건 표의 '음성 파일을 받을 길' 참고).
-- ⛔ **실패해도 같은 생성을 다시 부르지 않는다**(도구 오류·시간 초과·`has_failures` 모두 — 다시 부르면 한 번 더 쓴다). 한 문장이라도 실패하면 그 편은 Edge 로 만든다. 이미 받은 문장은 `eleven/` 에 남겨 둔다.
+**V-3. 만들기 — 대본 통째로 1번**
+- `creative_update_node(flow_id, node_id, model_parameters: {"voice_id": "RiILOnUDO6p7SKXkjTWr", "voice_settings": {"speed": 1.2}})` → `creative_get_flow_node` 로 `model_id = eleven_multilingual_v2` 와 `voice_settings.speed = 1.2` 가 들어갔는지 **확인한 뒤에만** 생성한다(생성 전이라 크레딧 0).
+- `creative_run_flow_nodes(flow_id, [node_id], generations_count: 1)` — **한 번만.** 결과는 `creative_get_flow_run_status`(`flow_id`·`session_ids`)를 `poll_after_seconds` 간격으로 확인한다 — **확인은 다시 만들기가 아니다.**
+- 받기(결과 주소는 몇 시간 뒤 만료 — 바로): `media[0].url` 을 닿는 셸에서 `curl -s -o eleven/full.mp3 "{url}"`(200 + `file` 이 Audio). 같은 결과의 `media[0].words` 를 `eleven/words.json = [{text, start, end}]` 로 저장한다. `eleven/manifest.json = {model, voice_id, speed: 1.2, prompt: P, flow_id, node_id, generation_id, credits, dur}`.
+- ⛔ **실패해도 같은 생성을 다시 부르지 않는다**(도구 오류·시간 초과·`has_failures` 모두 — 다시 부르면 한 번 더 쓴다). 실패하면 그 편은 Edge 로 만든다.
 
-**V-4. 맞추기**
-- 문장 길이 = `ffprobe` · 낱말 시각은 글자 수 비례로 나눈다(`tts.py` 의 `words_for` 예비 셈) → `timing.json` 을 ElevenLabs 길이로 다시 쓰고 `build_hf_vars.py`/`render.py` → 렌더는 **이때 한 번**(Edge 로 미리 본 화면은 샷 점검까지만).
-- 문장 사이 0.16초(스토리형 0.22~0.3초). 첫 문장 시작은 앞 여백(v2.6 — 1.0초, 스토리형 1.1초) 그대로. 속도는 받은 그대로 — 편 전체가 31초를 넘을 때만 전 문장에 같은 `atempo`(1.15 이하). 그래도 넘치면 문장을 빼고(다시 만들지 않는다) 화면을 맞춘다.
+**V-4. 맞추기 (크레딧 0 · 원음 보존)**
+- 클라우드 회차 폴더에서 `python3 el_level.py`(`{CR}\naver_clip\_tools\el\el_level.py` 를 복사) → `eleven/sentences.json`(문장별 시작·끝 — 원음 기준 초) + `eleven/narr_el.wav`(원음 + 문장별 고정 이득만). 스크립트가 원음 보존(문장별 상관 ≥ 0.99)과 문장 크기 차이(≤ 2 LU)를 스스로 검사한다 — 종료코드 1 이면 가공이 끼어든 것이니 원인을 빼고 다시(음성은 다시 만들지 않는다).
+- **장면 시각 = `sentences.json`**: 키트의 장면(문장) 시작·길이를 이 값으로 다시 쓴다 — 장면 경계 = 앞 문장 끝과 다음 문장 시작의 가운데, 자막은 그 문장의 `start`~다음 문장 `start`. 낱말 단위 사건은 `words.json` 의 그 낱말 `start` 로 맞춘다(글자 수 비례로 나누지 않는다).
+- **내레이션 배치 = `narr_el.wav` 한 줄을 앞 여백(v2.6 — 1.0초, 스토리형 1.1초)에 통째로 놓는다.** 문장별로 잘라 다시 잇지 않는다. 스토리형 키트(`story_v1`)는 `narr.wav` 자리에 `narr_el.wav` 를(앞에 1.1초 무음), 16번 키트(`nc6_story`)는 `assemble.py` 의 내레이션 입력을 `narr_el.wav` 하나로(`LEAD = 1.0`) 바꾼 사본을 쓴다 — 키트 원본 폴더는 고치지 않는다.
+- 믹스는 내레이션 전체에 같은 이득 한 번(-16 LUFS)만, 마지막에 AAC 한 번. 배속·잡음 제거·리샘플을 넣지 않는다.
+- 편 전체가 그 구성의 최대 길이를 넘으면 **속도를 바꾸지 않고** 문장을 뺀다 — 이미 받은 음성은 다시 만들지 않는다: `sentences.json` 기준으로 그 문장 구간을 원음에서 잘라 내고(쉼 가운데에서 자름) `el_level.py` 를 다시 돌린 뒤 화면을 맞춘다. 렌더는 **이때 한 번**(Edge 로 미리 본 화면은 샷 점검까지만).
 
-**V-5. 고칠 때 — 바뀐 문장만**
-- 처음 보는 사람 시험에서 문장을 고치면 **글자가 바뀐 문장만** V-2 의 2번(남은 크레딧 300 이상) 확인 뒤 다시 만든다. `manifest.json` 의 `text` 가 같은 문장은 그대로 쓴다. 화면·순서·사진만 바뀐 것은 음성을 다시 만들지 않는다.
-- 고친 문장을 만들 크레딧이 없으면 고치기 전 문장으로 두고 화면을 맞추거나, 그 편 전체를 Edge 로 바꾼다(섞지 않는다).
+**V-5. 고칠 때 — 다시 만들지 않는 것이 먼저**
+- 처음 보는 사람 시험에서 화면·자막·순서·사진만 바뀌면 음성은 그대로 쓴다. 문장 **삭제**는 V-4 의 '잘라 내기'로(크레딧 0).
+- 문장 **추가·변경**이 꼭 필요하면 대본 전체를 V-2 확인(남은 크레딧 300 이상) 뒤 V-3 으로 한 번 더 만든다(문장 하나만 따로 만들어 끼우지 않는다 — 크기·톤이 달라진다). 크레딧이 없으면 고치기 전 대본으로 두고 화면을 맞추거나, 그 편 전체를 Edge 로 바꾼다(섞지 않는다).
 
-**V-6. 기록** — `concepts.md` 에 `음성: ElevenLabs {목소리 이름} · 문장 {n}개 · 쓴 크레딧 {전−후} · 남은 {n}` 또는 `음성: Edge(사유: 남은 크레딧 {n} / 도구 없음 / 생성 실패 / 받기 실패)`. ledger `audio: "elevenlabs"|"edge"`·`audio_credits`. 저장: `eleven\` 폴더를 회차 폴더에 함께. 알림(STEP 9)에 `🔊 음성:` 줄.
-- 속도(12/06 실측): 같은 문장이 Edge +42% 는 1.9초, ElevenLabs Suzy 는 3.4초 — 7문장 스토리형은 30초를 넘기 쉬우니 V-4 의 `atempo` 를 먼저 본다.
-- 한 달 크레딧 어림(12/06): 한 편 250자 안팎 × 15·16번 매일 ≈ 월 15,000 > 무료 10,000 — 달 중순 뒤에는 Edge 로 떨어질 수 있다(정상 동작).
+**V-6. 기록** — `concepts.md` 에 `음성: ElevenLabs Suzy(Multilingual v2 · 속도 1.2 · 통째 1회) · 문장 {n}개 · 쓴 크레딧 {전−후} · 남은 {n} · 원음 보존 {최소 상관}` 또는 `음성: Edge(사유: 남은 크레딧 {n} / 도구 없음 / 생성 실패 / 받기 실패)`. ledger `audio: "elevenlabs"|"edge"`·`audio_credits`·`audio_model: "eleven_multilingual_v2"`. 저장: `eleven\`(`full.mp3`·`words.json`·`sentences.json`·`narr_el.wav`·`manifest.json`)을 회차 폴더에 함께. 알림(STEP 9)에 `🔊 음성:` 줄.
+- 한 달 크레딧 어림(12-10): 한 편 250자 안팎 × 15·16번 매일 ≈ 월 15,000 + 8번 인스타 ≈ 월 7,500 > 무료 10,000 — 달 중순 뒤에는 Edge 로 떨어질 수 있다(정상 동작).
 
 ## STEP 4. 내레이션·값 (클라우드)
 1. `script.json` = `[{"key":"S1","lines":[{"text":"화면·자막","say":"읽기용(선택)"}]},…]` (S1~S5 = 박 ①~⑤).
@@ -619,7 +639,7 @@ python3 build_reel_sfx_v2.py reel-final_timeline.json sfx.wav && python3 mix.py 
 7. ⛔ 드라이브 공유 설정 변경·파일 삭제·다른 폴더 이동 금지. 네이버 로그인·클립 게시 금지.
 
 ## STEP 9. 알림 (PushNotification 1회 · 한글)
-- (v2.5) 모든 완료 알림에 `🔊 음성: ElevenLabs {목소리} · 크레딧 {쓴 양} 사용 · 남은 {n}` 또는 `🔊 음성: Edge({사유})` 줄을 더한다.
+- (v2.5 → v2.8) 모든 완료 알림에 `🔊 음성: ElevenLabs Suzy(Multilingual v2 · 속도 1.2 · 통째 1회) · 크레딧 {쓴 양} 사용 · 남은 {n}` 또는 `🔊 음성: Edge({사유})` 줄을 더한다.
 - (v2.3) 모든 완료 알림에 `🖼 썸네일: 사람 컷 {판매처/Google Flow/없음} · 🔊 내레이션만` 줄을 더한다.
 - (v2.4) 스토리형(15번 기본) 완료: 첫 줄은 아래 완료와 같고 + `📝 소재` · `🧑 이야기: {화자}({상황} 리뷰 {n}개) — 훅 "{첫 문장}"` · `🖼 이미지: 판매처 {n}장 · Flow 실사 {n}장` · `🔊 내레이션만` · `🧪 시험: 버튼 {b}/10{ · 걸림돌}` · `🛒 스티커: "{1위 short}"` · `📋 제목` · `🔗` (v2.3 의 썸네일 줄은 쓰지 않는다).
 - (v2.0) 순위형(15번 예비) 완료: 첫 줄은 아래 완료와 같고 + `🏆 순위: 1 {1위}({n}) · 2 {2위}({n}) · 3 {3위}({n}) — 기준 '{라벨}'` · `🧪 시험: 버튼 {b}/10` · `🛒 스티커: "{1위 short}"` · `📋 제목` · `🔗` (훅 코드·기법 줄은 쓰지 않는다).
@@ -641,7 +661,7 @@ python3 build_reel_sfx_v2.py reel-final_timeline.json sfx.wav && python3 mix.py 
 | 소재 없음 · (v2.7) 어제 공개 글 없음 · 어제 공개 글 클립 이미 있음 | 실행 기록만(알림 없음) — 그날은 쉰다 |
 | (v2.7) 블로그 RSS 를 클라우드·PC 셸 모두에서 못 읽음 | 아무것도 만들지 않고 실패 알림(STEP 1 5번) |
 | Edge 음성 실패 | 1회 재시도 → 실패 알림, `retry` |
-| (v2.5) ElevenLabs 남은 크레딧 300 미만 · 편 예상보다 부족 · 도구 없음 · 생성 실패 · 받기 실패 | **다시 부르지 않는다** → 그 편은 Edge 음성으로 완성(실패 아님) · 알림 `🔊 음성: Edge(사유)` |
+| (v2.5 → v2.8) ElevenLabs 남은 크레딧 300 미만 · 편 예상보다 부족 · 도구 없음 · 생성 실패 · 받기 실패 · `el_level.py` 원음 보존 실패 | **다시 부르지 않는다** → 그 편은 Edge 음성으로 완성(실패 아님) · 알림 `🔊 음성: Edge(사유)` |
 | (v2.6) 첫 말소리가 1.0초보다 앞 | 시작값(`narr.py` `t` · `LEAD` · 썸네일 장면 배치)을 고쳐 다시 만든다(업로드 전) |
 | OpenMontage 준비·렌더 실패 | 1회 재시도 → 키트 기본 렌더(`hf_render.py`, 같은 작업 공간 템플릿) → 실패면 `retry` |
 | 싱크·시험 불통과 | STEP 6 대로 고쳐 다시(통과 전에는 업로드하지 않는다) |
@@ -672,12 +692,13 @@ python3 build_reel_sfx_v2.py reel-final_timeline.json sfx.wav && python3 mix.py 
 | (v2.5) ElevenLabs 연결(MCP) · 요금제 — 12/06 무료(월 10,000 크레딧). 무료 요금제의 상업적 이용 조건(광고·수수료 영상) 확인 | ⬜ 확인 권장 |
 | (v2.5) **ElevenLabs 음성 파일을 받을 길 열기** — Claude 설정의 네트워크 허용 목록(조직이면 관리자 설정 → 기능)에 `elevenlabsusercontent.com` 추가. 열리기 전에는 V-2 에서 걸러져 매 편 Edge 로 완성된다(크레딧 소모 없음) | ✅ 2026-12-09 추가 — 클라우드·PC 셸 모두 열림(사이트 응답 403 = 정상, 파일 주소로 받는다) |
 | (v2.6) 판매처 이미지 서버 열기(선택) — 네트워크 허용 목록에 `shop-phinf.pstatic.net` 추가하면 셸로 상세 이미지를 바로 받는다(안 열면 S-3 0번 브라우저 경로) | ⬜ 12/07 실측 — 클라우드 403 · PC 000 |
-| (v2.5) 완성본 목소리 — `Anna Kim`(12/06 사용자 지정: 가장 많이 쓰이는 한국어 목소리). 바꾸려면 목소리 이름만 알려 주기 | ✅ 2026-12-06 |
+| (v2.8) 완성본 음성 — Suzy · `eleven_multilingual_v2` · 속도 1.2 · 대본 통째 1회(12-10 사용자 청취 확인 — 8·15·16번 공통 · v2.5 의 Anna Kim·`eleven_v4` 대체). 바꾸려면 사용자가 지정 | ✅ 2026-12-10 |
+| (v2.8) 정리 스크립트 `{CR}\naver_clip\_tools\el\el_level.py` | ✅ 2026-12-10 저장(치이카와 회차 음성으로 검사: 원음 보존 상관 1.0 · 문장 크기 차이 0.0 LU) |
 | 상품 사진 사용(판매자 상세 사진) 가능 여부 — 쇼핑 커넥트 이용 조건 | ⬜ 확인 권장 |
 
 ## 원라이너
 (v2.6 공통) 첫 내레이션은 1.0초 이후(스토리형 1.1초 · 썸네일 장면이 있으면 그 장면 1.0초) — 화면은 0초부터 훅 → 이야기는 장면 → 잃는 것 → 바뀐 것 → 해결법 → 가격 · 사진은 장면·잃는 것 = 실제 사용 사진, 바뀐 것·가격 = 제품 실물 → 검수에서 첫 말소리 시각을 잰다.
-(v2.5 음성) 대본·대본 시험·화면 맞추기는 Edge → 통과 뒤 남은 크레딧 확인(300 미만이면 Edge 로 완성) → ElevenLabs 로 문장마다 1개씩(`generations_count 1`) → 길이 맞춰 한 번 렌더 → 처음 보는 사람 시험에서 바뀐 문장만 다시 → 실패는 다시 부르지 않고 Edge(STEP V).
+(v2.8 음성) 대본·대본 시험·화면 맞추기는 Edge → 통과 뒤 남은 크레딧 확인(300 미만이면 Edge 로 완성) → ElevenLabs Multilingual v2 · Suzy · 속도 1.2 로 대본 통째 1번(`generations_count 1`) → `el_level.py`(원음 + 문장별 볼륨만) → 문장 시각으로 화면 맞춰 한 번 렌더 → 문장 삭제는 원음에서 잘라 내기 · 다시 만들지 않음 → 실패는 다시 부르지 않고 Edge(STEP V).
 (v2.4-K · 16번 기본) 원천 정하기(0) → RSS 로 어제 공개된 글의 1위 상품 하나 — 이미 클립이 있으면 쉼(1-K · S-K 1) → 후기에서 부모의 구매 상황·이야기 문장·근거 숫자(S-K 2) → 걱정을 묻는 질문 훅(S-K 3) → 대본·화면: 이야기 컷 · 움직이는 배경의 근거 장면 · 가격(이때만 `광고` 2초)(S-K 4) → 렌더(S-K 6) → 검수·저장·드라이브 업로드·알림(S-K 7) → 실행 기록.
 (v2.4 · 15번 기본) 원천 정하기(0) → (v2.7) RSS 로 어제 공개 글 1편(클립 있으면 쉼)·1위 데이터와 리뷰 원본 복사(1 · S-0) → 1위 리뷰에서 가장 많은 상황 세기(S-1) → 장면 질문 훅 + 1인칭 8문장(4단 흐름 + 해결법)·문장마다 근거 리뷰(S-2) → 실제 사용 사진 + 제품 실물 사진(+ Flow 실사)(S-3) → 키트 `story_v1` 로 내레이션(1.1초 시작)·박 점검·렌더(S-4 · `광고` 는 끝 가격 2초만) → 규격·앞 여백·사실 대조·처음 보는 사람 시험(S-5) → 저장(S-6) → 드라이브 업로드(8) → 알림(9) → 실행 기록.
 (v2.0 · 15번 예비 — 순위형) 원천 정하기(0) → 완성 글 고르기·세 상품 데이터 복사(1) → 갈림길(R-0) → 순위 데이터 `data.js`(R-1) → 세 상품 누끼(R-2) → 키트로 박 점검·60fps 렌더 + 썸네일 3초(R-4) → 규격·사실 대조·처음 보는 사람 시험(R-5) → 저장(7) → 드라이브 업로드(8) → 알림(9) → 실행 기록.

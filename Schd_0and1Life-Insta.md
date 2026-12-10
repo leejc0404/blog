@@ -1,4 +1,4 @@
-# Schd_0and1Life-Insta — 발행 글 → 인스타그램 릴스 제작·전달 루틴 (Cowork 예약 작업용, v4.5.1 2026-12-08 — 일레븐랩스 받기 경로 먼저 확인 · 정리·피크 기준 바로잡기)
+# Schd_0and1Life-Insta — 발행 글 → 인스타그램 릴스 제작·전달 루틴 (Cowork 예약 작업용, v4.6 2026-12-10 — 일레븐랩스 확정 설정: Multilingual v2 · Suzy · 속도 1.2 · 대본 통째 1회 · 원음 그대로)
 
 > 🖥️ **실행 환경 공통(2026-11-18 새 PC 이전)** — 이 블록이 문서 안의 옛 경로·셸 전제보다 우선한다.
 > - **연결 폴더 루트 `CR`** = `get_device_info.connectedFolders` 첫 항목(현재 `C:\Users\USER\Documents\Claude`, 이전 PC는 `C:\Users\win\Documents\Claude`). 문서의 `{CR}`·`$HOME/mnt/Claude`·`~/mnt/Claude`는 모두 이 폴더를 가리킨다. 사용자 이름(`win`/`USER`)을 경로에 박아 쓰지 않는다.
@@ -9,6 +9,8 @@
 >   - Windows에서만 되는 일(네이버 확장 큐·`py -3.12` 스크립트) = `{CR}\naver_blog\tasks\run\` · `tasks\pending\`에 JSON을 커밋하고 `device_list_dir`로 `run_done`·`done`을 기다린다(클라우드 `sleep 60`). 큐 서버가 60초 안에 ping에 답하지 않으면 그 부분만 건너뛰고 보고에 `⛔ 큐 서버 꺼짐`을 적는다
 >   - 삭제는 어떤 모드에서도 문서가 허용한 것만, 브리지 모드에서는 할 수 없으므로 보고에 남긴다
 >   - 마지막 '실행 기록 한 줄'은 `{CR}\control_tower\runs\YYYY-MM.jsonl`을 스테이징해 클라우드에서 한 줄 덧붙이고(코드의 `root`를 스테이징 폴더로) `expectedMtimeMs`와 함께 같은 경로로 커밋한다(없으면 새로 만든다)
+
+**v4.6에서 바뀐 것**(2026-12-10 사용자 지시 — 치이카와 해피밀 회차 검수 "나래이션이 느리고 겹친다" → "소리가 커졌다 작아졌다 · 잡음" → "물속에 들어가 있는 듯한 음질" → 원본부터 물소리 → Multilingual v2 시험 "깨끗하다" → "굿. 이 설정으로 모든걸 뽑는다" · "일레븐랩스에서의 속도를 너는 변경하지 마라"(→ 확정 설정 1.2 고정) · "기존에 뽑았던걸 다시 뽑진 않는다"): **일레븐랩스 쪽만 바뀐다.** ① STEP 5-EL 전면 개정 — 모델 `eleven_flash_v2_5` → **`eleven_multilingual_v2`**, 문장마다 생성 → **대본 통째 1회**, 일레븐랩스 `speed 1.2`(최대값), 받은 뒤 배속·잡음 제거·재인코딩 금지, 문장별 볼륨만 맞춤 ② 조립 `tts_el.py` → `tts_el_full.py`(낱말 시각으로 장면·자막) + `level_sentences.py`(문장별 고정 이득) · 믹스 `mix.py` v4(효과음 0.25배 고정 · 덕킹 없음) · 검사 `verify_narration.py`(원음 보존·겹침·문장 크기) — STEP 6-OM ② 에 추가 ③ 이미 받은 음성은 다시 생성하지 않는다(문장 삭제는 원음에서 잘라 냄) ④ 실행 자산·설정값·STEP 8 저장 목록·STEP 11 알림·오류 처리·전제조건·원라이너 갱신. **그 밖의 단계·문구는 v4.5.1 그대로다.**
 
 **v4.5.1에서 바뀐 것**(2026-12-08 사용자 지시 "문제는 해결해라. 지침이나 루틴 수정해야 하면 해라"): ① STEP 5-EL ① — 일레븐랩스를 부르기 **전에** 받기 경로(`elevenlabsusercontent.com`)를 클라우드·PC 셸에서 확인하고, 둘 다 막히면 생성하지 않고 Edge(12-08 회차: 132.5크레딧을 쓰고도 받지 못함) ② STEP 5-EL ③·일간 흐름 Chrome 예외 ③ — Chrome·WP 사이드로드 받기 폐지(자동 승인 분류기 거절) ③ STEP 7 ③ — 피크 기준을 완성 영상 -3dBFS(`mix.py` v2) / 효과음 트랙 -12dBFS 로 나눔(지침 v4.5) ④ STEP 12 — 커버는 허브 썸네일이라 정리 제외 · 휴지통 미지원은 `held` 로 정확히 보고(`cleanup_reel_temp.py` 수정) ⑤ 지침 v4.5 로 I-2-11 ⑤·I-3-1 음성 상충 해소 — `📐 지침-루틴 상충` 줄은 지침 v4.5 커밋 뒤 더 쓰지 않는다. **그 밖의 단계·문구는 v4.5 그대로다.**
 
@@ -78,7 +80,7 @@
 | **포맷 게놈 (v3.10)** | `instagram\formats\formats.json` · `formats\{id}_{이름}\index.html·template.json·example.json·preview.jpg` | 지침 I-3-10. STEP 6 에서 고른 포맷 폴더를 클라우드 키트의 `templates\{id}_{이름}\` 로 복사해 렌더. 새 요소·새 포맷은 **새 폴더로** 저장(기존 폴더는 고치지 않는다) |
 | **HF 값·검증 (v3.10)** | 회차 폴더 `build_hf_vars.py`(장면 목록 → `hf_vars.json` + `reel-final_timeline.json` 큐) · `verify_hf_sync.py`(큐가 전부 같은 값에서 나왔는지·큐마다 화면이 변하는지·0프레임) | 견본: `instagram\2026-10-11\samsung-bonus-tax-refund\` (F02) · `2026-10-10\church-hacking-data-leak-check\` (F04) |
 | **전달 페이지** | `instagram\relay\make_dl_page.py` | `handoff.json` → `reel-dl-latest` 덮어쓰기 |
-| **일레븐랩스 내레이션 (v4.5 기본)** | 커넥터 `Elevenlabs_MCP`(도구는 `ToolSearch` 로 불러온다: `account_get_usage` · `creative_generate_speech` · `creative_get_flow_run_status` · `creative_get_generations`) · 조립 `instagram\relay\tts_el.py`(STEP 5-EL ④ 코드 그대로) | 문장마다 mp3 1개 → `tts/el/{키}_{번호}.mp3` → `tts_el.py` → `tts/{키}.mp3` + `tts/timing.json`(tts.py 와 같은 형식이라 `build_hf_vars.py`·`mix.py` 는 그대로) · 크레딧 = Flash v2.5 기준 글자 수 × 0.5(30초 대본 약 290자 ≈ 146크레딧) |
+| **일레븐랩스 내레이션 (v4.6 기본 — 12-10 확정 설정)** | 커넥터 `Elevenlabs_MCP`(도구는 `ToolSearch` 로 불러온다: `account_get_usage` · `creative_generate_speech` · `creative_update_node` · `creative_get_flow_node` · `creative_run_flow_nodes` · `creative_get_flow_run_status`) · 스크립트 `instagram\relay\el\`(`tts_el_full.py` · `level_sentences.py` · `mix.py` v4 · `verify_narration.py` — 견본 `instagram\2026-12-10\chiikawa-happy-meal-price-8-figures\`) | Multilingual v2 · Suzy · speed 1.2 · **대본 통째 1회** → `tts/el_full/full.mp3` + `words.json` → `tts/timing.json`(장면·자막) + `tts/ALL.wav`(원음 + 문장별 볼륨만) · 크레딧 = 글자 수 × 1(30초 대본 약 255자 ≈ 255크레딧) · (구) 문장별 Flash 조립 `relay\tts_el.py` 는 사용 중지 |
 | **내레이션 키트 (v3.13)** | 견본 회차 `instagram\2026-10-19\claude-cowork-travel-planner\` 의 `script.json`·`tts.py`·`build_hf_vars_v313.py`(회차 폴더에선 `build_hf_vars.py` 로 복사)·`mix.py`·`img\` | `tts.py` v2: `script.json`(`[{key, lines:[{text, say?}]}]`) → **문장마다 따로** 음성을 만들어 0.16초 간격으로 이은 `tts/{키}.mp3` + 문장별 시각 `tts/timing.json`(Edge `ko-KR-SunHiNeural`, `rate='+42%'`, `proxy=$HTTPS_PROXY` — 클라우드에서 `pip install edge-tts`) · `build_hf_vars.py`: 장면 길이 = 낭독 + 0.25초, 자막(`sub`) = 문장 단위, 요소 등장 시각은 `L(장면, 문장번호)` 로 그 문장 시작에 맞춘다 · `mix.py`: 내레이션 + 효과음(0.45배) → `reel-final.mp4` |
 | **포맷 F21 (v3.14 기본)** | `instagram\formats\F21_blog_lock\` | F20 + `frost`(블로그 실물 잠금) · 첫 장면 요소 0프레임 완성형 · 견본 `2026-10-19\claude-cowork-travel-planner\build_hf_vars_v313.py`(v3.14 판) |
 | **포맷 F20 (v3.13 — AI·앱 활용 글 기본)** | `instagram\formats\F20_ai_chat\` | F19 + `chat.type_at`(타이핑) · `reply`(입력 중 점 → AI 답) · `attach`(캡처 카드가 말풍선에 붙음) — 지침 I-2-11 ⑨ |
@@ -92,7 +94,7 @@
 | (구) v8 자산 | `render_reel_v8.py` `build_reel_sfx.py` `verify_reel_sync.py` | **사용 중지.** 지우지 않고 남겨 둔다(과거 회차 재현용) |
 | 엔진 이전 판 | (만들지 않음 — v3.2) | 사용자 지시(10/6)로 사용자 폴더에 백업·이전 판 사본을 만들지 않는다. 회귀 검사용 이전 판은 클라우드 작업 공간에만 둔다 |
 
-설정값: `PUBLISH_MODE = HANDOFF`(기본) · `DAILY_TARGET = 제한 없음`(v4.0.1 — 회차마다 retry 글 + 새 글 1편) · `LOOKBACK_DAYS = 3` · `TOKEN_REFRESH_DAYS = 30` · `IG_API = v23.0` · `REF_SCAN_DAY = 월요일`(KST) · `REF_MAX_POSTS = 6` · `TEMP_KEEP_DAYS = 3` · `CONCEPTS = 3` · `MARKETING_MIN = 3`(지침 I-2-8) · `REEL_MASCOT` **설정하지 않음** · `RENDER = OpenMontage 회차 컴포지션(기본, v4.1) → HF 키트 F27c(대체 1) → 엔진 v12(대체 2)` · `OM_COMMIT = 2e003e65fa99a0f329478a2c1cdcf26bc481933a` · `OM_HF = 0.9.80` · `OM_RENDER_TIMEOUT = 540초` · `FRESH_LOOKBACK = 직전 3회차` · `HF_RENDER_TIMEOUT = 540초` · `HF_INSERT = 엔진 대체 경로에서만 선택(최대 1장면, CTA 제외)` · `HF_TIMEOUT = 420초` · `MODES = M1~M6`(지침 I-2-0-E) · `ENDINGS = E1~E4`, `E4_MAX = 최근 4회차 중 1회`(지침 I-2-10) · `BGM = 만들지 않음`(지침 I-3-1 v3.8) · `NARRATION = 일레븐랩스 eleven_flash_v2_5 · suzy RiILOnUDO6p7SKXkjTWr · 문장마다 1개`(v4.5 — 대체·초안 = Edge ko-KR-SunHiNeural +42%, 지침 I-2-11 v3.13) · `EL_CREDIT_FLOOR = 300`(남은 크레딧이 이보다 적으면 Edge) · `EL_DAILY_PACE = 150`(남은 크레딧 ÷ 다음 충전까지 남은 날 < 150 이면 Edge) · `EL_REEL_CAP = 400`(한 회차 일레븐랩스 사용 상한 — 넘을 상황이면 그 회차는 Edge) · `MAX_DUR = 30초` · `REAL_IMAGE = 공식 출처 실물 1순위`(v4.3) · `BRAND_ASSETS = 브랜드가 나오면 공식 로고 + 공식 제품컷 필수, 캡션 #광고`(v4.4) · `CTA_COLOR = 무대 배경 보색, 엔딩 전용`(v4.3) · `BLIND_PASS = 8/10 + 이득·첫 행동 일치 + 모름 0`(지침 I-5 ⑰)
+설정값: `PUBLISH_MODE = HANDOFF`(기본) · `DAILY_TARGET = 제한 없음`(v4.0.1 — 회차마다 retry 글 + 새 글 1편) · `LOOKBACK_DAYS = 3` · `TOKEN_REFRESH_DAYS = 30` · `IG_API = v23.0` · `REF_SCAN_DAY = 월요일`(KST) · `REF_MAX_POSTS = 6` · `TEMP_KEEP_DAYS = 3` · `CONCEPTS = 3` · `MARKETING_MIN = 3`(지침 I-2-8) · `REEL_MASCOT` **설정하지 않음** · `RENDER = OpenMontage 회차 컴포지션(기본, v4.1) → HF 키트 F27c(대체 1) → 엔진 v12(대체 2)` · `OM_COMMIT = 2e003e65fa99a0f329478a2c1cdcf26bc481933a` · `OM_HF = 0.9.80` · `OM_RENDER_TIMEOUT = 540초` · `FRESH_LOOKBACK = 직전 3회차` · `HF_RENDER_TIMEOUT = 540초` · `HF_INSERT = 엔진 대체 경로에서만 선택(최대 1장면, CTA 제외)` · `HF_TIMEOUT = 420초` · `MODES = M1~M6`(지침 I-2-0-E) · `ENDINGS = E1~E4`, `E4_MAX = 최근 4회차 중 1회`(지침 I-2-10) · `BGM = 만들지 않음`(지침 I-3-1 v3.8) · `NARRATION = 일레븐랩스 eleven_multilingual_v2 · suzy RiILOnUDO6p7SKXkjTWr · speed 1.2 · 대본 통째 1회 · 원음 그대로(문장별 볼륨만)`(v4.6 — 대체·초안 = Edge ko-KR-SunHiNeural +42%, 지침 I-2-11 v3.13) · `EL_CREDIT_FLOOR = 300`(남은 크레딧이 이보다 적으면 Edge) · `EL_DAILY_PACE = 150`(남은 크레딧 ÷ 다음 충전까지 남은 날 < 150 이면 Edge) · `EL_REEL_CAP = 400`(한 회차 일레븐랩스 사용 상한 — 넘을 상황이면 그 회차는 Edge) · `MAX_DUR = 30초` · `REAL_IMAGE = 공식 출처 실물 1순위`(v4.3) · `BRAND_ASSETS = 브랜드가 나오면 공식 로고 + 공식 제품컷 필수, 캡션 #광고`(v4.4) · `CTA_COLOR = 무대 배경 보색, 엔딩 전용`(v4.3) · `BLIND_PASS = 8/10 + 이득·첫 행동 일치 + 모름 0`(지침 I-5 ⑰)
 
 ---
 
@@ -197,7 +199,7 @@ curl -s "https://0and1life.com/wp-json/wp/v2/posts/{ID}?_fields=id,slug,title,da
 8. **쇼핑커넥트 판단 (v3.11 · 지침 I-0)**: STEP 4에서 블록을 찾았을 때만 본다. ① 본문에 블록이 있다 ② 그 물건이 글이 말하는 문제를 직접 푼다 ③ 고른 콘셉트의 영상을 끝까지 보면 그 물건이 사고 싶어질 장면이 이미 있다 — **셋 다 "예"일 때만** `shop.used=true`. 애매하면 `false`(기본값). 물건을 광고하는 장면을 새로 만들지 않는다. `concepts.md` 에 판단 한 줄.
 
 ## STEP 5. 원고 → `build_hf_vars.py`(→ `hf_vars.json` · `reel-final_timeline.json`) · `caption.txt` · `hub_card.json`
-- **(v4.5) 목소리**: 아래 `tts.py`(Edge)는 **대본 길이 재기·대본 시험 단계의 초안용**이다. 대본 시험(STEP 4.5-0 ③)을 통과하면 바로 **STEP 5-EL** 로 최종 내레이션을 만들고, 그 `tts/timing.json` 으로 `build_hf_vars.py` 를 돌린다(Edge 초안 timing 으로 렌더하지 않는다 — 크레딧이 모자라 Edge 로 가는 회차만 예외).
+- **(v4.5 → v4.6) 목소리**: 아래 `tts.py`(Edge)는 **대본 길이 재기·대본 시험 단계의 초안용**이다. 대본 시험(STEP 4.5-0 ③)을 통과하면 바로 **STEP 5-EL** 로 최종 내레이션(Multilingual v2 · Suzy · speed 1.2 · 통째 1회)을 만들고, 그 `tts/timing.json`·`tts/el_full/words.json` 으로 `build_hf_vars.py` 를 돌린다(Edge 초안 timing 으로 렌더하지 않는다 — 크레딧이 모자라 Edge 로 가는 회차만 예외).
 - **(v3.13 기본 경로 — F19 내레이션)**: 견본 회차의 `tts.py`·`build_hf_vars_v313.py`(→ `build_hf_vars.py`)·`mix.py` 를 회차 폴더로 복사 → `python3 tts.py`(Edge 음성, 문장마다 mp3 + `tts/timing.json`; 총 낭독이 30초를 넘으면 **문장 하나를 빼고** 다시) → `build_hf_vars.py` 의 `scenes` 를 이 회차 대본에 맞게 고친다(장면 키 = `script.json` 키, 제목 89px 한 줄, 가운데 = 그 문장의 실물: 본문 캡처 `shot`(읽힐 부분만 `zoom`·`left`) > `chat`·`card`·`panel`, 자막 `sub` 는 자동). 아래 v3.12 의 글 덩어리·행 20자·0.09초/자·모션 3종 규칙은 자막에 적용하지 않는다(지침 I-2-11 ⑥).
 - 지침 I-2(쉬운 3초·0프레임·숫자 복사·날짜·잠정 표시·화자·금지·마케팅 장치·지속성)·**I-3-11 읽히는 화면 원칙**·I-4(캡션 500자)를 그대로 적용한다. 장면 수·길이는 **모드 행**(I-2-0-E), 엔딩 장면은 **I-2-10 의 고른 코드**대로.
 - **읽히는 화면 (I-3-11) — 원고 단계에서 먼저 지킨다**: 장면마다 "이 장면의 한 문장"을 `concepts.md` 장면 매핑에 적는다 · 글 덩어리 2개(목록 장면만 행 3개) · 영상 숫자 3개(`M1` 4개)·장면당 1개 · 본론에 34px(lv 1) 글자 없음(출처·가정·기준일은 엔딩 한 줄·캡션으로) · 배경 2색·강조색 1개 · 고스트 숫자·티커·장식 스티커 없음(`ghost`·`series` 값을 비운다) · 장면 길이(배속 반영) ≥ 0.8 + 글자 수 × 0.09초 · 장면마다 그림 1개(도식·소품·배치)로 뜻이 보이게.
@@ -211,56 +213,47 @@ curl -s "https://0and1life.com/wp-json/wp/v2/posts/{ID}?_fields=id,slug,title,da
 - `hub_card.json`: `slug, title, date, category, thumb(STEP 9에서 채움), ig_url(""), points[2~3]` · (v3.11, `shop.used=true` 일 때만) `shop: {label: "{물건 종류} 보기", url: "{본문 블록과 같은 URL}"}`.
 - (v3.11, `shop.used=true` 일 때만) `caption.txt` ⑥ 바로 아래 한 줄: `🛒 {물건 종류}는 프로필 링크 → 맨 위 글 아래에 같이 뒀어요` — 상품명·가격·할인·"추천" 강조·URL 금지. 480자를 넘으면 이 줄부터 뺀다.
 
-## STEP 5-EL. 최종 내레이션 — 일레븐랩스 (v4.5 기본 · 크레딧을 아낀다)
-대본 시험(STEP 4.5-0 ③)을 **통과한 뒤에만** 부른다. 대본을 쓰고 고치는 동안은 Edge(`tts.py`)로 길이만 잰다 — 일레븐랩스를 초안·시험용으로 부르지 않는다.
+## STEP 5-EL. 최종 내레이션 — 일레븐랩스 (v4.6 기본 · 2026-12-10 사용자 확정 설정 · 크레딧을 아낀다)
+대본 시험(STEP 4.5-0 ③)을 **통과한 뒤에만, 회차당 한 번** 부른다. 대본을 쓰고 고치는 동안은 Edge(`tts.py`)로 길이만 잰다 — 일레븐랩스를 초안·시험용으로 부르지 않는다.
 
-1. **부르기 전에 (크레딧 0)**: (v4.5.1 — 맨 먼저) **받기 경로 확인** — 클라우드 `curl -s -o /dev/null -w "%{http_code}" -m 10 https://elevenlabsusercontent.com/` 와 PC 셸의 같은 명령이 **둘 다 `000`** 이면 일레븐랩스를 부르지 않고 그 회차는 Edge(`E-EL` · 사유 `받기 경로 없음` · 크레딧 0). 2026-12-08 실측: 생성 132.5크레딧을 쓴 뒤 받지 못해 Edge 로 만듦. 그다음 `ToolSearch` 로 `mcp__Elevenlabs_MCP__account_get_usage`·`creative_generate_speech`·`creative_get_flow_run_status`·`creative_get_generations` 를 한 번에 불러온다(없으면 커넥터 미연결 → Edge 로, `E-EL`).
+> **확정 설정(2026-12-10 사용자 청취 확인 "굿. 이 설정으로 모든걸 뽑는다")** — 바꾸지 않는다.
+> | 항목 | 값 |
+> |---|---|
+> | 모델 | `eleven_multilingual_v2` |
+> | 목소리 | Suzy `RiILOnUDO6p7SKXkjTWr` |
+> | 속도 | 일레븐랩스 `voice_settings.speed = 1.2`(일레븐랩스가 받는 최대값 — 1.3·1.5 를 넣어도 1.2 로 잘린다, 12-10 실측) |
+> | 그 밖의 음성 설정 | 보내지 않는다(목소리 기본값) |
+> | 출력 | `mp3_44100_128`(커넥터 기본) |
+> | 생성 단위 | **대본 전체를 한 번에 1개**(`generations_count = 1`) — 문장마다 따로 만들지 않는다 |
+> | 받은 뒤 | **원음 그대로.** 볼륨(문장별 고정 이득)만 맞춘다 |
+>
+> ⛔ **금지 — 2026-12-09~10 실측으로 음질을 망가뜨린 것들**: Flash v2.5 모델(전문가 클론 목소리를 Flash 로 돌리면 원본부터 '물소리') · 문장마다 따로 생성해 이어 붙이기(문장마다 크기가 6~7 LU 달라 '커졌다 작아졌다') · 받은 뒤 배속(`atempo`·`rubberband` — '뭉개짐·물속 소리') · 잡음 제거(`afftdn` — '물속 소리') · 24kHz 다운샘플·mp3 재인코딩 · 효과음 사이드체인 덕킹(펌핑) · 이미 받은 음성을 다시 생성하기.
+
+1. **부르기 전에 (크레딧 0)**
+   - **받기 경로 확인** — 클라우드 `curl -s -o /dev/null -w "%{http_code}" -m 10 https://elevenlabsusercontent.com/` 와 PC 셸의 같은 명령이 **둘 다 `000`** 이면 일레븐랩스를 부르지 않고 그 회차는 Edge(`E-EL` · 사유 `받기 경로 없음` · 크레딧 0). (12-10 실측: 클라우드·PC 모두 403 = 경로 열림, 클라우드 `curl` 로 받기 성공.)
+   - `ToolSearch` 로 `mcp__Elevenlabs_MCP__account_get_usage`·`creative_generate_speech`·`creative_update_node`·`creative_get_flow_node`·`creative_run_flow_nodes`·`creative_get_flow_run_status` 를 한 번에 불러온다(없으면 커넥터 미연결 → Edge, `E-EL`).
    - `account_get_usage` → 남은 크레딧 `R = character_limit − character_count`, 다음 충전 `next_character_count_reset_unix` 까지 남은 날 `D`(1 이상).
-   - 이번 회차 대본 전체(문장마다 `say` 가 있으면 `say`, 없으면 `text`)를 한 줄로 이어 `creative_generate_speech(estimate_only=true, model_id="eleven_flash_v2_5", voice_id="RiILOnUDO6p7SKXkjTWr", generations_count=1)` 로 견적 `C` 를 받는다(무료).
-   - **Edge 로 가는 조건(하나라도)**: `R − C < EL_CREDIT_FLOOR(300)` · `(R − C) ÷ D < EL_DAILY_PACE(150)` · `C > EL_REEL_CAP(400)`. 이때는 Edge `tts.py` 결과를 그대로 최종으로 쓰고 `meta.json.voice = {engine:"edge", reason}` · 알림 `🎙 목소리: Edge(사유)`.
-2. **만들기 — 문장마다 1개, 한 번만**:
-   - 첫 문장 호출에서 받은 `flow_id` 를 같은 회차의 나머지 호출에 모두 넘긴다(한 회차 = 한 flow).
-   - 호출마다 `prompt` = 그 문장의 `say`(없으면 `text`) · `model_id="eleven_flash_v2_5"` · `voice_id="RiILOnUDO6p7SKXkjTWr"`(suzy — 사용자 확정 전 기본값, 바꾸면 이 줄과 설정값만 고친다) · **`generations_count=1` 을 반드시 적는다**(기본값 2 는 크레딧이 두 배).
-   - ⛔ **같은 생성을 다시 부르지 않는다**(재호출 = 새 과금). 결과는 `creative_get_flow_run_status(flow_id, session_ids)` 를 `poll_after_seconds` 간격으로 불러 `all_completed` 를 기다리고, 실패(`has_failures`)한 문장이 하나라도 있으면 **그 회차 전체를 Edge 로** 만든다(한 영상에 두 목소리를 섞지 않는다). 이미 쓴 크레딧은 `meta.json.voice.spent` 에 적는다.
-   - 완료되면 `creative_get_generations(flow_id, [generation_id…])`(4개씩, 무료)로 `preview_url` 을 모은다 — `el_urls.json = [{key, i, url, credits}]`.
-3. **받기 — 순서대로**(받은 파일은 `tts/el/{키}_{번호}.mp3`):
-   ① 클라우드 `curl -s -o tts/el/{키}_{번호}.mp3 "{url}"`(200 + `file` 이 Audio 면 끝) → ② PC 셸에서 같은 `curl` 후 스테이징. (v4.5.1) 이 두 길만 쓴다 — 사용자 Chrome 으로 열어 WP 미디어로 옮기기·WordPress.com 커넥터의 `source_url` 사이드로드는 자동 승인 분류기가 거절하므로 시도하지 않는다(2026-12-08 실측). ① 의 경로 확인을 통과했는데도 받기가 실패하면 그 회차는 Edge.
-   - ⛔ wp-admin 이 로그인돼 있지 않으면 비밀번호를 넣지 않는다 · elevenlabs.io 화면을 조작하지 않는다 · 두 길이 다 막히면 그 회차는 Edge(`E-EL`, 이미 쓴 크레딧 기록). `reelsrc-el-*` 미디어는 STEP 12 정리 대상이 아니다.
-   - 생성 결과 URL 은 몇 시간 뒤 만료된다 — 만들고 바로 받는다.
-4. **조립 — `tts_el.py`**(크레딧 0): 회차 폴더에서 `python3 tts_el.py` → `tts/{키}.mp3` + `tts/timing.json`(문장 앞뒤 무음을 깎고 0.16초 간격). 총 길이가 30초를 넘으면(종료코드 4) `python3 tts_el.py 1.05` → 그래도 넘으면 1.12 까지 → 그래도 넘으면 지침 I-2-11 ⑤ 대로 **문장 하나를 뺀다**(뺀 문장은 다시 만들 필요가 없다 — 파일만 안 쓴다. `script.json` 에서 지우고 `tts/el/` 번호를 당긴다). 처음 1회는 `instagram\relay\tts_el.py` 를 회차 폴더로 복사한다(없으면 아래 코드로 만든다):
-```python
-#!/usr/bin/env python3
-# v4.5 일레븐랩스 내레이션 조립 — 문장별 mp3(tts/el/{키}_{번호}.mp3)를 앞뒤 무음을 깎아 0.16초 간격으로 잇고
-# tts.py 와 같은 결과(tts/{키}.mp3 + tts/timing.json)를 만든다. 일레븐랩스를 다시 부르지 않는다(크레딧 0).
-# 사용: python3 tts_el.py [배속 1.00~1.12]   (총 길이가 30초를 넘을 때만 배속을 올린다)
-import json, os, subprocess, sys
-S = json.load(open('script.json')); GAP = 0.16; out = {}
-TEMPO = float(sys.argv[1]) if len(sys.argv) > 1 else 1.0
-assert 1.0 <= TEMPO <= 1.12, "배속은 1.00~1.12 — 그보다 빠르면 문장을 뺀다(지침 I-2-11 ⑤)"
-def dur(f):
-    return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f], capture_output=True, text=True).stdout.strip())
-miss = [f"tts/el/{sc['key']}_{i}.mp3" for sc in S for i, _ in enumerate(sc['lines']) if not os.path.exists(f"tts/el/{sc['key']}_{i}.mp3")]
-if miss: sys.exit("없는 문장 파일: " + ", ".join(miss))
-subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono', '-t', str(GAP), 'tts/gap.wav'], check=True)
-for sc in S:
-    k = sc['key']; t = 0; subs = []; lst = open('tts/list.txt', 'w')
-    for i, l in enumerate(sc['lines']):
-        src, w = f'tts/el/{k}_{i}.mp3', f'tts/{k}_{i}.wav'
-        af = 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse'
-        if TEMPO != 1.0: af += f',atempo={TEMPO}'
-        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', src, '-af', af + ',apad=pad_dur=0.05', '-ar', '24000', '-ac', '1', w], check=True)
-        d = dur(w); subs.append([round(t, 2), round(t + d + GAP, 2), l['text']]); t += d + GAP
-        lst.write(f"file '{os.path.basename(w)}'\nfile 'gap.wav'\n")
-    lst.close()
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', 'tts/list.txt', '-c:a', 'libmp3lame', '-q:a', '3', f'tts/{k}.mp3'], check=True)
-    out[k] = dict(dur=round(t, 2), subs=subs)
-json.dump(out, open('tts/timing.json', 'w'), ensure_ascii=False, indent=1)
-tot = round(sum(v['dur'] for v in out.values()), 2)
-print({k: v['dur'] for k, v in out.items()}, tot, "배속", TEMPO)
-if tot > 30.0: print("⚠️ 30초 초과 — 배속을 올리거나(1.12까지) 문장 하나를 뺀다"); sys.exit(4)
-```
-5. **⑰ 시험에서 대본을 고칠 때**: 바뀐 문장만 2~3 으로 다시 만든다(바뀌지 않은 문장 파일은 그대로 쓴다). 고칠 때마다 1 의 조건을 다시 본다 — 이 회차 누적 사용이 `EL_REEL_CAP` 을 넘게 되면 **그 판부터 회차 전체를 Edge 로** 바꾼다(섞지 않는다). 시험 판 수를 줄이려고 대본 시험(⑰ 1차)을 먼저 확실히 통과시킨다.
-6. **기록**: `meta.json.voice = {engine:"elevenlabs"|"edge", model:"eleven_flash_v2_5", voice_id, voice_name:"suzy", flow_id, credits:{estimate, spent}, remaining_after, tempo, reason?}` · `ledger.reels.{slug}.voice = "el"|"edge"` · 회차 폴더에 `el_urls.json`·`tts/el/*.mp3`·`tts_el.py` 저장(STEP 8). 알림 `🎙 목소리: 일레븐랩스 suzy(Flash v2.5) {spent}크레딧 · 남은 {R}` 또는 `🎙 목소리: Edge({사유})`.
+   - **대본 한 덩어리** `P` = 문장마다 `say`(없으면 `text`)를 공백 하나로 이은 것(문장 끝 `.`·`?` 는 그대로 — 낱말 시각으로 문장을 다시 나누는 기준이다).
+   - `creative_generate_speech(estimate_only=true, prompt=P, model_id="eleven_multilingual_v2", voice_id="RiILOnUDO6p7SKXkjTWr", generations_count=1)` → 견적 `C`(무료) + 이 호출이 만든 `flow_id`·`node_id`(이 노드를 그대로 쓴다). Multilingual v2 = **글자당 1크레딧**(12-10 실측: 255자 → 255크레딧).
+   - **Edge 로 가는 조건(하나라도)**: `R − C < EL_CREDIT_FLOOR(300)` · `(R − C) ÷ D < EL_DAILY_PACE(150)` · `C > EL_REEL_CAP(400)`. 이때는 Edge `tts.py` 결과를 최종으로 쓰고 `meta.json.voice = {engine:"edge", reason}` · 알림 `🎙 목소리: Edge(사유)`.
+2. **만들기 — 대본 통째로 1번**
+   - `creative_update_node(flow_id, node_id, model_parameters={"voice_id": "RiILOnUDO6p7SKXkjTWr", "voice_settings": {"speed": 1.2}})` → `creative_get_flow_node` 로 `model_id = eleven_multilingual_v2` 와 `voice_settings.speed = 1.2` 가 들어갔는지 **눈으로 확인한 뒤에만** 다음으로 간다(다르면 고치고 다시 확인 — 생성 전이라 크레딧 0).
+   - `creative_run_flow_nodes(flow_id, [node_id], generations_count=1)` — **한 번만.** `creative_get_flow_run_status(flow_id, session_ids)` 를 `poll_after_seconds` 간격으로 불러 `all_completed` 를 기다린다(확인은 다시 만들기가 아니다).
+   - ⛔ **같은 생성을 다시 부르지 않는다**(재호출 = 새 과금 · 실패·시간 초과·`has_failures` 모두). 실패하면 그 회차는 Edge(`E-EL`, 쓴 크레딧은 `meta.json.voice.spent`).
+3. **받기 — 바로**(결과 주소는 몇 시간 뒤 만료)
+   - 결과의 `media[0].url` 을 클라우드 `curl -s -o tts/el_full/full.mp3 "{url}"`(200 + `file` 이 Audio) → 안 되면 PC 셸에서 같은 `curl` 후 스테이징. 이 두 길만 쓴다(Chrome·WP 사이드로드 금지 — 12-08 자동 승인 분류기 거절).
+   - 같은 결과의 `media[0].words`(낱말별 `text`·`start`·`end`)를 `tts/el_full/words.json = [{text, start, end}]` 로 저장한다 — 화면 사건 시각과 자막을 이 값으로 맞춘다(새로 재지 않는다).
+4. **맞추기 (크레딧 0 · 원음 보존)** — 회차 폴더에서 차례로:
+   - `python3 tts_el_full.py` → 낱말 시각으로 문장을 나눠 장면(`script.json` 키)별 길이·자막 시각 `tts/timing.json`(tts.py 와 같은 형식) — 장면 경계 = 앞 문장 끝과 다음 문장 시작의 가운데. 마지막 장면 뒤 1.0초 여백.
+   - `python3 level_sentences.py` → 문장마다 라우드니스를 재서 **고정 이득만** 곱해 같은 크기로 맞춘 `tts/ALL.wav`(44.1kHz 32비트 · 문장 사이 쉼 가운데에서 60ms 로 넘김 · 끝 1.1초 무음). 소리 자체(속도·음색·잡음)는 건드리지 않는다.
+   - `build_hf_vars.py` 는 `tts/ALL.wav` 가 있으면 `reel-final_timeline.json.narration = [["ALL", 0.0]]`(원음 한 줄을 0초에 놓는다), 화면 사건은 `WT("{낱말}")`(words.json 의 그 낱말 시작 시각)으로 맞춘다 — 견본 `instagram\2026-12-10\chiikawa-happy-meal-price-8-figures\build_hf_vars.py`.
+   - `mix.py`(v4) → 내레이션 전체에 같은 이득 한 번(-16 LUFS) + 효과음 0.25배 고정 + 리미터 -2dB → AAC 192k 한 번.
+   - 스크립트 4개(`tts_el_full.py`·`level_sentences.py`·`mix.py`·`verify_narration.py`)는 `instagram\relay\el\` 에서 회차 폴더로 복사한다(원본 = 2026-12-10 치이카와 회차).
+   - 총 길이가 `MAX_DUR`(30초)를 넘으면 **속도를 바꾸지 않고** 지침 I-2-11 ⑤ 대로 대본에서 문장을 뺀다 — 단 이미 받은 음성은 다시 만들지 않는다: `words.json` 기준으로 그 문장 구간을 원음에서 잘라 내고(쉼 가운데에서 자름, 볼륨만) `script.json` 에서 지운다. 생성 **전**에 Edge 초안 길이 × 1.15 가 30초를 넘으면 먼저 문장을 줄여 놓는다(12-10 실측: Edge +42% 23.0초 → Multilingual v2 speed 1.2 25.5초).
+5. **검사 — `python3 verify_narration.py`(mix.py 직후 · 종료코드 0 이어야 전달)**: ① 원음 보존 — `tts/ALL.wav` 와 `tts/el_full/full.mp3` 의 문장별 상관 ≥ 0.99 ② 장면 길이·겹침 ③ 최종 영상 문장별 크기 차이 ≤ 2 LU. 실패면 🚨 `R-VOICE` — 원인(가공이 들어감·문장 크기)을 고쳐 다시 섞는다. **음성을 다시 생성하지 않는다.**
+6. **⑰ 시험에서 대본을 고칠 때**: 화면·자막만 고칠 수 있으면 음성은 그대로 쓴다. 문장 **삭제**는 4 의 '잘라 내기'로(크레딧 0). 문장 **추가·변경**이 꼭 필요하면 대본 전체를 1 → 2 로 한 번 더 만든다(조건을 다시 보고, 회차 누적이 `EL_REEL_CAP` 을 넘으면 그 판부터 회차 전체를 Edge 로 — 섞지 않는다). 시험 판 수를 줄이려고 대본 시험(⑰ 1차)을 먼저 확실히 통과시킨다.
+7. **기록**: `meta.json.voice = {engine:"elevenlabs"|"edge", model:"eleven_multilingual_v2", voice_id, voice_name:"suzy", speed:1.2, mode:"full_script_once", flow_id, node_id, credits:{estimate, spent}, remaining_after, checks:{preserve_min_corr, sentence_lufs_spread}, reason?}` · `ledger.reels.{slug}.voice = "el"|"edge"` · 회차 폴더에 `tts/el_full/full.mp3`·`tts/el_full/words.json`·`tts/ALL.wav`·스크립트 4개 저장(STEP 8). 알림 `🎙 목소리: 일레븐랩스 suzy(Multilingual v2 · 속도 1.2 · 통째 1회) {spent}크레딧 · 남은 {R}` 또는 `🎙 목소리: Edge({사유})`.
+- 크레딧 어림(12-10): 30초 대본 ≈ 250~300자 = 250~300크레딧/회차. 무료 10,000크레딧은 8번만 매일 돌려도 한 달에 빠듯하다(15·16번과 같은 계정) — 1 의 조건에 걸리면 Edge 로 떨어지는 것이 정상 동작이다.
 
 ## STEP 5-OM. 화면 짓기 — OpenMontage 회차 컴포지션 (v4.1 기본 · 지침 I-2-V4 · I-3-10 ① · I-3-11 · I-3-12)
 STEP 5 의 `build_hf_vars.py`·`caption.txt`·`hub_card.json` 은 그대로 만든 뒤 이 단계로 온다. 클라우드 작업 폴더 `~/ig_work/{slug}/` 에서 하며, **STEP 6-OM ① 준비를 먼저 해 둔다**(지식 파일을 읽어야 하므로).
@@ -349,7 +342,8 @@ cd ~/ig_work/{slug}
 ~/ig_work/om/.venv/bin/python ~/ig_work/om_render.py om_ws reel-hf.mp4 check            # 오류 0 이어야 한다(아래 읽는 법)
 timeout 560 ~/ig_work/om/.venv/bin/python ~/ig_work/om_render.py om_ws reel-hf.mp4       # 같은 검사 후 렌더(30초 영상 약 2분)
 python3 build_reel_sfx_v2.py reel-final_timeline.json sfx.wav
-python3 mix.py                                                                          # 내레이션 + 효과음 → reel-final.mp4
+python3 mix.py                                                                          # 내레이션 + 효과음 → reel-final.mp4 (v4.6 mix.py v4)
+python3 verify_narration.py                                                             # (v4.6) 원음 보존·겹침·문장 크기 — 종료코드 0 이어야 통과
 python3 verify_hf_sync.py                                                               # 종료코드 0 이어야 통과
 ```
 - **검사 결과 읽는 법**(`om_check.json`): `errors` 가 있으면 고친다 — `content_overlap`(글자 겹침)·`text_occluded`(자막 상자 등에 가림)·`font_family_without_font_face`·`runtime` 오류·`contrast` 오류. 경고 중 `outside_safe_zone` 은 틱톡 기준이라 참고만 한다(안전영역 판정은 STEP 7 ② 우리 기준). `line_unread` 는 `HF.countUp` 중간 숫자면 무시하고, 그 밖의 글자면 머무는 시간을 늘린다(마지막 줄은 2초 이상). `film_silent` 은 무음 작업 공간이라 무시.
@@ -417,7 +411,7 @@ for t in 0.0 0.3 0.6 1.0 1.6 2.2; do ffmpeg -y -v error -ss $t -i reel-final.mp4
 12. **⑰ 처음 보는 사람 시험 (v3.13 · 🚨 — 지침 I-5 ⑰)**: 실제 재생 시각대로 장면 12~16장을 540px 로 뽑아 `blind\f_{초}.png` 로 두고(**자막 조각마다 그 조각이 떠 있는 가운데 시각을 최소 1장씩** — 조각을 건너뛰면 시험자가 연결부를 놓친다, 2026-10-19 실측), Agent 도구로 서브에이전트를 띄워 그 파일들만 시간 순서로 보게 한다("자막 = 내레이션" 안내, 이 글·지침·회차 폴더·웹 검색 금지 명시). (a) 누가·무엇으로·무엇이 좋아지나 (b) 따라 할 첫 행동 (c) 막힌 단어·장면 (d) 0~10 (e) (v3.14) 0.0·1.0·1.5초 장면만 보고 넘기겠는가·왜 (f) 블로그에 가 보고 싶은가·무엇을 받으러 를 받아 `meta.json.checks.blind` 에 원문을 붙인다. 통과 = (a)=이득 문장과 같은 뜻 · (b)=대본 ④ · (c) '모름' 0 · (d) ≥ 8 · (v3.14) (e) "안 넘긴다" · (f) (v4.2) 엔딩 질문의 답은 영상에서 받았다고 하고, 블로그에 가 보고 싶은 이유·더 궁금한 질문이 엔딩의 블로그 유도 한 줄과 같은 방향(I-2-12 ⑦) — "끌고 가는 느낌"·"답을 안 줬다"면 실패. 실패면 **지침 I-5-A 표**에서 (c)·(e)·(f)의 지적을 전부 찾아 한 번에 고치고 → `tts.py`·`build_hf_vars.py` 재실행 → 재렌더 → ① 숫자 대조 · ⑧ `verify_hf_sync.py` 다시 → 재시험. **(v3.16) 통과할 때까지** — 지침 I-5-A 단계표: 판 1~3 지적 수정 · 판 4~6 대본 다시 쓰기(대본 시험부터, 엔딩 질문은 대본 시험 (f) 로 다시 고정) · 판 7~ 콘셉트 교체(훅 첫 장면·구성·예시). 판마다 `blind{n}\f_{초}.png`, `concepts.md` ⑰ 절에 "v{n}: 점수 · 지적 → 분류(이해 실패/범위 → (f)) → 고친 것" 한 줄. **시험자는 판마다 새로 띄우고 안내는 지침 I-5-A 고정 문구 그대로**(엔딩 빈칸·루프 문장은 (d) 에서 뺌 · (d) 기준표). '모름'은 시험자가 "모름·무슨 뜻인지 모르겠다"로 적은 것만 세고("짐작은 된다"는 통과), 그중 **범위 질문**(영상이 다루지 않은 더 알고 싶은 것)은 (f) 로 옮겨 실패로 세지 않는다 — 단 영상의 단정 때문에 생긴 것이면 고친다(지침 I-2-11 ⑫). 통과 = (d) 8 이상, 또는 (d) 7 이면서 모름 0 · (a)(b) 일치 · (e) 안 넘긴다 · (f) I-2-12 ⑦ 통과(v4.2). 지적받지 않은 장면·엔딩 질문은 판이 바뀌어도 건드리지 않는다. **실행이 끊기면**(PC 연결 끊김·세션 마감) 그때까지의 파일을 STEP 8 대로 PC 에 저장하고 `ledger.reels.{slug} = {status:"retry", round:n, last:"(c) 원문"}` 로 남긴 뒤 STEP 11 알림(`🔁 이어서 고침`) — 다음 회차 STEP 3-1 이 이어받는다. 길이는 판마다 22초 안인지 다시 잰다. 제작자 자기 판정(⑭·⑯)으로 이 단계를 대신하지 않는다.
 
 ## STEP 8. PC 저장
-- `device_commit_files` 로 `instagram\{TODAY}\{slug}\` 에 `concepts.md build_hf_vars.py hf_vars.json verify_hf_sync.py caption.txt reel-final.mp4 reel-final_cover.jpg reel-final_timeline.json stills.jpg hub_card.json post_text.txt meta.json` + (v3.13) `script.json tts.py mix.py tts\timing.json` + (v4.5) `tts_el.py el_urls.json tts\el\*.mp3`(일레븐랩스 회차) 을 저장한다(엔진 경로면 `reel_spec.json` 도).
+- `device_commit_files` 로 `instagram\{TODAY}\{slug}\` 에 `concepts.md build_hf_vars.py hf_vars.json verify_hf_sync.py caption.txt reel-final.mp4 reel-final_cover.jpg reel-final_timeline.json stills.jpg hub_card.json post_text.txt meta.json` + (v3.13) `script.json tts.py mix.py tts\timing.json` + (v4.6) `tts_el_full.py level_sentences.py verify_narration.py tts\el_full\full.mp3 tts\el_full\words.json tts\ALL.wav`(일레븐랩스 회차) 을 저장한다(엔진 경로면 `reel_spec.json` 도).
 - `meta.json`: (v3.13 추가: `benefit`, `script`, `checks.blind`) `{blog_post_id, blog_url, blog_modified_at_build, search_intent, persona, mode, ending, hook:{id,format,type,stage,concept,why}, structure, format:{verified,experiment,note}, marketing:[…], fresh, retention:{interrupts,reward_at,loopback}, motion:[{scene,main,sub}], scenes:[…], dur, speed, engine, render:{path:"hf"|"engine", reason}, hf?, shop:{used, why, label?, url?}, status:"ready"|"held", checks:{num,safe,spec,cover,date,link,voice,sync,hook,easy,typo,pace,intent,retain,info,format,read}}`.
 - **(v4.1 OM 경로)** 회차 폴더에 `om_index.html` · `om_check.json` 을 더 저장한다. 새 포맷 폴더 `instagram\formats\{NEWF}\` 에 `index.html`(= `om_index.html`) · `template.json` · `example.json`(이 회차 `hf_vars.json`, `photo.heroImg` 는 `img/hero.jpg` 상대경로로) · `preview.jpg`(이 회차 `stills.jpg`)를 저장하고 `formats.json` 에 카드를 더한다: `{id: "F{nn}", name: "{무대 한 줄}", origin: "OpenMontage {청사진 id} · {TODAY} {slug}", structure: "{장면별 주 사물·주 모션}", hf: "{NEWF}", dir: "{NEWF}", fits: "{어떤 글에 맞나}", status: "실험", uses: 1, log: ["{TODAY} {slug} — 처음 보는 사람 {d}/10({n}판)"]}` (`updated` = TODAY). `ledger.reels.{slug}.format` = `F{nn}`. `meta.json` 에 (v4.3) `images: […]`(= `images.json`) · `cta_color: {hex, bg, accent, why}` · `checks.first` 와 `render: {path: "om"|"hf"|"engine", reason}` · `om: {commit: "2e003e6", hf_version: "0.9.80", blueprints: […], rules: […], stage: "{무대}", fresh_vs: ["{직전 3회차 format}"], check: {errors: 0, warnings: {…}}, render_sec}`.
 - 새 포맷·새 요소를 만들었으면 `instagram\formats\{id}_{이름}\`(`index.html·template.json·example.json·preview.jpg`)에 저장하고 `formats.json` 의 그 카드(`hf`·`dir`·`uses`·`log`)와 바탕 포맷의 `uses`·`log` 를 갱신한다(`updated` = TODAY). 기존 포맷 폴더는 덮어쓰지 않는다. 사용자 폴더에 백업·이전 판 사본을 만들지 않는다.
@@ -469,7 +463,7 @@ PushNotification 1회. 첫 문장은 한 줄 요약, 그 뒤 줄들. 모두 한�
 - 대상 없음: `📱 인스타 릴스 {TODAY} — 대상 글 없음`
 - 오류(`E-*`): `📱 인스타 릴스 {TODAY} — {slug} 보류({코드}) · {한 줄 원인}`
 - (v3.16) 이어서 고침: `📱 인스타 릴스 {TODAY} — {slug} 아직 통과 전 · {n}판까지 {d}/10 · 다음 회차가 이어서 고침` + 마지막 (c) 원문 한 줄 (`R-*` 반려는 보류로 알리지 않는다)
-- 덧붙이는 줄(해당 시): `🎯 이득: {이득 한 문장}` · `🎙 목소리: {일레븐랩스 suzy(Flash v2.5) {n}크레딧 · 남은 {r}|Edge(사유)}` · `🏷 브랜드: {브랜드} 로고·제품컷 {n}장|대체(사유)}` · `🖼 실물 이미지: {출처 이름들|대체(사유)}` · `🎨 CTA 색: {hex}(무대 {배경 hex}의 보색)` · `🔁 수정 {n}판({판별 점수 →})` · `🧪 처음 보는 사람: {d}/10 · 첫 행동 "{b 요약}"` · `🛒 쇼핑커넥트: {달음 — 물건 종류|안 담 — 사유 한 줄}` · `🎛 모드: {M?} {이유}` · `🔚 엔딩: {E?}` · `🎞 모션: {장면별 주 모션을 → 로 나열, 예: 키네틱 → 스태거 → 펀치 인}` · `🎬 콘셉트: {고른 콘셉트 한 줄}` · `🧬 포맷: {검증 id} + {실험 id}` · `🧲 장치: {장치 이름 나열}` · `✨ 새 연출: {meta.fresh}` · `📊 {slug} 스킵 {n}% · 평균 {n.n}초 {🎯}` · `🔑 토큰 갱신 {성공|실패}` · `🗑 임시 자산 {n}건 정리` · `⏳ pending {n}편` · `🔍 레퍼런스 스캔 {n}편` · `🧩 엔진 확장: {무엇}` · `🧩 형식 제안: {한 줄}` · `🎞 렌더: {OpenMontage {NEWF}({청사진}) · 검사 경고 {n}|HF 대체 F27c(사유)|엔진 대체(사유)}` · `🎞 HF 장면: s{N} {type} {적용|건너뜀(사유)|되돌림(사유)}`(엔진 경로일 때만) · `📐 지침-루틴 상충: {조항}`
+- 덧붙이는 줄(해당 시): `🎯 이득: {이득 한 문장}` · `🎙 목소리: {일레븐랩스 suzy(Multilingual v2 · 속도 1.2 · 통째 1회) {n}크레딧 · 남은 {r}|Edge(사유)}` · `🏷 브랜드: {브랜드} 로고·제품컷 {n}장|대체(사유)}` · `🖼 실물 이미지: {출처 이름들|대체(사유)}` · `🎨 CTA 색: {hex}(무대 {배경 hex}의 보색)` · `🔁 수정 {n}판({판별 점수 →})` · `🧪 처음 보는 사람: {d}/10 · 첫 행동 "{b 요약}"` · `🛒 쇼핑커넥트: {달음 — 물건 종류|안 담 — 사유 한 줄}` · `🎛 모드: {M?} {이유}` · `🔚 엔딩: {E?}` · `🎞 모션: {장면별 주 모션을 → 로 나열, 예: 키네틱 → 스태거 → 펀치 인}` · `🎬 콘셉트: {고른 콘셉트 한 줄}` · `🧬 포맷: {검증 id} + {실험 id}` · `🧲 장치: {장치 이름 나열}` · `✨ 새 연출: {meta.fresh}` · `📊 {slug} 스킵 {n}% · 평균 {n.n}초 {🎯}` · `🔑 토큰 갱신 {성공|실패}` · `🗑 임시 자산 {n}건 정리` · `⏳ pending {n}편` · `🔍 레퍼런스 스캔 {n}편` · `🧩 엔진 확장: {무엇}` · `🧩 형식 제안: {한 줄}` · `🎞 렌더: {OpenMontage {NEWF}({청사진}) · 검사 경고 {n}|HF 대체 F27c(사유)|엔진 대체(사유)}` · `🎞 HF 장면: s{N} {type} {적용|건너뜀(사유)|되돌림(사유)}`(엔진 경로일 때만) · `📐 지침-루틴 상충: {조항}`
 
 ## STEP 12. 임시 자산 정리 (지침 I-9 — 대상 글 유무와 무관하게 매 회차)
 ```bash
@@ -501,6 +495,7 @@ python3 cleanup_reel_temp.py --days 3                      # dry 목록에 대�
 | 이득 근거가 본문에 없음 (v3.13) | `X-BENEFIT` — 전달하지 않음, 알림에 Writer 0-11·2-6 ① 위반 |
 | Edge 음성 실패 (v3.13) | 1회 재시도 → `E-TTS` held. 내레이션 없는 판은 전달하지 않는다 |
 | 일레븐랩스 커넥터 없음·생성 실패·파일을 받을 길이 없음 (v4.5) | **재호출하지 않는다** — 그 회차 전체를 Edge 로(`E-EL`, 반려 아님) · (v4.5.1) 받기 경로 확인(STEP 5-EL ①)에서 막히면 생성하지 않는다 · 쓴 크레딧은 `meta.json.voice.spent` · 알림 `🎙 목소리: Edge(사유)` |
+| (v4.6) `verify_narration.py` 실패(원음과 다름·장면 겹침·문장 크기 차이 > 2 LU) | 🚨 `R-VOICE` — **음성을 다시 생성하지 않는다.** 가공 단계(배속·잡음 제거·재인코딩)를 빼고 `level_sentences.py` → `mix.py` 부터 다시 · 전달 전 반드시 통과 |
 | 남은 크레딧 부족 (v4.5) | STEP 5-EL ① 조건 — 그 회차는 Edge · 다음 충전일 이후 자동 복귀 |
 | OpenMontage 준비 실패(GitHub·npm·pip) (v4.1) | 1회 재시도 → **반려 아님** — STEP 6(F27c) 대체 · 알림 `🎞 렌더: HF 대체 F27c(OM 준비 실패)` |
 | OM 검사 오류(`om_check.json.errors`) (v4.1) | `om_index.html` 을 고쳐 재검사 — 두 번 고쳐도 남으면 STEP 6 대체(반려 아님) |
@@ -542,8 +537,8 @@ python3 cleanup_reel_temp.py --days 3                      # dry 목록에 대�
 | 지침 `0and1Life-Insta.md` **v4.1**(I-2-V4 G·E-2 · I-3-10 ①) GitHub 커밋 | ⬜ 커밋 필요(전문 저장 2026-11-22) | 미배포면 `📐 지침 v4.1 미배포` 한 줄, STEP 5-OM·6-OM 은 이 루틴 문구대로 수행 |
 | `PUBLISH_MODE` | `HANDOFF` | 유행 음원 때문에 기본은 반자동. AUTO는 회차별 지시로만 |
 | 허용 도메인 `speech.platform.bing.com` (Edge 음성) | ✅ 2026-10-19 사용자 추가 | `edge-tts` 는 `--proxy $HTTPS_PROXY`(파이썬은 `proxy=`)로 호출해야 연결된다 |
-| 일레븐랩스 커넥터 `Elevenlabs_MCP` (v4.5) | ✅ 2026-12-05 사용자 연동 · 무료 플랜 월 10,000크레딧 · 시험 1문장 14크레딧 사용 | 없으면 STEP 5-EL → Edge |
-| 허용 도메인 `elevenlabsusercontent.com` (일레븐랩스 결과 파일) | ⬜ **추가 필요**(2026-12-05·12-08 클라우드·PC 셸 모두 차단 실측) | 추가 전에는 STEP 5-EL ① 경로 확인에서 막혀 일레븐랩스를 부르지 않고 Edge 로 만든다(Chrome 경로 폐지 — 12-08 자동 승인 분류기 거절) |
+| 일레븐랩스 커넥터 `Elevenlabs_MCP` (v4.5 → v4.6) | ✅ 2026-12-05 사용자 연동 · 무료 플랜 월 10,000크레딧 · 12-10 확정 설정(Multilingual v2 · Suzy · speed 1.2) 사용자 청취 확인 | 없으면 STEP 5-EL → Edge |
+| 허용 도메인 `elevenlabsusercontent.com` (일레븐랩스 결과 파일) | ✅ 2026-12-10 클라우드 `curl` 로 받기 성공(그 전 12-05·12-08 은 차단) | 추가 전에는 STEP 5-EL ① 경로 확인에서 막혀 일레븐랩스를 부르지 않고 Edge 로 만든다(Chrome 경로 폐지 — 12-08 자동 승인 분류기 거절) |
 | 일레븐랩스 상업적 이용 조건(무료 플랜) | ⬜ 사용자 확인 필요 | 무료 플랜은 상업적 이용·출처 표기 조건이 있을 수 있다 — 수익 계정이므로 약관 확인 |
 | 지침 `0and1Life-Insta.md` **v4.5**(I-2-11 ⑤·I-3-1 음성 → 일레븐랩스 · 피크 기준) GitHub 커밋 | ⬜ 커밋 필요(전문 저장 2026-12-08) | 커밋 전까지는 이 루틴이 앞선다(알림 `📐 지침-루틴 상충` 한 줄) · 커밋 뒤에는 그 줄을 쓰지 않는다 |
 | 지침 `0and1Life-Insta.md` **v3.13** · Writer 0-11 GitHub 커밋 | ⬜ 커밋 필요(전문 저장 2026-10-19) | 미배포면 `📐 지침 v3.13 미배포` 한 줄, 루틴의 v3.13 항목은 그대로 수행 |
@@ -552,7 +547,7 @@ python3 cleanup_reel_temp.py --days 3                      # dry 목록에 대�
 
 ## Cowork 원라이너
 
-토큰 확인(2) → **전 회차 스킵률·평균 시청·완주율 측정(M)** → 대상 글 1편(3) → 본문 최종본(4) → **글 성격 → 모드 M1~M6 → 검색 의도 → 콘셉트 3개(H·S·포맷 검증 1 + 실험 1·장치·새 연출) → 1개 + 엔딩 E1~E4(E4 는 4회 중 1회 이하)(4.5)** → 읽히는 화면 원칙(한 장면 한 메시지·글 덩어리 2·숫자 3·장식 없음·읽을 시간)·답은 영상 안에서 끝냄 → `build_hf_vars.py`·캡션(5) → **(v4.5) 대본 시험 통과 뒤 일레븐랩스 최종 내레이션 — 문장마다 1개·한 번만·잔량 부족이면 Edge(5-EL)** → **장면별 주 모션(지침 I-3-12 — 모드 허용 표·3종 이상·연속 금지)** → **(v4.1) OpenMontage 지식으로 회차 화면 짓기 — 직전 3회차와 다른 무대(5-OM) → OpenMontage 검사·렌더 + 효과음 v2.1 + 커버 · `verify_hf_sync.py`(6-OM)** — 실패면 F27c(6) → 엔진 v12(6-E) → **자가검수 16항목, 싱크·훅 실패면 무조건 중단(7)** → PC 저장·포맷 게놈 갱신(8) → WP 업로드(9) → `reel-dl-latest` 덮어쓰기 + 허브 카드(10) → 알림에 URL 하나(11) → 3일 지난 임시 자산 정리(휴지통 미지원이면 보류)(12). 통과 못 하면 **전달하지 않고 통과할 때까지 고친다**(v3.16 — 보류 없음, 끊기면 `retry` 로 다음 회차가 이어받음).
+토큰 확인(2) → **전 회차 스킵률·평균 시청·완주율 측정(M)** → 대상 글 1편(3) → 본문 최종본(4) → **글 성격 → 모드 M1~M6 → 검색 의도 → 콘셉트 3개(H·S·포맷 검증 1 + 실험 1·장치·새 연출) → 1개 + 엔딩 E1~E4(E4 는 4회 중 1회 이하)(4.5)** → 읽히는 화면 원칙(한 장면 한 메시지·글 덩어리 2·숫자 3·장식 없음·읽을 시간)·답은 영상 안에서 끝냄 → `build_hf_vars.py`·캡션(5) → **(v4.6) 대본 시험 통과 뒤 일레븐랩스 최종 내레이션 — Multilingual v2·Suzy·속도 1.2·대본 통째 1회·원음 그대로·잔량 부족이면 Edge(5-EL) → `verify_narration.py`** → **장면별 주 모션(지침 I-3-12 — 모드 허용 표·3종 이상·연속 금지)** → **(v4.1) OpenMontage 지식으로 회차 화면 짓기 — 직전 3회차와 다른 무대(5-OM) → OpenMontage 검사·렌더 + 효과음 v2.1 + 커버 · `verify_hf_sync.py`(6-OM)** — 실패면 F27c(6) → 엔진 v12(6-E) → **자가검수 16항목, 싱크·훅 실패면 무조건 중단(7)** → PC 저장·포맷 게놈 갱신(8) → WP 업로드(9) → `reel-dl-latest` 덮어쓰기 + 허브 카드(10) → 알림에 URL 하나(11) → 3일 지난 임시 자산 정리(휴지통 미지원이면 보류)(12). 통과 못 하면 **전달하지 않고 통과할 때까지 고친다**(v3.16 — 보류 없음, 끊기면 `retry` 로 다음 회차가 이어받음).
 
 ---
 
