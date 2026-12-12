@@ -896,6 +896,7 @@ window._insertPoints = window._insertPoints.slice(0, window._insertN);
 ### STEP 5: Google Flow에서 이미지 생성 및 캡처 (v5.1 — 그리드 상주 · 일괄 처리)
 
 > 🆕 **(v7.0) 이 단계는 촬영컷(히어로 포함)만 만든다.** 촬영컷이 0장이면 STEP 5·6을 건너뛰고 STEP 7로 간다. 설명컷은 STEP 3-10에서 이미 완성돼 있어야 한다.
+> 🆕 **(v8.2 · 2026-12-12) Nano Banana Pro가 Flow 목록에서 사라졌다.** 모델 선택은 본문 STEP 5-1의 우선순위(Pro → Nano Banana 3 → 2.1/2)를 따른다. 아래의 Pro/2 표기는 그 순서로 읽고, 캡처 정상값은 `1100x696`(Nano Banana 3)도 포함한다.
 > ⛔ **(v7.2) 모델 규칙** — Flow는 **Nano Banana Pro · x2** 를 우선 쓴다. **단, Pro가 0크레딧일 때만이다** (2026-10-03 사용자 지시). Pro에 크레딧 차감이 표시되거나 확인이 안 되면 **Nano Banana 2 · x2(0크레딧)** 로 폴백한다. 비용 0원 원칙은 유지 — 크레딧이 차감되는 옵션, Higgsfield 같은 외부 유료 생성 서비스는 쓰지 않는다 (2026-10-02 사용자 지시). 프롬프트는 3-2-R 골격과 3-5 v7.0 제외 조건 세트로 쓴다.
 
 Chrome MCP로 새 탭을 열고 사용자의 Flow 프로젝트로 이동한다:

@@ -1,4 +1,6 @@
-# 0and1Life 자동 이미지 삽입 태스크 (v8.1 — 실행 본문)
+# 0and1Life 자동 이미지 삽입 태스크 (v8.2 — 실행 본문)
+
+> **v8.2 (2026-12-12)**: Flow에서 Nano Banana Pro가 사라져 모델 우선순위를 Pro → Nano Banana 3 → 2.1/2로 변경(§5-1), Nano Banana 3 캡처 정상값 `1100x696` 추가(§5-5).
 
 > 📚 **이 파일은 매 실행마다 처음부터 끝까지 읽는 '실행 본문'이다.** 실측 사례, 舊 버전 이력, 드물게 쓰는 절차(설명컷 SVG/HF 제작, 리비전 복구, 헤더 B형 병합, Flow UI 장애 대응)는 `Schd_0and1Life-Image.부록.md`에 있다.
 > 부록은 **통째로 읽지 않는다.** 본문이 `→ 부록 §X`로 가리킬 때만 `grep -n "§X\|^#### X" 부록.md`로 줄 번호를 찾아 `sed -n 'a,bp'`로 그 절만 읽는다.
@@ -334,8 +336,13 @@ document.body.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles
 'cfg:' + txt(cfg) + ' | ' + st.join(' ') + ' | ' + credit + ' | agent:' + (agent ? txt(agent) + ':' + agent.getAttribute('aria-pressed') : 'na')
 ```
 
-- 통과 조건: `이미지:true`, `16:9:true`, `x2:true`, 모델이 `Nano Banana Pro`이면서 `0 크레딧`, 에이전트(spark) `false`.
-- Pro가 0크레딧이 아니거나 애매하면 `Nano Banana 2`로 바꾼다. 틀린 항목은 패널에서 바로잡는다 → 부록 §5-1.
+- 통과 조건: `이미지:true`, `16:9:true`, `x2:true`, 모델이 아래 우선순위의 `0 크레딧` 모델, 에이전트(spark) `false`.
+- **(v8.2) 모델 우선순위** — 0크레딧인 것 중 위에서부터 고른다.
+  1. `Nano Banana Pro` — 목록에 있고 0크레딧일 때만. 2026-12-11부터 목록에서 사라졌다. 다시 나타나면 이것을 쓴다.
+  2. `Nano Banana 3` — 2026-12-10 실측 0크레딧, 출력 1344×756. **현재 기본 선택.**
+  3. `Nano Banana 2.1` → `Nano Banana 2` — 위 둘이 없거나 크레딧이 들 때.
+  - `Lite` 는 쓰지 않는다. 크레딧 표시가 애매하면 한 단계 아래로 내린다. 보고에는 사용한 모델을 매번 적는다.
+- 틀린 항목은 패널에서 바로잡는다 → 부록 §5-1. 부록의 `Nano Banana Pro` / `Nano Banana 2` 표기는 위 우선순위로 읽는다.
 
 **5-2. 투입 (건별 · 동시 2건까지)**
 
@@ -377,7 +384,7 @@ window._wpWin = window.open('https://0and1life.com/wp-admin/media-new.php');   /
 'host:' + host + ' | ' + out.join(' | ') + ' | wp:' + !!window._wpWin
 ```
 
-- 정상값은 `1100x689`, 장당 30~70KB다. `Tainted`가 나면 출처가 바뀐 것이다 → 부록 §5-5.
+- 정상값은 `1100x696`(Nano Banana 3, 원본 1344×756) 또는 `1100x689`(Pro, 원본 1376×768), 장당 30~70KB다. `Tainted`가 나면 출처가 바뀐 것이다 → 부록 §5-5.
 
 ## STEP 6. 업로드 (postMessage)
 
