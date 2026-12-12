@@ -33,7 +33,7 @@
 |---|---|---|
 | 월·목 | **A. 애드센스 재신청 준비** | 진단(2026-10-05)의 배치 A~G를 승인함 방식으로 하나씩 처리한다 |
 | 화·금 | **B. 아마존 준비** | 클릭이 나는 글에서 "물건이 필요한 순간"을 찾아 상품 자리 목록을 쌓는다. 가입 전에는 링크를 넣지 않는다 |
-| 수·토 | **C. 유튜브(쇼츠)** | 블로그 글 1편을 모션그래픽 쇼츠로 만들어 `upload_{slug}.bat`(비공개 업로드)까지 준비한다 (2026-12-12) |
+| 수·토 | **C. 유튜브(쇼츠)** | 블로그 글 1편을 실사+모션그래픽 쇼츠로 만든다 — 업로드는 08:10 자동(비공개) (2026-12-12) |
 | 일 | **D. 주간 수익 보고** | 애드센스·아마존·유튜브·외부 유입을 표 하나로 보고한다 |
 
 사용자가 그날 다른 모듈을 지시하면(예: "오늘은 C") 그 모듈을 한다. 수동으로 다시 실행해도 `state.json` 의 그날 완료 표시가 있으면 이어서 하거나 건너뛴다.
@@ -223,11 +223,12 @@ curl -s -o /dev/null -w "WP %{http_code}\n" -u "$U:$P" "https://koreaplug.com/wp
 
 ```bash
 S=$HOME/mnt/Claude/shorts
-ls -d $S/out_*_mg; ls $S/upload_*.bat; tail -6 $S/episodes.csv
+ls -d $S/out_*_mg; ls $S/upload_*.bat; tail -6 $S/episodes.csv; tail -20 $S/auto_upload.log
 ```
 `koreaplug-revenue\youtube\health-{TODAY}.md` 에 적는다:
 - 만든 편 수(`out_*_mg\`), **업로드 대기** 편(`episodes.csv` 에서 `youtube_id` 가 빈 모션그래픽 행)과 그 `.bat` 이름, 올라간 영상 수(`youtube_id` 가 있는 행).
-- 업로드 대기가 **3편 이상** 쌓이면 새 편을 만들지 않고 `🟡 쇼츠 업로드 대기 {n}편 — upload_{slug}.bat 더블클릭` 으로 보고한다(사람 몫이 밀린 것이라 더 만들어도 소용없다).
+- 업로드는 PC 작업 스케줄러 `KoreaPlug-쇼츠-자동업로드`(매일 08:10 · `auto_upload.bat` → 비공개)가 한다. `tail -20 $S/auto_upload.log` 를 읽어 마지막 실행·성공·실패를 적는다.
+- 업로드 대기가 **3편 이상** 쌓이거나 `auto_upload.log` 에 이틀 넘게 기록이 없으면 새 편을 만들지 않고 `🟡 쇼츠 자동 업로드 멈춤 — 작업 스케줄러 KoreaPlug-쇼츠-자동업로드 확인` 으로 보고한다(log 의 실패 줄을 함께 적는다).
 - 옛 B-roll 공정(`pipeline.py`·`queue\`·윈도우 작업 스케줄러)은 2026-12-12 부로 쓰지 않는다. 점검도 하지 않는다.
 
 ### 5-2. 한 편 만들기 (회차당 `C_SCRIPTS_PER_RUN`편)
@@ -237,7 +238,7 @@ ls -d $S/out_*_mg; ls $S/upload_*.bat; tail -6 $S/episodes.csv
 3. 대본(2장 열린 고리)을 쓰고 **스킬 패스 SO**(`{CR}\skills\ROUTINE-SKILLS.md` — 영문 대본, H는 쓰지 않는다)로 훅·한 메시지를 점검한다.
 4. `대본만들기.md` 3~6장대로 **클라우드에서 모션그래픽을 렌더**한다(키트 `shorts\motion\` · edge-tts Ava · `bgm\` 음악 · 효과음 없음). 화면은 **스킬 패스 D** 로 점검한다. 6장 자가 확인을 하나씩 통과시킨다.
 5. `대본만들기.md` 7장대로 `out_{slug}_mg\` 다섯 파일 · `upload_{slug}.bat` · `episodes.csv` 한 줄을 `device_commit_files` 로 PC 에 쓰고, 영상은 `SendUserFile` 로 보낸다. 설명란 아마존 줄은 `amazon\config.json` 의 `amazon_tag` 가 있고 그 글의 상품 자리가 `승인` 일 때만 넣는다.
-6. **업로드·공개 전환은 하지 않는다.** 사용자가 `.bat` 를 더블클릭하면 비공개로 올라간다.
+6. **업로드·공개 전환은 하지 않는다.** 다음 08:10 `auto_upload.bat` 가 비공개로 올리고, 공개 전환은 사용자가 한다.
 7. 렌더가 두 번 실패하면 대본과 `index.html` 만 저장하고 `부분` 으로 기록한다.
 
 ### 5-3. 채널 기본기 (토요일만, 한 달에 한 번 갱신)
@@ -337,7 +338,7 @@ KoreaPlug 수익·유입 {TODAY}({요일}) — {모듈}: {가장 중요한 결�
 | 외부 수정 감지(14일 안 `modified`) | 그 회차 건너뜀, 보고 |
 | 서치콘솔·GA4·유튜브 스튜디오 로그인 화면 | 해당 지표만 `미확인`. 로그인 버튼을 누르지 않는다 |
 | 크롬 탭이 45초 응답 없음 | 그 탭을 닫고 새 탭에서 1회 재시도, 다시 실패면 `미확인` |
-| 쇼츠 업로드 대기 3편 이상 | 새 편을 만들지 않고 `🟡 쇼츠 업로드 대기` 보고(`.bat` 이름 기재) |
+| 쇼츠 업로드 대기 3편 이상 · `auto_upload.log` 이틀 넘게 기록 없음 | 새 편을 만들지 않고 `🟡 쇼츠 자동 업로드 멈춤` 보고(log 실패 줄 기재) |
 | 07:50 도달 | 하던 일을 멈추고 `state.json` 에 남긴 뒤 STEP 9 |
 | 진단·지침 문서와 이 프롬프트가 다름 | 쇼츠는 `대본만들기.md`, 초안·광고 규칙은 `Schd_KoreaPlug-Draft.md` 를 따르고 보고에 적는다 |
 
@@ -347,7 +348,7 @@ KoreaPlug 수익·유입 {TODAY}({요일}) — {모듈}: {가장 중요한 결�
 |---|---|
 | Cowork 예약 `7. KoreaPlug 수익·유입` (05:30 KST — 2026-11-24 변경, 종전 07:00, 폴더 `Documents\Claude`·`Documents\Claude\blog`, 사용자 PC 필요) | 2026-10-10 기존 7번(구글 CTR 개선) 이름·본문 교체 · 2026-10-20 07:00으로 변경 |
 | `쇼츠) KoreaPlug 대본 2편 만들기 (주간)` | 2026-10-10 일시정지(삭제 안 함) |
-| `upload_{slug}.bat` 더블클릭(비공개 업로드) · 새 PC 의 `py -3.12` · `shorts\token.json`(leejcfo 계정) 유효 | 사용자 몫 — 2026-12-12 모션그래픽 전환. 윈도우 작업 스케줄러 `pipeline.py` 는 더 쓰지 않음 |
+| 작업 스케줄러 `KoreaPlug-쇼츠-자동업로드`(매일 08:10 · `shorts\auto_upload.bat`) · `py -3.12` · `shorts\token.json`(Korea_Plug 채널) 유효 · 허용 목록 `commons.wikimedia.org`·`upload.wikimedia.org` | 사용자 몫 — 2026-12-12 등록. 옛 작업 `KoreaPlug-쇼츠`(`pipeline.py`)는 사용 안 함 |
 | 크롬 로그인: 서치콘솔·GA4·유튜브 스튜디오 | 유지 |
 | 아마존 어소시에이트 가입 · `koreaplug-revenue\amazon\config.json` 의 `amazon_tag` | 루틴이 "가입할 때"를 알린 뒤 사용자가 |
 | 애드센스 재검토 요청 | 체크리스트가 다 채워진 뒤 사용자가 |
