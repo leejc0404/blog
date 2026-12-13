@@ -1,6 +1,6 @@
-# KoreaPlug 자동 이미지 삽입 태스크 (v8.3)
+# KoreaPlug 자동 이미지 삽입 태스크 (v8.4)
 
-> 버전 요약: **v8.3 (2026-12-12)** Flow에서 Nano Banana Pro가 사라져 모델 우선순위를 Pro → Nano Banana 3 → 2.1/2로 변경, Nano Banana 3 출력(1344×756 → 크롭 1194×756)을 정상 규격에 추가(§5-1·§5-4) · **v8.2 (2026-12-08)** 모션 업로드 기본 경로를 클라우드 REST(pw.txt Basic Auth)로 변경 — 브라우저 file_upload 도구가 없는 세션 대응(§3-6) · **v8.1 (2026-12-05)** 캐릭터·브랜드 글은 공식 이미지(실제 캐릭터·로고 포함)를 그대로 쓰고 Flow는 공식 이미지를 참고해 현장만 맞춤 — Flow로 캐릭터·로고 생성 금지(§3-7) · **v8.0 (2026-11-28)** 실행본/참고본 분리(1,889줄 → 약 560줄) · STEP 1을 WP REST 우선으로(Notion 41만 자 조회 제거) · 사실감 강화(A 슬롯을 제품·음식까지 확대, Openverse 추가, Flow 결함 검수 7항목) · Flow 모델 목록 갱신(Pro / 2 Lite / 2.1)
+> 버전 요약: **v8.4 (2026-12-13)** 이미지 고르는 순서를 공식 사진 → 실제 사진 → Flow → 모션 그래픽으로 변경(§0) · 브랜드·앱·서비스·기업이 나오는 글은 공식 사진(로고·앱 화면·실물) 1장 이상 필수 + 저장 가드 `brandOff`(§0·§3-7·§7-1) · 엉터리 한글 무관용(§3-3·§5-3·§7.5) · Flow 프롬프트 길이 제한 폐지 — 장면이 정확히 그려질 만큼 상세하게(§3-3) · **v8.3 (2026-12-12)** Flow에서 Nano Banana Pro가 사라져 모델 우선순위를 Pro → Nano Banana 3 → 2.1/2로 변경, Nano Banana 3 출력(1344×756 → 크롭 1194×756)을 정상 규격에 추가(§5-1·§5-4) · **v8.2 (2026-12-08)** 모션 업로드 기본 경로를 클라우드 REST(pw.txt Basic Auth)로 변경 — 브라우저 file_upload 도구가 없는 세션 대응(§3-6) · **v8.1 (2026-12-05)** 캐릭터·브랜드 글은 공식 이미지(실제 캐릭터·로고 포함)를 그대로 쓰고 Flow는 공식 이미지를 참고해 현장만 맞춤 — Flow로 캐릭터·로고 생성 금지(§3-7) · **v8.0 (2026-11-28)** 실행본/참고본 분리(1,889줄 → 약 560줄) · STEP 1을 WP REST 우선으로(Notion 41만 자 조회 제거) · 사실감 강화(A 슬롯을 제품·음식까지 확대, Openverse 추가, Flow 결함 검수 7항목) · Flow 모델 목록 갱신(Pro / 2 Lite / 2.1)
 > 이전 규칙의 근거·사고 기록·예시 프롬프트·舊 방식은 **`Schd_KoreaPlug-Image_ref.md`(v7.3 원문)** 에 있다. 매 실행마다 읽지 않는다. 본문에 `→ ref` 표시가 있는 곳만, 막혔을 때 `grep -n` 으로 그 절만 찾아 읽는다.
 
 > 🖥️ **실행 환경 공통** — 이 블록이 아래 경로·셸 전제보다 우선한다.
@@ -14,22 +14,26 @@
 
 **목적**: 최근 2일(KST 오늘·어제)에 생긴 KoreaPlug 글 중 **데코 이미지가 3장 미만인 글**에 이미지를 넣는다. 증빙+데코 합계 5장 이하(3→2→1장 자동 감축). 스톡(Unsplash 등)이 있으면 히어로로 교체한다.
 
-**사실감 원칙 (v8.0)** — 독자가 "실제로 누가 가서 찍은 것"으로 믿는 순서대로 조달한다.
+**이미지 고르는 순서 (v8.4)** — 슬롯마다 위에서부터 처음 맞는 것을 쓴다. 독자가 "진짜"라고 믿는 순서다.
 
-| 슬롯 | 이 자리에서 독자가 봐야 하는 것 | 1순위 | 2순위 |
-|---|---|---|---|
-| **A 실물** | 특정 장소·시설·**제품·음식·탈것**의 실제 모습 | 무료 라이선스 실사진 (§3-5) | Flow (B 문법) |
-| **B 순간** | 사람이 거기서 무엇을 하는가 | Flow 기록 사진 (§3-3) | — |
-| **C 설명** | 언제·얼마·어떤 순서·어디로 | Claude 모션 그래픽 (§3-6) | 정지 그래픽 |
+| 순서 | 코드 | 종류 | 고르는 경우 | 절차 |
+|---|---|---|---|---|
+| ① | **O** | 공식 사진 | 글에 특정 브랜드·앱·서비스·기업·제품·매장·행사·캐릭터가 나오고, 그 공식 이미지(로고·앱 아이콘·공식 서비스 화면·실제 매장·제품)가 있을 때 | §3-7 |
+| ② | **A** | 실제 사진 | 장소·시설·제품·음식·탈것·거리·간판의 실물 모습. 무료 라이선스 실사 | §3-5 |
+| ③ | **B** | Flow 생성 사진 | ①·②가 없거나, 사람이 거기서 무엇을 하는 순간을 보여줘야 할 때 | §3-3 · STEP 5 |
+| ④ | **C** | 모션 그래픽 | 언제·얼마·어떤 순서·어디로 — 본문 수치·일정의 결론 하나 | §3-6 |
 
-- **제품·브랜드 음식이 피사체면 A가 의무다.** Flow는 그 제품을 본 적이 없어 그럴듯한 가짜를 만든다 (2026-11-28 #215: 스초생 실물 사진 채택 — 생성으로는 불가능했던 컷).
-- 히어로·대표이미지는 A 또는 B만. **Flow(B)는 글당 최대 2장**(히어로 포함). C는 글당 1장 기본, 최대 2장.
-- **(v8.1) 캐릭터·브랜드·IP가 주제인 글(팝업스토어, 캐릭터숍, 콜라보 행사 등)은 A·B·C보다 먼저 §3-7 공식 이미지를 찾는다.** 이 경우 히어로·대표이미지도 공식 이미지로 쓸 수 있다 (위 'A 또는 B만' 규칙의 예외).
-- **기본 배치**: 히어로 B · 슬롯1 B · 슬롯2 A · 슬롯3 C. A를 못 찾으면 슬롯2를 C(두 번째 모션) 또는 생략.
+- **브랜드 글 판정 (v8.4)**: 제목·첫 문단에 특정 브랜드·앱·서비스·기업·제품·캐릭터 이름이 나오면 글 성격(가이드·뉴스·사고·비교)과 상관없이 **브랜드 글**이다. STEP 3에서 `window._brandPost = '{브랜드명}'` 을 적는다.
+- **브랜드 글은 본문 이미지 중 최소 1장을 ① 공식 사진으로 넣는다 — 필수.** 그 브랜드의 로고·앱 아이콘·공식 화면·실제 매장·제품이 보여야 한다. 기본 자리는 출처 캡션이 보이는 **슬롯1**이다. 브랜드가 여러 개(비교 글)면 본문이 가장 많이 다루는 1곳을 우선한다. Writer가 넣은 증빙(공지·안내문 캡처)은 이 1장으로 치지 않는다. 못 구하면 그 자리를 Flow로 메워 넘어가지 않는다 → §7-1 가드 `brandOff` 가 저장을 막고 STEP 8-A로 「공식 이미지 미확보」를 보고·알림한다.
+- 장소가 주제인 글(성당·시장·관광지)도 ② 실제 사진을 먼저 찾는다. Flow는 실물·간판·한글이 필요 없는 '사람의 순간'에 쓴다.
+- **제품·브랜드 음식이 피사체면 ①·②가 의무다.** Flow는 그 제품을 본 적이 없어 그럴듯한 가짜를 만든다 (2026-11-28 #215: 스초생 실물 사진 채택).
+- **한글이 보여야 의미가 있는 장면**(간판 거리, 안내문, 메뉴판, 앱 화면)은 Flow로 만들지 않는다 — ①·②에서 찾고, 없으면 글자가 프레임에 들어오지 않는 장면으로 바꾼다. Flow는 한글을 엉터리로 그린다.
+- 히어로·대표이미지는 ② 또는 ③. ①은 캐릭터·브랜드 팝업 글에서만 히어로로 쓴다(§3-7). 그 외 브랜드 글의 공식 사진은 슬롯1에 출처 캡션과 함께 넣는다(히어로는 제목 오버레이라 출처를 달 수 없다). 글자 많은 배너·UI 스크린샷은 히어로 금지.
+- **장수**: Flow(③)는 글당 최대 2장(히어로 포함), 모션(④)은 1장 기본·최대 2장. 같은 종류가 연달아 오지 않게 배치한다.
 
 **절대선 (어떤 경우에도)**
 - 💸 비용 0원. 크레딧 차감 서비스·유료 스톡·유료 MCP(Higgsfield 등) 금지.
-- 🏷 **(v8.1) 캐릭터·브랜드 글은 공식 이미지를 1순위로 쓴다** (§3-7). 주최사·공식 채널·보도자료 이미지는 실제 캐릭터·로고째 그대로 쓰고 `Image:` 출처를 붙인다. Flow에는 공식 이미지를 **참고용**으로 넣어 현장 모습만 맞추고, **결과물에 캐릭터·로고를 생성하지 않는다.** 출처 불명 사진은 금지.
+- 🏷 **(v8.4) 브랜드 글은 공식 사진 1장 이상이 필수다** (§0·§3-7). 주최사·운영사·공식 채널·보도자료·앱스토어 공식 이미지는 실제 캐릭터·로고째 그대로 쓰고 `Image:` 출처를 붙인다. Flow에는 공식 이미지를 **참고용**으로만 넣고, **결과물에 캐릭터·로고를 생성하지 않는다.** 출처 불명 사진은 금지.
 - 🔒 글 상태 불변: 모든 저장 POST에 `status: _origStatus` 동봉, 바뀌면 즉시 되돌리고 보고. 발행·예약 전환 금지. 제목 수정 금지.
 - 🧾 본문 읽기는 `context=edit` + `content.raw` 만. `rendered` 폴백 금지.
 - 🧷 증빙(`evidence-*`, `figure.evidence-capture`)은 이동·수정·삭제 금지.
@@ -153,27 +157,28 @@ window._txt.length + ' ' + window._txt.slice(0, 950)
 ### 3-2. 슬롯 판정과 삽입 위치 (같은 사고 안에서 끝낸다)
 
 - 위치는 **h2 시작 위치(문자 기준)** 에서 고른다. 목표: 히어로 있는 글 `[0.20, 0.40, 0.60]` 근처, 없는 글 `[0.10, 0.45, 0.72]` 근처. **비율보다 섹션 주제 일치가 우선**(±10%p 허용). FAQ·결론 h2 앞은 피한다. 증빙 figure 구간과 5%p 안쪽으로 붙지 않게 한다.
-- 슬롯마다 기록: `window._slotPlan = {hero:'B', 1:'B', 2:'A', 3:'C'}` · 훅 문장 · 피사체.
-- 파일명: Flow `koreaplug-{slug}-{n}.webp` · 실사진 `koreaplug-photo-{slug}-{n}.webp` · 모션 `koreaplug-motion-{slug}-{n}.mp4` + `-{n}-poster.webp` (`n` = 1·2·3·hero).
+- 슬롯마다 §0 순서(①→④)로 판정해 기록: `window._slotPlan = {hero:'B', 1:'O', 2:'A', 3:'C'}` · 훅 문장 · 피사체. 브랜드 글이면 `window._brandPost = '{브랜드명}'`.
+- 파일명: 공식 `koreaplug-official-{slug}-{n}.webp` · Flow `koreaplug-{slug}-{n}.webp` · 실사진 `koreaplug-photo-{slug}-{n}.webp` · 모션 `koreaplug-motion-{slug}-{n}.mp4` + `-{n}-poster.webp` (`n` = 1·2·3·hero).
 
 ### 3-3. Flow(B) 프롬프트 — 사실감 규칙 (v8.0 통합판)
 
-한 프롬프트 = 아래 6블록을 순서대로 이은 영어 한 단락(1,200~1,700자). 예시 전문은 → ref §3-3 「프롬프트 예시 (v7.1)」.
+한 프롬프트 = 아래 7블록을 모두 담은 영어 단락. **(v8.4) 길이 제한은 없다** — 장면, 인물의 위치·자세·옷, 손동작, 물건의 재질·형태, 빛의 방향, 배경까지의 거리감을 처음 보는 사람이 그대로 그릴 수 있을 만큼 상세하게 쓴다. 짧게 줄이려고 블록이나 디테일을 빼지 않는다. 예시 전문은 → ref §3-3 「프롬프트 예시 (v7.1)」(길이는 참고하지 않는다).
 
 1. **장소·시각**: 실제 도시·장소 + 밝은 낮(`on a bright, sunny December afternoon`). 야간·흐림은 글 주제가 그 시간대일 때만, 4장 중 최대 1장.
 2. **사건 1개**: 훅 문장을 동작으로 — 건네는 순간, 카드를 대는 순간, 가리키며 웃는 순간. "…가 놓여 있다"로 끝나면 버린다. 긴장 동사(막 ~하는, 김이 오르는, 기울어진) 1개 이상.
 3. **사람**: 중간 거리 ¾ 측면, 웃거나 대화, `not looking at the camera`. 외국인 방문객 1명(`a foreign visitor`, 국적·인종 묘사 없음). 몸통이 보이는 인물에 `X only` 금지 → `face simply turned away` 형식(→ ref §3-3 ③).
 4. **한국 지표 2개 이상(물리 묘사)**: 버스전용차선(파란 도색)·초록 시내버스 / 층층 간판(평평한 색면) / 동 번호 큰 고층 아파트 / 스테인리스 수저·반찬 / 플라스틱 스툴 / 분홍 임산부석 / 단청·기와 / 은행잎. 실재 장소면 **혼동 후보를 정하고 그곳에만 있는 지리 요소**를 넣는다(설악=원경의 동해와 속초; → ref §3-2B ⑤). 국가·지명을 부정문에 쓰지 않는다.
 5. **초점 1곳 + 생활 흔적 1개 (v8.0)**: `X is the sharpest thing in the frame, slightly off-centre` + 실제 현장에만 있는 자국 1개 — 유리의 손자국·김 서림, 구겨진 영수증, 가격 스티커, 테이프 붙은 안내문, 바닥의 물기, 약간 비뚤어진 크림 장식. AI 이미지의 '너무 깨끗함'을 깨는 가장 싼 방법이다.
-6. **촬영·제외 문장 (그대로 붙인다)**:
+6. **글자 처리 (v8.4 · 한글 무관용)**: Flow는 한글을 거의 항상 엉터리로 그린다. 그래서 **글자가 생길 수 있는 표면을 프레임에서 없애고, 어디에 어떻게 숨는지 문장으로 정한다.** ① 간판·현수막·안내문: 카메라가 간판을 등지게 하거나(`shop fronts seen from the side so their signs face away from the camera`), 프레임 밖으로 내보낸다(`the shop signs are above and outside the frame`). 멀리 작게 두는 것은 쓰지 않는다 — 작아도 엉터리 자모가 보인다. ② 휴대폰·모니터 화면: 비스듬히 돌려 반사광으로 가린다(`phone screen angled toward the window, showing only glare`). ③ 컵·봉투·포장·옷: 무지(`plain unprinted paper cup`, `plain unbranded coat`). ④ 실제 한글이 보여야 의미가 있는 장면이면 Flow를 쓰지 않고 ①·② 이미지로 바꾼다(§0).
+7. **촬영·제외 문장 (그대로 붙인다)**:
 ```
-Bright, airy and inviting mood, gentle natural daylight, fresh true-to-life colours, cheerful everyday atmosphere, casual snapshot taken by a visitor on a recent smartphone, eye-level handheld framing with a very slightly tilted horizon, most of the scene in focus, everyday clutter partly cut off at the edges of the frame, plain unbranded clothing, aprons and packaging with no lettering, any signs and banners small and out of focus, background people naturally out of focus but not smudged or blurred out, every person a distinct individual, complete natural human anatomy with no missing or cropped body parts, no headless figures, no floating clothing, no readable paragraphs, no UI text, no logos, no watermark, no 3d render, no illustration, no cinematic colour grading, no HDR look, no studio lighting, no moody dark tones, no posed model looking at camera, no stock photo look
+Bright, airy and inviting mood, gentle natural daylight, fresh true-to-life colours, cheerful everyday atmosphere, casual snapshot taken by a visitor on a recent smartphone, eye-level handheld framing with a very slightly tilted horizon, most of the scene in focus, everyday clutter partly cut off at the edges of the frame, plain unbranded clothing, aprons and packaging with no lettering, no Korean or Latin lettering anywhere in the frame, no hangul characters, shop signs and banners turned away or outside the frame, background people naturally out of focus but not smudged or blurred out, every person a distinct individual, complete natural human anatomy with no missing or cropped body parts, no headless figures, no floating clothing, no readable paragraphs, no UI text, no logos, no watermark, no 3d render, no illustration, no cinematic colour grading, no HDR look, no studio lighting, no moody dark tones, no posed model looking at camera, no stock photo look
 ```
-   - 굵게 표시할 v8.0 추가분: `plain unbranded … no lettering` · `signs and banners small and out of focus` · `not smudged or blurred out` · `every person a distinct individual` — 2026-11-28 실측 결함(앞치마의 가짜 브랜드 글자, 초점 안 가짜 한글 현수막, 뭉개진 행인 얼굴) 대응.
+   - 굵게 표시할 v8.0 추가분: `plain unbranded … no lettering` · `no hangul characters … outside the frame`(v8.4, 舊 `signs and banners small and out of focus` 대체) · `not smudged or blurred out` · `every person a distinct individual` — 2026-11-28 실측 결함(앞치마의 가짜 브랜드 글자, 초점 안 가짜 한글 현수막, 뭉개진 행인 얼굴) 대응.
    - 금지어: `cinematic`·`hyperrealistic`·`8k`·`masterpiece`·`dramatic/studio lighting`·카메라·렌즈 브랜드·`the only bright accent`. 얕은 심도는 음식·손 접사에서만.
 
-**전송 전 자가 점검 5문항** (하나라도 아니면 고쳐 쓴다)
-① 한 문장으로 "무슨 일이 벌어지는가"가 말해지는가 ② 한국 지표를 지우면 다른 나라 사진이 되지 않는가 ③ 다른 나라 여행 기사에 넣으면 어색한가(장소 오인) ④ 여행자가 폰으로 찍었다고 믿겠는가 ⑤ 저기 가서 저렇게 해 보고 싶어지는가.
+**전송 전 자가 점검 6문항** (하나라도 아니면 고쳐 쓴다)
+① 한 문장으로 "무슨 일이 벌어지는가"가 말해지는가 ② 한국 지표를 지우면 다른 나라 사진이 되지 않는가 ③ 다른 나라 여행 기사에 넣으면 어색한가(장소 오인) ④ 여행자가 폰으로 찍었다고 믿겠는가 ⑤ 저기 가서 저렇게 해 보고 싶어지는가 ⑥ 프레임 안에 글자가 생길 표면(간판·현수막·화면·포장·옷)이 정면으로 남아 있지 않은가.
 
 alt 텍스트(영문 60~100자)도 함께 만든다. 대표이미지는 히어로(없으면 슬롯1).
 
@@ -312,19 +317,23 @@ out.join(' | ') + ' dup:' + (dup.join(',') || 'none')
 
 ---
 
-### 3-7. 캐릭터·브랜드 글의 공식 이미지 (v8.1 신설)
+### 3-7. 브랜드 글의 공식 사진 — ① O 슬롯 (v8.1 신설 · v8.4 확대·필수화)
 
 > 신설 사유 (2026-12-05 사용자 지시): 캐릭터 팝업(#222 치이카와 등)은 독자가 **실제 캐릭터와 실제 현장**을 보고 싶어 하는 글이다. 캐릭터 없는 일반 인형 컷만으로는 글의 핵심이 전달되지 않는다. 실사는 **공식 이미지**를 기준으로 한다.
 
 **① 적용 대상**
 
-글의 주제가 특정 캐릭터·브랜드·IP인 경우 — 팝업스토어, 공식 캐릭터숍, 콜라보 행사, 굿즈 출시 등. 광고·협찬 확인 여부와 무관하게 적용한다 (공식 출처 이미지는 출처 표기 후 사용 가능 → ref §3-4 ①).
+**§0의 브랜드 글 전부** — 제목·첫 문단에 특정 브랜드·앱·서비스·기업·제품·캐릭터 이름이 나오는 글. 팝업스토어·캐릭터숍·콜라보만이 아니라 **앱·서비스 사용법, 기업 뉴스·사고(예: 개인정보 유출), 제품 비교, 매장 방문기**도 포함한다. 광고·협찬 여부와 무관하다 (공식 출처 이미지는 출처 표기 후 사용 가능 → ref §3-4 ①). **브랜드 글이면 본문에 1장 이상 필수다.**
 
 **② 공식 이미지를 어디서 가져오나 (우선순위)**
 
 1. 주최사·운영사 공식 홈페이지·공식 SNS 게시물 (예: 대원미디어 @DAEWON_POPUP, 더현대서울 공식 채널)
 2. 주최사·권리자 보도자료(프레스킷) 사진
 3. 공공기관 공식 페이지(비짓서울 등)의 해당 장소 사진 — §3-5 라이선스 규칙 적용
+4. **앱·서비스**: 앱스토어·구글플레이 개발사 공식 스크린샷·앱 아이콘, 공식 사이트 대표 이미지(`og:image`) — 로고나 앱 화면이 보이는 것 우선
+5. **기업 뉴스·사고 글**: 그 기업 공식 뉴스룸·공지 페이지 이미지, 공식 사이트 `og:image`·로고(CI). 사고 공지 캡처는 증빙이라 별도로 두고, 공식 사진은 로고·서비스가 보이는 이미지를 따로 찾는다
+
+**찾는 법 (호출 5회까지)**: `WebSearch "{브랜드명} 공식"`·`"{브랜드명} 보도자료 이미지"`(standard) → 공식 도메인 결과만 임시 탭으로 열어 `document.querySelector('meta[property="og:image"]')?.content` 와 로고 이미지(`img[src*=logo]`)를 확인 → 앱이면 앱스토어 공식 페이지. 반환값의 URL은 `[?&=]` 를 지운다. 기본 자리는 슬롯1, 캡션은 ⑤ 형식.
 
 ⛔ 개인 블로그·SNS 개인 계정·뉴스 사진·커뮤니티 후기 사진은 쓰지 않는다.
 
@@ -409,13 +418,14 @@ const a = Array.from(document.querySelectorAll('img')).filter(i => i.naturalWidt
 |---|---|---|
 | 1 | **신체 결손·복제** — 머리·목·팔이 없음, 손가락 6개, 같은 얼굴이 두 번 | 인물마다 머리→손 순서로 본다 |
 | 2 | **가짜 브랜드 글자** — 앞치마·컵·상자·간판에 실제 브랜드를 닮은 문자 (2026-11-28: 직원 앞치마) | 의복·포장·간판의 문자 |
-| 3 | **초점 안의 엉터리 한글** — 중경 이상 크게 읽히는 현수막·간판 (2026-11-28: 히어로 현수막) | 화면 1/10 이상 크기의 한글 |
+| 3 | **엉터리 한글·가짜 글자 (v8.4 무관용)** — 크기·초점과 상관없이 한글 자모로 보이는 글자가 있으면 실제 말이 되는지 읽는다. 하나라도 말이 안 되면 탈락 (2026-11-28 히어로 현수막, 2026-12-13 사용자 지적) | 간판·현수막·안내문·화면·포장·옷의 글자를 원본 크기로 읽는다 |
 | 4 | **뭉개진·지워진 얼굴** — 행인 얼굴이 흐림 처리된 것처럼 번짐 (2026-11-28 후보 3번) | 배경 인물 얼굴 |
 | 5 | **장소 오인** — 다른 나라 사진으로 보임 / Nowhere | "다른 나라 기사에 넣어도 어색하지 않은가" |
 | 6 | **실물 오류** — 한국 고유 형태(도어락·지하철·케이크·버스)가 서구형 | 본문 묘사와 대조 |
 | 7 | **광고 화보 톤** — 완벽 대칭, 과포화, 매끈한 피부, 무결점 진열 | "폰으로 찍었다고 믿겠는가" |
 
 - 두 장 다 탈락이면 결함을 **물리적으로 막는 문장**을 넣은 수정 프롬프트로 1회만 재생성. 그래도 안 되면 그 슬롯은 A·C로 바꾸거나 생략.
+- **(v8.4) 한글 판독은 그리드 썸네일로 끝내지 않는다.** 업로드 후 §7.5에서 원본 파일 URL(`/wp-content/uploads/…webp`)을 임시 탭으로 열어 원본 크기 스크린샷으로 다시 읽는다. 한 글자라도 엉터리면 그 1장만 교체하고 舊 미디어는 「삭제 대기」.
 - 세부가 꼭 필요하면 Flow 탭이 아니라 **업로드 후 미리보기(§7.5)** 에서 크게 본다. 미리보기에서 결함이 발견되면 그 1장만 교체하고 舊 미디어는 「삭제 대기」.
 
 ### 5-4. 캡처 (1회 호출)
@@ -508,11 +518,11 @@ const G = {evClass: C(c0, /evidence-capture/g) + '>' + C(c, /evidence-capture/g)
   noAlt: C(c, /<img(?![^>]*alt=)/g), video: C(c0, /<video/g) + '>' + C(c, /<video/g),
   vidAttr: (c.match(/<video[^>]*>/g) || []).filter(t => !/autoplay/.test(t) || !/muted/.test(t) || !/playsinline/.test(t) || !/poster=/.test(t)).length,
   photoCap: C(c, /class="kp-photo"/g) + '/' + C(c, /<figcaption[^>]*>Photo:/g), offCap: C(c, /class="kp-official"/g) + '/' + C(c, /<figcaption[^>]*>Image:/g), noSrcset: kp.filter(t => !/srcset=/.test(t)).length,
-  noWH: kp.filter(t => !/width="/.test(t)).length, noLoad: kp.filter(t => !/loading="/.test(t)).length};
+  noWH: kp.filter(t => !/width="/.test(t)).length, noLoad: kp.filter(t => !/loading="/.test(t)).length, brandOff: window._brandPost ? C(c, /koreaplug-official-/g) : 'n/a'};
 'st:' + d.status + ' fm:' + d.featured_media + ' stock:' + n + ' pts:' + pts.map(p => Math.round(p / c0.length * 100) + '%') + ' srcsetN:' + Object.entries(window._srcset).map(([k, v]) => k + '=' + v.srcset.split(',').length) + '\n' + Object.entries(G).map(([k, v]) => k + ':' + v).join(' ')
 ```
 
-**저장 조건 (하나라도 어긋나면 저장 금지)**: `evClass`·`evName`·`h2`·`table` 좌우 같음 · `ezToc 0>0` · `fig` 짝 일치 · `stock 0` · `dupImg 0` · `noAlt 0` · `vidAttr 0` · `photoCap`·`offCap` 각각 두 수 같음 · `noSrcset`·`noWH`·`noLoad` 0 · `srcsetN` 이미지마다 2 이상(mp4는 1이 정상 — 1이면 몇 초 뒤 재조회).
+**저장 조건 (하나라도 어긋나면 저장 금지)**: `evClass`·`evName`·`h2`·`table` 좌우 같음 · `ezToc 0>0` · `fig` 짝 일치 · `stock 0` · `dupImg 0` · `noAlt 0` · `vidAttr 0` · `photoCap`·`offCap` 각각 두 수 같음 · `noSrcset`·`noWH`·`noLoad` 0 · `srcsetN` 이미지마다 2 이상(mp4는 1이 정상 — 1이면 몇 초 뒤 재조회) · **`brandOff` 가 `n/a` 이거나 1 이상** — 브랜드 글인데 0이면 저장 금지, STEP 8-A로 「공식 이미지 미확보」 보고·알림 (v8.4).
 
 ### 7-2. 저장 + 상태 복구 + 대표이미지 (1회)
 
@@ -565,7 +575,7 @@ const v = document.querySelector('article video'); if (!v) 'no video'; else { v.
   'rs' + v.readyState + ' t' + v.currentTime.toFixed(1) + ' ' + v.videoWidth + 'x' + v.videoHeight + ' paused:' + v.paused; }
 ```
 - 통과: `TOC:1` · `broken:0` · `full` 은 0/N (히어로가 full이어도 허용) · 영상 `rs≥2 paused:false 1226x768`. 탭이 숨김(`vis:hidden`)이라 `rs0` 이면 → ref §7.5 의 Range 요청으로 서버 응답만 확인.
-- 육안: 결함 7항목 재검 · 실사진 `Photo:` 캡션 보임 · 증빙 제자리 · 4장이 "한국 글"로 보이는가 · 글 상태 그대로.
+- 육안: 결함 7항목 재검 · **Flow 컷은 원본 파일 URL을 임시 탭으로 열어 원본 크기로 한글 판독(§5-3 #3)** · 브랜드 글이면 로고·공식 화면이 보이는가 · 실사진 `Photo:`·공식 `Image:` 캡션 보임 · 증빙 제자리 · 4장이 "한국 글"로 보이는가 · 글 상태 그대로.
 
 **뒷정리**: 마지막 글이 끝나면 루틴이 연 탭을 모두 닫는다(미리보기 탭은 남겨도 된다).
 

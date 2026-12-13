@@ -1,4 +1,6 @@
-# 0and1Life 자동 이미지 삽입 태스크 (v8.2 — 실행 본문)
+# 0and1Life 자동 이미지 삽입 태스크 (v8.3 — 실행 본문)
+
+> **v8.3 (2026-12-13)**: ① 브랜드·앱·서비스가 주제인 글은 **공식 로고·공식 대표 이미지를 반드시 1장 넣는다**(인스타 지침 v4.4·v4.7 E-0 규칙을 블로그로 이식, 사용자 지시 12/13 "메인 이미지나 내부 이미지에 해당 로고를 반드시 사용"). 사고·유출 글도 예외가 아니다(§2·§3-A). ② 업로드 용량 상한 70KB — 품질을 단계적으로 낮춘다(§3-A·§5-5, 사용자 지시 12/13). ③ 브랜드 글 본문 촬영컷은 공식 로고를 Flow 참조로 넣어 **그 앱 화면이 보이는 장면**으로 만든다(§3-F 신설, 사용자 지시 12/13). ④ **'휴대폰 사진 골격 · 얼굴 없이 손 위주 · 화면 가림' 기준 폐지** — 글의 핵심 장면을 직접 보여 주는 자세한 프롬프트(누가·무엇을·어디서·대상·분위기·구도)로 쓴다(§3-D 전면 개정, 사용자 지시 12/13).
 
 > **v8.2 (2026-12-12)**: Flow에서 Nano Banana Pro가 사라져 모델 우선순위를 Pro → Nano Banana 3 → 2.1/2로 변경(§5-1), Nano Banana 3 캡처 정상값 `1100x696` 추가(§5-5).
 
@@ -12,7 +14,7 @@
 - **셸 모드**(`device_bash` 있음) / **브리지 모드**(없음): 브리지 모드면 `device_list_dir`·`device_stage_files`·`device_commit_files`로 바꿔 수행한다 → 부록 §실행 환경 공통.
 - **브라우저**: Chrome(`mcp__claude-in-chrome__*`)을 쓴다. WP·Flow 로그인 세션이 Chrome에 있다. 탭은 새로 만들고, 끝나면 프리뷰 탭 1개만 남긴다.
 - **비용 0원**: 유료 모델·크레딧 차감 옵션·유료 생성 서비스(Higgsfield 등)는 쓰지 않는다.
-- **금지**: 발행·예약 전환, 제목 수정, 미디어·글 삭제(필요하면 보고만), 증빙 figure 수정, 자격증명 입력·로그인 폼 제출, Flow(이미지·동영상)로 실존 캐릭터·로고·굿즈를 생성하는 것(§3-E).
+- **금지**: 발행·예약 전환, 제목 수정, 미디어·글 삭제(필요하면 보고만), 증빙 figure 수정, 자격증명 입력·로그인 폼 제출, Flow(이미지·동영상)로 실존 **캐릭터·굿즈**를 생성하는 것(§3-E). (v8.3) 브랜드 로고·앱 화면은 §3-F 절차(공식 로고를 참조로 넣은 Flow 촬영컷)로만 허용한다.
 - **알림·보고는 한글**. 실행 시작 KST 시각(HH:MM)을 기억해 마지막 실행 기록에 쓴다.
 
 ### 0-1. 토큰 절약 규칙 (v8.0 신설 · 매 실행 적용)
@@ -52,6 +54,17 @@
 - **히어로**: 제품·앱 글이면 공식 제품·앱 대표 이미지(①)를 쓰고, 팝업 글이면 §3-E 히어로 규칙을 따르고, 그 외 글은 Flow 촬영컷(④)을 쓴다. **UI 스크린샷과 글자가 많은 배너는 히어로로 쓰지 않는다**(제목 오버레이와 겹친다).
 - 광고주 소재·공식 실물은 증빙(evidence)으로 분류되므로 넣으면 생성 장수가 자동으로 줄어든다. 총량 상한 3장은 그대로다.
 - 판정 결과를 `window._slotTypes = ['official']`처럼 삽입 순서대로 적는다(히어로는 따로 `window._heroType = 'photo' | 'official' | 'ad'`).
+
+### 2-1. 브랜드 글 공식 로고 필수 (v8.3 · 사용자 지시 2026-12-13)
+
+- **브랜드 글**: 제목·📌 요약·첫 H2에 회사·앱·서비스·제품·매장 이름이 주제로 나오는 글(예: `강남언니 개인정보 유출`, `페이코 유출 확인`, `아시아나 마일리지`). **사고·유출·소송·가격 인상처럼 부정적인 글도 브랜드 글이다.** "실물이 판단에 도움이 안 된다"는 이유로 ①을 건너뛰지 않는다.
+- 브랜드 글은 **히어로 또는 본문 중 최소 1장에 그 브랜드의 공식 로고(또는 로고가 보이는 공식 대표 이미지)**가 들어가야 한다. 우선순위는 **히어로**다(§2 표의 "제품·앱 글 히어로 = ①" 규칙).
+- 출처는 §3-A 표만 쓴다. 가장 빠른 길은 **공식 사이트 `og:image`** 와 공식 사이트 첫 화면의 브랜드 비주얼(로고 + 단색·그라데이션 배경)이다. 옛 도메인이 새 도메인으로 리다이렉트되면 새 도메인을 공식으로 본다(예: gangnamunni.com → unni.app).
+- 로고 이미지는 글자가 적으므로 히어로로 쓸 수 있다. 크롭은 **로고가 세로 40% 지점**에 오게 잡아 제목 오버레이(하단)와 겹치지 않게 한다. 로고를 자르거나 색을 바꾸지 않는다.
+- 파일명 `evidence-{slug}-hero.webp`(히어로) / `evidence-{slug}-{n}.webp`(본문), alt `{브랜드} 공식 로고 이미지`. 증빙으로 세므로 총량 3장 안에서 Flow 장수가 줄어든다.
+- 기존 글에 로고가 없고 총량이 3장이면 **Flow 히어로를 공식 로고 이미지로 교체**한다(장수 그대로). 교체로 빠진 미디어는 삭제하지 않고 STEP 8 "삭제 대기"에 적는다.
+- **본문 촬영컷도 브랜드와 직접 연결한다 (v8.3 · 사용자 지시 12/13 "중간 이미지도 폰에 강남언니 로고라던지… 그냥처럼 나와서 사실적이지 않다").** 브랜드 글의 본문 촬영컷은 "아무 휴대폰을 든 손"이 아니라 **그 앱·서비스 화면(로고)이 보이는 장면**으로 만든다 → §3-F. (v8.3에서 화면을 반사광으로 가리는 옛 규칙은 폐지됐다.)
+- 끝내 못 구하면(공식 사이트 차단 등) STEP 8과 알림 첫 문장에 `🏷 {브랜드} 공식 로고 없음 — 사유`를 적는다.
 
 ## STEP 1. 대상 찾기 (WP REST 1회)
 
@@ -156,7 +169,7 @@ txt.slice(0, 2000) + '\n=====\n' + marks.sort((a, b) => parseInt(a) - parseInt(b
 
 **쓰지 않는다**: 출처를 모르는 이미지, 타인 블로그·카페·언론사 기자가 찍은 사진, 워터마크 스톡, 광고 모델 얼굴이 크게 나온 컷, 이름·전화번호·계정 ID·차량번호가 보이는 화면, 가격이 적힌 옛 프로모션 배너(본문 가격과 어긋나면 신뢰가 깨진다).
 
-**품질 기준**: 원본 폭 1,000px 이상 권장, 600px 미만이면 쓰지 않는다(확대 금지). 설명에 필요한 영역만 크롭한다.
+**품질 기준**: 원본 폭 1,000px 이상 권장, 600px 미만이면 쓰지 않는다(확대 금지). 설명에 필요한 영역만 크롭한다. (v8.3) 로고 원본은 폭 600px 이상이면 쓴다. 다른 출처(CDN)라 캔버스가 막히면 `img.crossOrigin='anonymous'`로 한 번 다시 불러 본다.
 
 **호출 예산**: 대상 1개당 찾기 3회(검색 1 + 페이지 확인 2)까지다. 못 찾으면 다음 순서(②~④)로 넘어가고 STEP 8에 "공식 실물 없음"을 남긴다.
 
@@ -169,9 +182,9 @@ const im = document.images[0], W = im.naturalWidth, H = im.naturalHeight;
 const sx = W * CROP[0], sy = H * CROP[1], sw = W * CROP[2], sh = H * CROP[3], k = Math.min(1, 1100 / sw);
 const c = document.createElement('canvas'); c.width = Math.round(sw * k); c.height = Math.round(sh * k);
 const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, sx, sy, sw, sh, 0, 0, c.width, c.height);
-const url = c.toDataURL('image/webp', 0.85);   // ⛔ toBlob은 멈출 수 있다(2026-11-28 실측) — toDataURL만 쓴다
+let url, q; for (q of [0.85, 0.8, 0.75, 0.7, 0.65, 0.6, 0.55, 0.5]) { url = c.toDataURL('image/webp', q); if (url.length * 0.75 / 1024 <= 70) break; }   // (v8.3) 70KB 상한 · ⛔ toBlob 금지 — toDataURL만 쓴다
 window.opener.postMessage({dataUrl: url, filename: 'evidence-' + SLUG + '-' + N + '.webp', altText: ALT}, 'https://0and1life.com');
-'src ' + W + 'x' + H + ' -> ' + c.width + 'x' + c.height + ' ' + Math.round(url.length * 0.75 / 1024) + 'KB sent'
+'src ' + W + 'x' + H + ' -> ' + c.width + 'x' + c.height + ' q' + q + ' ' + Math.round(url.length * 0.75 / 1024) + 'KB sent'
 ```
 
 - 캔버스 오류(`Tainted`)가 나면 그 이미지는 다른 출처에서 리다이렉트된 것이다. 같은 이미지의 원본 URL로 한 번만 다시 열고, 그래도 안 되면 포기한다.
@@ -214,21 +227,47 @@ window.opener.postMessage({dataUrl: url, filename: 'evidence-' + SLUG + '-' + N 
 - 제작 절차(HF 템플릿 · SVG 규격 · 검증기 · 렌더 · 업로드) → 부록 §3-10.
 - 구도·대비·글자 계층은 **스킬 패스 D**(`{CR}\skills\ROUTINE-SKILLS.md`)로 점검한다 — 색·크기·글자 수는 위 규격과 테마가 우선.
 
-### 3-D. Flow 촬영컷 (`photo`) — v8.0 사실감 규칙
+### 3-D. Flow 촬영컷 (`photo`) — v8.3 글 표현형 프롬프트
 
-> 판정 질문 두 개: **"지인이 단톡방에 올린 휴대폰 사진이라고 하면 믿겠는가?"**, **"이 사진이 이 글의 그 장면이라고 바로 알겠는가?"**
+> (v8.3 · 사용자 지시 2026-12-13) 옛 기준 **"휴대폰 사진 골격 · 얼굴 없이 손 위주 · 화면은 반사광으로 가림"은 폐지한다.** 이제 Flow는 사람·얼굴·화면·로고 참조를 잘 그린다. 프롬프트는 **길고 자세하게**, 무엇보다 **그 글의 핵심 장면을 직접 보여 주게** 쓴다.
+>
+> 판정 질문 두 개: **"이 사진만 보고 이 글의 그 상황·그 대상이라고 바로 알겠는가?"**, **"실제로 찍은 사진처럼 보이는가?"**
 
-**① AI 티가 나는 다섯 가지와 해법**
+**① 글 → 장면 설계 (프롬프트를 쓰기 전에 한국어로 먼저 정한다)**
 
-| AI 티 | 원인 | 프롬프트 해법 |
+STEP 3에서 적은 실물 대상·훅 문장·계절·장소로 슬롯마다 아래 6칸을 채운다. 한 칸이라도 비면 그 장면은 글과 따로 논다.
+
+| 칸 | 정하는 것 | 예: #3185 강남언니 유출 글 |
 |---|---|---|
-| 화면 속 가짜 UI(색 블록·의미 없는 글자) | 모델이 한글 UI를 못 그린다 | 화면을 **비스듬히 돌려 반사광으로 내용이 안 보이게** 하거나 **화면이 꺼져 있거나 프레임 밖**으로 둔다. `phone screen turned away / angled with window reflection, content not visible` |
-| 텅 빈 간판·표지판 | 글자 금지 조건과 충돌한다 | 간판이 **프레임에 안 들어오게 타이트하게** 잡거나 **멀리서 흐리게** 둔다. 간판을 정면으로 넣지 않는다 |
-| 너무 정돈된 공간 | 스톡 사진 학습 | **생활 흔적 2개**를 명시한다: 충전 케이블, 접힌 영수증, 반쯤 마신 텀블러, 겉옷이 걸린 의자 등 |
-| 계절·시간이 글과 다름 | 지정 안 함 | 글 날짜의 계절 옷차림·소품을 넣는다(11~2월: 니트 소매·패딩·가습기·귤, 6~8월: 반팔·선풍기) |
-| 플라스틱 피부·완벽한 손 | 연출 조명 | 손은 **한 손만, 일상 동작 중간**. `natural skin texture, short unpolished nails, slightly creased knit sleeve` |
+| 누가 | 독자와 닮은 사람. 나이대·성별·옷차림·표정. **얼굴 허용** | 30대 초반 한국 여성, 회색 니트, 걱정스러운 표정 |
+| 무엇을 | 글이 말하는 **바로 그 행동·순간** | 유출 안내를 보고 앱에서 내 정보 조회 결과를 확인 |
+| 어디서 | 글의 장소 + ③ 한국 실물 디테일 2~3개 | 겨울 오후 아파트 식탁, 전기밥솥·멀티탭 |
+| 대상 | 글의 브랜드·제품·서류·기관. 브랜드면 §3-F 공식 로고 참조 | 강남언니 앱 첫 화면(로고 참조) |
+| 분위기 | 글 톤(이득·경고·정보)에 맞는 빛·색 | 흐린 날 부드러운 빛, 차분하지만 긴장된 표정 |
+| 구도 | 히어로 = 상황 전체(중경·사람+공간), 본문 = 섹션 핵심(근접·대상 또는 표정) | 본문: 어깨 너머로 폰 화면과 손 |
 
-**② 한국 실물 디테일 사전 (장소별로 2~3개 골라 쓴다)**
+- 사람 수·구도·카메라 거리·각도는 장면에 맞게 자유롭게 고른다. 손만 나오는 컷으로 고정하지 않는다.
+- 두 장(히어로·본문)은 **사람·구도·거리가 겹치지 않게** 한다.
+
+**② 프롬프트 작성 규칙 (영문 · 700~1,300자 · 아래 순서로 문단을 나눠 쓴다)**
+
+```
+[Shot] Photorealistic documentary-style photo, [shot size: wide / medium / close-up / over-the-shoulder], [camera height & angle], [lens feel: natural 35mm / 50mm look], [depth of field].
+[Place] [season] [time of day] in a real Korean [place]: [Korean details 2-3], [lived-in details 2].
+[People] [number] Korean [age] [gender], [clothing matching season], [facial expression that matches the article's mood], [pose/action caught mid-moment], natural skin texture, realistic hands.
+[Subject] [the article's object/brand/document, exactly what is visible; if a reference image is attached: "copied exactly from the reference image, sharp and legible"].
+[Story] One sentence saying what is happening and why it matters, in plain words (e.g. "She has just realized her clinic consultation notes may have been leaked and is checking the app").
+[Light & color] [light source and quality], true-to-life colors, normal exposure.
+[Exclusions] no gibberish or fake text, no extra logos other than the reference, no watermark, no celebrity look-alike, no surreal elements, no floating objects, no 3D render look, no heavy cinematic grading.
+```
+
+- 글자가 화면·종이에 보여야 하면 **참조 이미지가 있을 때만** "legible"을 쓴다. 참조가 없으면 그 글자 영역은 `out of focus` 또는 프레임 밖으로 둔다.
+- 손해·경고성 글: `overcast day`, `soft diffused light`, 표정은 `concerned / thoughtful`. 이득 글: `bright daylight`, `relieved / pleased`.
+- 실존 인물(연예인·정치인·광고 모델)을 닮게 하거나 이름을 넣지 않는다. 아동은 글이 아동을 다룰 때만 넣는다.
+- ⛔ 그대로 금지: 공중에 뜬 물체, 초현실 은유, 범용 은유(모래시계·저울·전구·돼지저금통·악수), 밤 장면·단일 조명.
+- alt는 한국어 60자 안팎으로 **장면을 사실대로** 쓴다(예: "식탁에서 강남언니 앱 첫 화면을 확인하는 여성").
+
+**③ 한국 실물 디테일 사전 (장소별로 2~3개 골라 쓴다)**
 
 | 장소 | 디테일 |
 |---|---|
@@ -241,26 +280,21 @@ window.opener.postMessage({dataUrl: url, filename: 'evidence-' + SLUG + '-' + N 
 | 카페·스터디카페 | 원목 테이블, 노트북, 아이스 아메리카노 플라스틱 컵, 콘센트 타워 |
 | 대중교통 | 지하철 손잡이, 버스 하차벨, 교통카드 단말기 |
 
-**③ 프롬프트 골격 v8.0** (영문 그대로 쓰고 `[ ]`만 채운다 · 400~700자)
+**④ AI 티 점검표 (프롬프트를 다 쓴 뒤 한 번 대조한다)**
 
-```
-Candid smartphone photo taken on an iPhone 15 Pro main camera (24mm), handheld at eye level, slightly imperfect framing, like a photo a friend sent in a group chat.
-[계절] [시간대] at a real Korean [장소]: [한국 실물 디테일 2~3개], [생활 흔적 2개].
-[한 손이 하는 일상 동작 — 중간 순간]. [화면 처리: phone screen angled with soft window reflection, content not visible].
-Bright natural daylight from a window, true-to-life colors, natural skin texture, ordinary everyday mood, most of the scene in focus.
-no readable text, no logos, no watermark, no fake user interface, no colorful placeholder blocks, no signage facing camera, no dark or moody lighting, no cinematic color grading, no heavy bokeh, no floating objects, no surreal elements, no visible face, no posed model, no 3D render look, photorealistic
-```
-
-- 손해·경고성 글은 둘째 줄 앞에 `overcast day,`, 넷째 줄을 `Soft diffused daylight, calm quiet mood, normal exposure, true-to-life colors.`로 바꾼다.
-- ⛔ 금지: 공중에 뜬 물체, 불타는 봉투 같은 초현실 은유, 범용 은유(모래시계·저울·전구·돼지저금통·악수), 풀프레임 렌즈 명시, 밤 장면·단일 조명.
-- 히어로는 **중경**(공간이 보이게), 본문은 **근접**(손과 물건)으로 거리를 다르게 한다. 같은 주인공 소재를 두 장에 쓰지 않는다.
-- alt는 한국어 60자 안팎으로, **장면을 사실대로** 쓴다("거실에서 휴대폰을 든 손" 수준. 없는 내용을 쓰지 않는다).
+| AI 티 | 해법 |
+|---|---|
+| 화면·종이·간판의 의미 없는 글자 | 참조 이미지로 정확히 그리거나, 초점 밖·프레임 밖으로 뺀다 |
+| 너무 정돈된 공간 | 생활 흔적 2개를 명시(충전 케이블·영수증·텀블러·의자에 건 겉옷) |
+| 계절·시간이 글과 다름 | 글 날짜의 계절 옷차림·소품(11~2월 니트·패딩·가습기·귤 / 6~8월 반팔·선풍기) |
+| 모델 같은 얼굴·포즈 | `ordinary person, candid moment, not looking at the camera`, 표정을 글 상황에 맞게 구체적으로 |
+| 플라스틱 피부·완벽한 손 | `natural skin texture, visible pores, realistic hands, short unpolished nails` |
 
 **④ 원본 확대 검수 (v8.0 신설 · 채택 전 필수)** — 그리드 썸네일만 보면 손가락·화면 글자 이상을 놓친다. `zoom` 도구는 Flow 탭을 망가뜨리므로 쓰지 않는다. 대신 원본 픽셀을 캔버스로 확대해 덮어 보고 스크린샷 1장을 찍는다.
 
 ```javascript
 // 그리드 탭에서 실행 — IDX: 후보 인덱스 2개, BOX: 확인할 영역 비율 [x, y, w, h] (손·화면 부분)
-const IDX = [0, 1], BOX = [0.35, 0.25, 0.45, 0.6];
+const IDX = [0, 1], BOX = [0.35, 0.25, 0.45, 0.6];   // (v8.3) 얼굴·손·화면 등 확인할 부분에 맞춰 BOX를 바꾼다
 const g = Array.from(document.querySelectorAll('img')).filter(i => i.naturalWidth > 1000);
 const ov = document.createElement('div'); ov.id = 'ol-inspect';
 ov.style.cssText = 'position:fixed;inset:0;z-index:999999;background:#000;display:flex;gap:8px;padding:8px';
@@ -275,7 +309,7 @@ document.body.appendChild(ov); 'overlay on'
 // 스크린샷 1장으로 판정한 뒤: document.getElementById('ol-inspect').remove()
 ```
 
-검수 항목: 손가락 개수·관절, 화면·간판의 가짜 글자, 물건 모양 왜곡, 한국 기물인지 여부. 둘 다 탈락이면 **'더 극적으로'가 아니라 '더 평범하게'** 고쳐 1회만 다시 만든다. 그래도 안 되면 그 슬롯은 비운다.
+검수 항목: 손가락 개수·관절, (v8.3) 얼굴·눈·치아·귀의 왜곡과 실존 인물 닮음, 화면·간판의 가짜 글자(참조 글자는 철자 일치), 물건 모양 왜곡, 한국 기물인지 여부, **글의 그 장면으로 읽히는지**. 둘 다 탈락이면 **'더 극적으로'가 아니라 '더 구체적으로(누가·무엇을·대상)'** 고쳐 1회만 다시 만든다. 그래도 안 되면 그 슬롯은 비운다.
 
 ### 3-E. 캐릭터·브랜드 팝업 글 (`ad`·`official`·`embed`) — v8.1 신설
 
@@ -308,6 +342,18 @@ document.body.appendChild(ov); 'overlay on'
   <figcaption style="font-size:13px;color:#777;margin-top:6px">사진·영상: {계정명} 공식 인스타그램 · YYYY-MM-DD 확인</figcaption>
 </figure>
 ```
+
+### 3-F. 브랜드 화면 촬영컷 — 공식 로고 참조 Flow (v8.3 신설 · 2026-12-13 실측)
+
+> Nano Banana 3는 참조 이미지를 주면 로고 모양과 한글 워드마크(예: `강남언니`)를 정확히 옮긴다(12/13 실측 2/2 정확). 이 절차로 "그 앱을 실제로 켠 휴대폰" 장면을 만든다.
+
+1. **참조 이미지 확보**: §3-A로 올린 공식 로고 이미지(`evidence-{slug}-hero.webp` 등)를 쓴다. Flow 탭에서 `window.open(WP media-new)` → 그 탭에서 미디어 `source_url`을 같은 출처로 그려 `window.opener.postMessage({refLogo: dataURL(png)}, 'https://flow.google.com')`.
+2. **Flow 업로드**: `프롬프트 상자에 소재 추가` → 팝업의 `미디어 업로드` 버튼을 누르기 직전에 `HTMLInputElement.prototype.click`을 가로채 `DataTransfer`로 파일을 넣는다(OS 파일 창이 뜨지 않는다). 업로드 후 팝업 목록에서 그 항목을 **클릭하면 바로 프롬프트에 붙는다**(입력바 안 1100x696 썸네일로 확인).
+3. **프롬프트**(§3-D ② 문단 순서대로 쓰고 `[Subject]` 문단에 아래 화면 문장을 넣는다):
+   `The phone screen clearly shows the app launch screen from the reference image: [배경색] background with the exact logo mark and the Korean wordmark [브랜드명] centered, copied exactly from the reference, sharp and legible, with a thin status bar on top.` 금지 목록은 `no other text, no extra logos, no fake user interface elements`로 바꾼다.
+4. **검수**: 3-D ④ 원본 확대로 **로고 모양·워드마크 철자**를 본다. 한 글자라도 틀리면 채택하지 않는다(1회 재생성, 그래도 틀리면 §3-D 일반 촬영컷).
+5. 앱 첫 화면(스플래시)·로고까지만 그린다. 가짜 앱 내부 화면(목록·버튼·개인정보)은 만들지 않는다.
+6. 파일명은 **삭제한 미디어와 같은 이름을 다시 쓰지 않는다** — 같은 URL이면 브라우저·CDN 캐시에 옛 사진이 남는다(12/13 실측). 교체 업로드는 `-{MMDD}` 꼬리를 붙인다(예: `0and1life-{slug}-1-1213.webp`).
 
 ## STEP 4. 삽입 위치 확정
 
@@ -377,14 +423,17 @@ PICK.forEach((n, k) => {
   const im = g[n], cw = im.naturalWidth - 150, ch = im.naturalHeight, s = Math.min(1, 1100 / cw);   // 우측 150px = 워터마크 제거
   const c = document.createElement('canvas'); c.width = Math.round(cw * s); c.height = Math.round(ch * s);
   const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, cw, ch, 0, 0, c.width, c.height);
-  window[KEYS[k]] = c.toDataURL('image/webp', 0.85);   // ⛔ toBlob·new Image() 로드는 멈춘다(2026-11-28) — 쓰지 않는다
-  out.push(KEYS[k] + ' ' + c.width + 'x' + c.height + ' ' + Math.round(window[KEYS[k]].length * 0.75 / 1024) + 'KB');
+  // (v8.3) 70KB 상한 — 히어로는 0.6부터, 본문은 0.75부터 0.05씩 낮춘다(최저 0.5). 니트·잎 같은 고질감 사진은 0.55 안팎에서 맞는다(2026-12-13 실측 155→73KB, 육안 차이 없음)
+  let q = KEYS[k] === '_imgHero' ? 0.6 : 0.75, u = c.toDataURL('image/webp', q);
+  while (u.length * 0.75 / 1024 > 70 && q > 0.5) { q = Math.round((q - 0.05) * 100) / 100; u = c.toDataURL('image/webp', q); }
+  window[KEYS[k]] = u;   // ⛔ toBlob·new Image() 로드는 멈춘다(2026-11-28) — 쓰지 않는다
+  out.push(KEYS[k] + ' ' + c.width + 'x' + c.height + ' q' + q + ' ' + Math.round(u.length * 0.75 / 1024) + 'KB');
 });
 window._wpWin = window.open('https://0and1life.com/wp-admin/media-new.php');   // ⛔ '_blank' 금지
 'host:' + host + ' | ' + out.join(' | ') + ' | wp:' + !!window._wpWin
 ```
 
-- 정상값은 `1100x696`(Nano Banana 3, 원본 1344×756) 또는 `1100x689`(Pro, 원본 1376×768), 장당 30~70KB다. `Tainted`가 나면 출처가 바뀐 것이다 → 부록 §5-5.
+- 정상값은 `1100x696`(Nano Banana 3, 원본 1344×756) 또는 `1100x689`(Pro, 원본 1376×768), 장당 30~70KB다. (v8.3) q 0.5에서도 70KB를 넘으면 그대로 쓰고 STEP 8에 `용량 {n}KB`를 적는다. `Tainted`가 나면 출처가 바뀐 것이다 → 부록 §5-5.
 
 ## STEP 6. 업로드 (postMessage)
 
@@ -532,7 +581,7 @@ out.join(' ; ') + ' || TOC ' + document.querySelectorAll('#ez-toc-container, .ez
 건너뜀: #ID(사유) …
 슬롯: hero=photo|official · 1=photo|official|still|motion|video …
   - 슬롯별 한 줄: 종류 · 미디어ID · 위치% · 근거 훅 문장 · (공식이면 출처 도메인·확인일·개인정보 없음 / 영상이면 채널·길이·업로드일 / 사진이면 "무슨 일이 벌어지는가" 한 문장)
-공식 실물·영상: 찾음/없음 + 검색 호출 수
+공식 실물·영상: 찾음/없음 + 검색 호출 수 · (v8.3) 브랜드 글이면 공식 로고 위치(hero/본문 n) 또는 🏷 없음 사유
 Flow: 모델 · 0크레딧 확인 · 채택 인덱스 · 원본 확대 검수 결과 · 재생성 여부
 검증: GUARD PASS · srcset/cls · mobileMargin · broken 0
 효율: 도구 호출 수 · CDP 타임아웃 수 · zoom 0

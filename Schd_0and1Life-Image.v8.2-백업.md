@@ -1,6 +1,4 @@
-# 0and1Life 자동 이미지 삽입 태스크 (v8.3 — 실행 본문)
-
-> **v8.3 (2026-12-13)**: ① 브랜드·앱·서비스가 주제인 글은 **공식 로고·공식 대표 이미지를 반드시 1장 넣는다**(인스타 지침 v4.4·v4.7 E-0 규칙을 블로그로 이식, 사용자 지시 12/13 "메인 이미지나 내부 이미지에 해당 로고를 반드시 사용"). 사고·유출 글도 예외가 아니다(§2·§3-A). ② 업로드 용량 상한 70KB — 품질을 단계적으로 낮춘다(§3-A·§5-5, 사용자 지시 12/13).
+# 0and1Life 자동 이미지 삽입 태스크 (v8.2 — 실행 본문)
 
 > **v8.2 (2026-12-12)**: Flow에서 Nano Banana Pro가 사라져 모델 우선순위를 Pro → Nano Banana 3 → 2.1/2로 변경(§5-1), Nano Banana 3 캡처 정상값 `1100x696` 추가(§5-5).
 
@@ -54,16 +52,6 @@
 - **히어로**: 제품·앱 글이면 공식 제품·앱 대표 이미지(①)를 쓰고, 팝업 글이면 §3-E 히어로 규칙을 따르고, 그 외 글은 Flow 촬영컷(④)을 쓴다. **UI 스크린샷과 글자가 많은 배너는 히어로로 쓰지 않는다**(제목 오버레이와 겹친다).
 - 광고주 소재·공식 실물은 증빙(evidence)으로 분류되므로 넣으면 생성 장수가 자동으로 줄어든다. 총량 상한 3장은 그대로다.
 - 판정 결과를 `window._slotTypes = ['official']`처럼 삽입 순서대로 적는다(히어로는 따로 `window._heroType = 'photo' | 'official' | 'ad'`).
-
-### 2-1. 브랜드 글 공식 로고 필수 (v8.3 · 사용자 지시 2026-12-13)
-
-- **브랜드 글**: 제목·📌 요약·첫 H2에 회사·앱·서비스·제품·매장 이름이 주제로 나오는 글(예: `강남언니 개인정보 유출`, `페이코 유출 확인`, `아시아나 마일리지`). **사고·유출·소송·가격 인상처럼 부정적인 글도 브랜드 글이다.** "실물이 판단에 도움이 안 된다"는 이유로 ①을 건너뛰지 않는다.
-- 브랜드 글은 **히어로 또는 본문 중 최소 1장에 그 브랜드의 공식 로고(또는 로고가 보이는 공식 대표 이미지)**가 들어가야 한다. 우선순위는 **히어로**다(§2 표의 "제품·앱 글 히어로 = ①" 규칙).
-- 출처는 §3-A 표만 쓴다. 가장 빠른 길은 **공식 사이트 `og:image`** 와 공식 사이트 첫 화면의 브랜드 비주얼(로고 + 단색·그라데이션 배경)이다. 옛 도메인이 새 도메인으로 리다이렉트되면 새 도메인을 공식으로 본다(예: gangnamunni.com → unni.app).
-- 로고 이미지는 글자가 적으므로 히어로로 쓸 수 있다. 크롭은 **로고가 세로 40% 지점**에 오게 잡아 제목 오버레이(하단)와 겹치지 않게 한다. 로고를 자르거나 색을 바꾸지 않는다.
-- 파일명 `evidence-{slug}-hero.webp`(히어로) / `evidence-{slug}-{n}.webp`(본문), alt `{브랜드} 공식 로고 이미지`. 증빙으로 세므로 총량 3장 안에서 Flow 장수가 줄어든다.
-- 기존 글에 로고가 없고 총량이 3장이면 **Flow 히어로를 공식 로고 이미지로 교체**한다(장수 그대로). 교체로 빠진 미디어는 삭제하지 않고 STEP 8 "삭제 대기"에 적는다.
-- 끝내 못 구하면(공식 사이트 차단 등) STEP 8과 알림 첫 문장에 `🏷 {브랜드} 공식 로고 없음 — 사유`를 적는다.
 
 ## STEP 1. 대상 찾기 (WP REST 1회)
 
@@ -168,7 +156,7 @@ txt.slice(0, 2000) + '\n=====\n' + marks.sort((a, b) => parseInt(a) - parseInt(b
 
 **쓰지 않는다**: 출처를 모르는 이미지, 타인 블로그·카페·언론사 기자가 찍은 사진, 워터마크 스톡, 광고 모델 얼굴이 크게 나온 컷, 이름·전화번호·계정 ID·차량번호가 보이는 화면, 가격이 적힌 옛 프로모션 배너(본문 가격과 어긋나면 신뢰가 깨진다).
 
-**품질 기준**: 원본 폭 1,000px 이상 권장, 600px 미만이면 쓰지 않는다(확대 금지). 설명에 필요한 영역만 크롭한다. (v8.3) 로고 원본은 폭 600px 이상이면 쓴다. 다른 출처(CDN)라 캔버스가 막히면 `img.crossOrigin='anonymous'`로 한 번 다시 불러 본다.
+**품질 기준**: 원본 폭 1,000px 이상 권장, 600px 미만이면 쓰지 않는다(확대 금지). 설명에 필요한 영역만 크롭한다.
 
 **호출 예산**: 대상 1개당 찾기 3회(검색 1 + 페이지 확인 2)까지다. 못 찾으면 다음 순서(②~④)로 넘어가고 STEP 8에 "공식 실물 없음"을 남긴다.
 
@@ -181,9 +169,9 @@ const im = document.images[0], W = im.naturalWidth, H = im.naturalHeight;
 const sx = W * CROP[0], sy = H * CROP[1], sw = W * CROP[2], sh = H * CROP[3], k = Math.min(1, 1100 / sw);
 const c = document.createElement('canvas'); c.width = Math.round(sw * k); c.height = Math.round(sh * k);
 const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, sx, sy, sw, sh, 0, 0, c.width, c.height);
-let url, q; for (q of [0.85, 0.8, 0.75, 0.7, 0.65, 0.6, 0.55, 0.5]) { url = c.toDataURL('image/webp', q); if (url.length * 0.75 / 1024 <= 70) break; }   // (v8.3) 70KB 상한 · ⛔ toBlob 금지 — toDataURL만 쓴다
+const url = c.toDataURL('image/webp', 0.85);   // ⛔ toBlob은 멈출 수 있다(2026-11-28 실측) — toDataURL만 쓴다
 window.opener.postMessage({dataUrl: url, filename: 'evidence-' + SLUG + '-' + N + '.webp', altText: ALT}, 'https://0and1life.com');
-'src ' + W + 'x' + H + ' -> ' + c.width + 'x' + c.height + ' q' + q + ' ' + Math.round(url.length * 0.75 / 1024) + 'KB sent'
+'src ' + W + 'x' + H + ' -> ' + c.width + 'x' + c.height + ' ' + Math.round(url.length * 0.75 / 1024) + 'KB sent'
 ```
 
 - 캔버스 오류(`Tainted`)가 나면 그 이미지는 다른 출처에서 리다이렉트된 것이다. 같은 이미지의 원본 URL로 한 번만 다시 열고, 그래도 안 되면 포기한다.
@@ -389,17 +377,14 @@ PICK.forEach((n, k) => {
   const im = g[n], cw = im.naturalWidth - 150, ch = im.naturalHeight, s = Math.min(1, 1100 / cw);   // 우측 150px = 워터마크 제거
   const c = document.createElement('canvas'); c.width = Math.round(cw * s); c.height = Math.round(ch * s);
   const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, cw, ch, 0, 0, c.width, c.height);
-  // (v8.3) 70KB 상한 — 히어로는 0.6부터, 본문은 0.75부터 0.05씩 낮춘다(최저 0.5). 니트·잎 같은 고질감 사진은 0.55 안팎에서 맞는다(2026-12-13 실측 155→73KB, 육안 차이 없음)
-  let q = KEYS[k] === '_imgHero' ? 0.6 : 0.75, u = c.toDataURL('image/webp', q);
-  while (u.length * 0.75 / 1024 > 70 && q > 0.5) { q = Math.round((q - 0.05) * 100) / 100; u = c.toDataURL('image/webp', q); }
-  window[KEYS[k]] = u;   // ⛔ toBlob·new Image() 로드는 멈춘다(2026-11-28) — 쓰지 않는다
-  out.push(KEYS[k] + ' ' + c.width + 'x' + c.height + ' q' + q + ' ' + Math.round(u.length * 0.75 / 1024) + 'KB');
+  window[KEYS[k]] = c.toDataURL('image/webp', 0.85);   // ⛔ toBlob·new Image() 로드는 멈춘다(2026-11-28) — 쓰지 않는다
+  out.push(KEYS[k] + ' ' + c.width + 'x' + c.height + ' ' + Math.round(window[KEYS[k]].length * 0.75 / 1024) + 'KB');
 });
 window._wpWin = window.open('https://0and1life.com/wp-admin/media-new.php');   // ⛔ '_blank' 금지
 'host:' + host + ' | ' + out.join(' | ') + ' | wp:' + !!window._wpWin
 ```
 
-- 정상값은 `1100x696`(Nano Banana 3, 원본 1344×756) 또는 `1100x689`(Pro, 원본 1376×768), 장당 30~70KB다. (v8.3) q 0.5에서도 70KB를 넘으면 그대로 쓰고 STEP 8에 `용량 {n}KB`를 적는다. `Tainted`가 나면 출처가 바뀐 것이다 → 부록 §5-5.
+- 정상값은 `1100x696`(Nano Banana 3, 원본 1344×756) 또는 `1100x689`(Pro, 원본 1376×768), 장당 30~70KB다. `Tainted`가 나면 출처가 바뀐 것이다 → 부록 §5-5.
 
 ## STEP 6. 업로드 (postMessage)
 
@@ -547,7 +532,7 @@ out.join(' ; ') + ' || TOC ' + document.querySelectorAll('#ez-toc-container, .ez
 건너뜀: #ID(사유) …
 슬롯: hero=photo|official · 1=photo|official|still|motion|video …
   - 슬롯별 한 줄: 종류 · 미디어ID · 위치% · 근거 훅 문장 · (공식이면 출처 도메인·확인일·개인정보 없음 / 영상이면 채널·길이·업로드일 / 사진이면 "무슨 일이 벌어지는가" 한 문장)
-공식 실물·영상: 찾음/없음 + 검색 호출 수 · (v8.3) 브랜드 글이면 공식 로고 위치(hero/본문 n) 또는 🏷 없음 사유
+공식 실물·영상: 찾음/없음 + 검색 호출 수
 Flow: 모델 · 0크레딧 확인 · 채택 인덱스 · 원본 확대 검수 결과 · 재생성 여부
 검증: GUARD PASS · srcset/cls · mobileMargin · broken 0
 효율: 도구 호출 수 · CDP 타임아웃 수 · zoom 0
