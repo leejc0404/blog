@@ -94,6 +94,7 @@ STEP 2 — Notion 후보 글 수집 → CANDIDATE_POSTS
 EFFICIENCY: notion-fetch → https://app.notion.com/p/37cbfe4a2ae1819f8664ff3d38fffe56
 나의이야기: notion-fetch → https://app.notion.com/p/37cbfe4a2ae181b9a9ced0b937edd344
 각 행에서: #번호, 제목, 서브카테고리, SOURCE_PAGE. 둘 다 비어 있으면 STEP 7로 건너뜀.
+[2-guard] (2026-12-13 추가) **최근 3일 안에 작성된 행은 Draft일이 채워져 있어도 WP 에 그 글 slug(서브페이지 섹션 1 `Slug`)가 있는지 `GET /wp-json/wp/v2/posts?slug={slug}&status=any` 로 확인한다.** 없으면 후보에 넣고 Draft일 칸은 성공 시 [6l]에서 다시 TODAY 로 고친다. 근거: 12/13 #185 행의 Draft일이 작성일로 미리 채워져(Writer STEP 7 은 공란이 규칙) 이 루틴이 '후보 0건'으로 건너뛰었고 WP 배포가 하루 밀렸다.
 [2-old] 오래된 초안 거르기 (2026-10-19 추가 — 독자 신뢰·사실 최신성)
   근거: 10월 발행 글 상단에 "2026년 8월 24일 작성"(노트북 가격 인상, 10/19 발행)·"8월 26일"(이직 연봉, 10/16 발행)이 찍혔다 — 두 달 묵은 초안이 숫자 재확인 없이 그대로 올라왔다.
   - 현황표 작성일(또는 초안 HTML 상단 `[YYYY년 M월 D일] 작성`)이 오늘보다 **21일 넘게 앞서는** 행은 이번 회차 후보에서 뺀다. Notion "Draft일" 셀에 `보류(오래된 초안 {작성일})` 를 적어 다음 회차에 다시 올라오지 않게 하고, STEP 7 보고에 `⏸️ 오래된 초안 보류: #{번호} {제목} ({작성일})` 한 줄. 글·초안은 삭제하지 않는다.
