@@ -162,10 +162,9 @@ curl -s "https://0and1life.com/wp-json/wp/v2/posts?status=publish&after=${D3}T00
 ### STEP 3-E. 새 글이 없는 날 — 1년 가는 인기 글 (v3.14 · 지침 I-1-5)
 ```bash
 for p in 1 2; do curl -s "https://0and1life.com/wp-json/wp/v2/posts?status=publish&per_page=100&page=$p&orderby=date&order=desc&_fields=id,slug,date,modified,title,categories,link" -o ~/ig_work/all_$p.json; done
-curl -s "https://raw.githubusercontent.com/leejc0404/blog/main/0and1Life-Writer.md?cb=$(date +%s%3N)" -o ~/ig_work/writer.md   # 끝의 📊 계기판 누적표
 ```
 1. 카테고리 18 단독 글 제외(`X-LEGACY`). (v4.7) **주제 3기둥(지침 I-1-6) 안의 글만 먼저 후보로** 두고(STEP 3 2-1 규칙 그대로), 기둥 안에 통과 글이 없을 때만 기둥 밖 글을 탐색 상한 안에서 본다. 남은 글마다 **시기 검사**(지침 I-1-5 ①)를 제목·공감 한마디·📌 3줄 요약(옛 글은 첫 화면 3문단·Core Fact)으로 판정 — 통과 글만 남긴다(판정 이유 한 줄씩 `concepts.md` 에).
-2. **인기 신호 점수**(지침 I-1-5 ②): 누적표 ✅·랭크·클릭 → `metrics.json` 지난 릴스 성과 → 네이버 자동완성(`python3 "$HOME/mnt/Claude/blog/tools/ac.py" n "{주제어}"`, 실패면 건너뜀) → 같은 계열 글 수. 신호 0개 글은 버린다.
+2. **인기 신호 점수**(지침 I-1-5 ②): Writer 현황표(Notion) `📈 피드백` 판정 ✅·랭크(Notion 도구 있을 때)·클릭 → `metrics.json` 지난 릴스 성과 → 네이버 자동완성(`python3 "$HOME/mnt/Claude/blog/tools/ac.py" n "{주제어}"`, 실패면 건너뜀) → 같은 계열 글 수. 신호 0개 글은 버린다.
 3. **중복**(지침 I-1-5 ③): ledger 에 없는 글 우선. 없으면 2026-10-19 전 기준으로 만든 릴스 중 `metrics.json` 최신 스킵률 ≥ 80% 인 글을 다시 만든다 — `ledger.reels.{slug}.remake` 에 이전 기록 `{date, ig_url, skip}` 을 추가한 뒤 이번 회차 값으로 갱신.
 4. 1편 선정 → STEP 4 이하 동일(지침 I-1-5 ④ — 시기 표현 금지, 숫자엔 기준 연도, 엔딩 실물은 두고두고 쓰는 것). `meta.json.pick` 기록, 알림에 `🌲 1년 글: {slug} — {신호 요약}` 한 줄.
 5. 회차 폴더 `instagram\{TODAY}\{slug}\` 생성.
