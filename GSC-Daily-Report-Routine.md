@@ -1,4 +1,6 @@
-# 🩺 GSC-Daily-Report-Routine (일간 고장 점검) — v4.7
+# 🩺 GSC-Daily-Report-Routine (일간 고장 점검) — v4.8
+
+> **v4.8 (2026-12-13)**: 항목 15 「0and1Life 다음(Daum) 수집요청」 폐지 — 다음 웹마스터도구 노출·클릭이 사실상 0(최근 3개월 일 노출 0~5, 클릭 0~1)이라 로그인 유지 비용만 남음 · 항목 16(네이버 확장 확인)을 15로 당김 · 점검 항목 16개 → 15개.
 
 > **v4.7 (2026-12-12)**: 이미지 규격 점검에 Flow Nano Banana 3 출력값 추가 — KoreaPlug 1194×756, 0and1Life 1100×696도 정상(항목 5·해결책 ④).
 
@@ -113,9 +115,9 @@ koreaplug.com과 0and1life.com의 **고장 여부만** 매일 점검하고, 이�
 
 ⚠️ **0-B행도 바꾸는 것은 `date`와 `status`뿐이다.** 본문·제목·이미지·카테고리는 건드리지 않는다. 사용자가 리포트를 받는 시점(04:40 실행 직후)과 첫 공개(06:00 이후) 사이에 되돌릴 시간이 남는 것은 0행과 같다.
 
-### 1행 이하 — 16개 항목 점검 결과
+### 1행 이하 — 15개 항목 점검 결과
 
-- **모든 항목 정상이면 0행 다음에 딱 한 줄**: `✅ YYYY-MM-DD 이상 없음 (16개 항목 통과)` — 설명·요약·표 금지
+- **모든 항목 정상이면 0행 다음에 딱 한 줄**: `✅ YYYY-MM-DD 이상 없음 (15개 항목 통과)` — 설명·요약·표 금지
 - **이상이 있으면** 해당 항목만 아래 5줄 형식으로 쓴다. 진단만 하고 끝내지 말 것 — **해결책이 없는 알람은 무효**다:
   1. `[등급] 무엇이` — 🔴/🟡/⚪ + 증상 한 줄
   2. `언제부터` — 추정 시점과 근거
@@ -180,7 +182,7 @@ for line in open('/sessions/*/mnt/Claude/pw.txt', encoding='utf-8-sig'):  # BOM 
 
 ---
 
-## 점검 항목 16개 + 항목별 해결책 플레이북
+## 점검 항목 15개 + 항목별 해결책 플레이북
 
 ### 1. 사이트 응답 🔴
 
@@ -510,41 +512,7 @@ GET /wp-json/wp/v2/posts?status={draft|future|publish|pending|trash}&per_page=30
 
 ---
 
-### 15. 0and1Life 다음(Daum) 수집요청 🟡 — 2026-10-03 신설
-
-**대상**: 0and1Life에서 **전날 00:00 ~ 이번 실행 시각** 사이에 `status=publish`가 된 글만. KoreaPlug는 대상이 아니다(영문 사이트, 다음 유입 없음).
-
-**왜 필요한가**: 0and1Life는 공개 순간 Rank Math 인스턴트 인덱싱(IndexNow)이 Bing·네이버로 전송되지만 **다음은 IndexNow 참여사가 아니다.** 다음 색인은 웹마스터도구 수집요청이 유일한 수단이다. 네이버 수집요청은 사용자 Chrome 확장(`Documents\Claude\naver-crawl-extension`)이 매일 05:00·06:00·07:00·08:00에 처리하므로 이 항목에서 다루지 않는다.
-
-**실행** (Claude in Chrome — 사용자 Chrome에 Daum 로그인 세션이 있다):
-
-1. WP REST로 대상 글의 `link`를 뽑는다. 0건이면 이 항목은 통과 처리하고 아무것도 적지 않는다
-2. Chrome으로 `https://webmaster.daum.net/tool/collect` 접속 → `get_page_text`로 상태 확인
-   - **주소가 `/login`으로 바뀌었거나 「PIN코드 입력」이 보이면 → 로그인 만료.** ⛔ **PIN은 절대 입력하지 않는다**(자격증명). `⚠️ 다음 로그인 만료 — 사용자필요: webmaster.daum.net에서 사이트 URL + PIN으로 재로그인` 으로 보고하고, 대상 URL 목록을 그대로 적어 둔다
-3. 로그인 상태면 `javascript_tool`로 아래를 **URL마다 1회씩 따로** 실행한다(한 번에 여러 URL을 돌리면 45초 제한에 걸려 결과를 못 받는다). 2026-11-27 화면 개편 기준 — 입력칸 placeholder가 없어졌고, 결과는 alert가 아니라 화면 레이어로 뜬다:
-   ```js
-   (async (url) => {
-     const msgs = []; window.alert = m => msgs.push(String(m)); window.confirm = m => { msgs.push(String(m)); return true; };
-     [...document.querySelectorAll('button,a')].filter(b => b.offsetParent && b.innerText.trim() === '확인').forEach(b => b.click());
-     const inp = document.querySelectorAll('input[name=url]')[0];          // 첫 칸 = 문서등록
-     const btn = document.querySelectorAll('button.btn_result')[0];        // 첫 버튼 = 문서등록 수집요청
-     if (!inp || !btn) return {ok:false, msg:'입력칸/버튼 없음 — 화면 재개편 확인'};
-     inp.focus(); inp.value = url; inp.dispatchEvent(new Event('input',{bubbles:true})); inp.dispatchEvent(new Event('change',{bubbles:true}));
-     btn.click(); await new Promise(r => setTimeout(r, 3500));
-     const lay = [...new Set([...document.querySelectorAll('[class*=layer],[class*=popup],[role=dialog]')].filter(e => e.offsetParent).map(e => e.innerText.trim().split('\n')[0]))].filter(t => t && t !== '확인');
-     return {ok:true, msgs, lay};
-   })('{URL}')
-   ```
-   - 쓰는 칸은 **첫 번째 `input[name=url]`(문서등록)** 하나뿐이다. 두 번째(RSS·ATOM·리스트)와 세 번째(사이트맵)는 쓰지 않는다
-4. 반환된 `lay`(화면 레이어 문구)와 `msgs`(알림창 문구)로 판정한다 — `수집요청이 완료되었습니다`면 성공, 형식·오류·초과 문구면 실패, 둘 다 비어 있으면 `응답 없음`으로 적는다
-5. 결과를 한 줄로 보고한다: `{슬러그} — 다음 수집요청 완료` / `{슬러그} — 다음 수집요청 실패: {메시지}`
-
-**실행 주체**: `루틴가능` — 콘텐츠를 바꾸지 않는 외부 요청이므로 사용자 승인 없이 실행한다. 로그인 만료만 `사용자필요`. Chrome 미연결이면 `⚠️ 미확인`으로 보고하고 건너뛴다.
-⚠️ **같은 URL을 두 번 요청하지 않는다.** 전날 공개분만 대상으로 잡으면 중복은 생기지 않는다. 0행 예외 경로로 당일 즉시 공개한 글은 **다음 날 실행**에서 전날 공개분으로 잡힌다.
-
----
-
-### 16. 네이버 수집요청 확장 05:00 실행 확인 🟡 — 2026-10-03 신설
+### 15. 네이버 수집요청 확장 05:00 실행 확인 🟡 — 2026-10-03 신설
 
 **대상**: 사용자 Chrome의 확장 `naver-crawl-extension`(v1.2.0 이상)이 **가장 최근 05:00 실행**을 했는지만 본다. 네이버에 무엇을 요청했는지·성공 건수는 보지 않는다(확장 팝업 소관).
 
@@ -578,11 +546,11 @@ GET /wp-json/wp/v2/posts?status={draft|future|publish|pending|trash}&per_page=30
 
 ## ⚠️ 주의
 
-- 이 루틴은 **읽기 우선**이다(v4.0에서 '읽기 전용'을 완화). 허용된 쓰기는 여섯 가지뿐이다: ① GSC 소유권 재검증 버튼 ② 이상 시 Notion 알람 한 줄 ③ **0행 「오늘 마감」 글의 오늘 슬롯 예약 배정** ④ **항목 10의 예약일 맞교체** ⑤ **외부 색인 요청(항목 14 GSC 색인 요청 · 항목 15 다음 수집요청)** ⑥ **0-B행 임시글 자동 예약(빈 슬롯에만, 기존 예약글은 밀지 않음)** — 콘텐츠를 바꾸지 않는다. ③④⑥은 `date`와 `status`만 바꾸며 **원고 본문·설정·미디어는 건드리지 않는다.** 그 외 WordPress·GSC·GA4의 어떤 설정도 바꾸지 않고, **해결책을 제시하되 실행하지 않는다**
+- 이 루틴은 **읽기 우선**이다(v4.0에서 '읽기 전용'을 완화). 허용된 쓰기는 여섯 가지뿐이다: ① GSC 소유권 재검증 버튼 ② 이상 시 Notion 알람 한 줄 ③ **0행 「오늘 마감」 글의 오늘 슬롯 예약 배정** ④ **항목 10의 예약일 맞교체** ⑤ **외부 색인 요청(항목 14 GSC 색인 요청)** ⑥ **0-B행 임시글 자동 예약(빈 슬롯에만, 기존 예약글은 밀지 않음)** — 콘텐츠를 바꾸지 않는다. ③④⑥은 `date`와 `status`만 바꾸며 **원고 본문·설정·미디어는 건드리지 않는다.** 그 외 WordPress·GSC·GA4의 어떤 설정도 바꾸지 않고, **해결책을 제시하되 실행하지 않는다**
 - **삭제는 어떤 경우에도 하지 않는다.** 중복 미디어·구 글이 눈에 띄어도 사용자 지침상 삭제는 사용자 확인 사항이므로 보고만 한다
 - **항목 13(링크 위생)의 본문 교정은 자동 실행 대상이 아니다.** 원고 본문을 고치는 동작이라 성격이 다르므로 종전대로 진단·해결책 제시까지만 한다
 - 성과 지표를 보고 싶은 유혹이 들어도 보지 않는다. 이 루틴이 성과 리포트로 변질되면 존재 이유가 사라진다
-- **Chrome 확장이 연결되지 않으면 3·4·5(GSC 상태)·6번만 확인 불가다.** `⚠️ Chrome 미연결 — 3·4·6·14·15·16번 미확인`으로 보고하고, **1·2·5(XML)·7·8·10·12·13번은 fetch와 WordPress REST로 그대로 수행한다.** 0행의 자동 실행도 REST만으로 완결되므로 Chrome 미연결과 무관하게 수행한다
+- **Chrome 확장이 연결되지 않으면 3·4·5(GSC 상태)·6번만 확인 불가다.** `⚠️ Chrome 미연결 — 3·4·6·14·15번 미확인`으로 보고하고, **1·2·5(XML)·7·8·10·12·13번은 fetch와 WordPress REST로 그대로 수행한다.** 0행의 자동 실행도 REST만으로 완결되므로 Chrome 미연결과 무관하게 수행한다
 - Notion MCP가 실패하면 잃는 것은 ① 항목 11의 리포트 값 ② `Blog #N` 번호 ③ 알람 기록이다. 각각 폴백이 있으므로(항목 11 실측, `Blog #미확인` 표기, 사용자에게 수동 기재 요청) **Notion 하나 때문에 실행 전체를 중단하지 않는다.** 단 0행·항목 10의 날짜를 바꿨는데 Notion 기록에 실패하면, 그 사실을 리포트 끝에 `⚠️ Notion 기록 실패 — 수동 기재 필요: {내용}` 으로 반드시 남긴다
 
 ---
