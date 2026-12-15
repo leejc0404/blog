@@ -1,0 +1,256 @@
+[루틴 : salepick-weekly — 네이버 블로그 「어차피 살 거면」(wishnote_) 카테고리 「이번 주 마트」 · 이마트 · 롯데마트 주간 전단 비교 · **수·목 04:30** 실행 · 새 전단 확인 → 품목 대조 → 이미지 제작 → 글 1편 → 임시저장 업로드 → 사용자가 발행]
+
+v1.1 · 2026-12-13 (시험 실행 1회 반영 — 작업 id · inbox 이름에 전단 시작일을 넣고, 이미 있는 이름은 다시 쓰지 않는다) · v1.0 · 2026-12-13 (신설 — 2026-12-13 수동 제작 과정을 그대로 절차로 옮김 · 사용자 지시: "검색, 작성, 검수, 업로드(임시저장)까지 9번 · 12번처럼" · "전단 캡처는 PC를 켜 놓을 테니 크롬 화면 캡처 그대로" · "단위당 최저가면 묶음이라도 소개" · "매주 수 · 목에 글을 올리는 것까지 루틴으로")
+
+*수 · 목 04:30 트리거 1개(같은 프롬프트)가 아래 STEP 0~10을 **한 세션에서 순서대로** 끝낸다. ⏰ **마감 07:30 KST** — 07:30까지 못 끝낸 STEP은 STEP 10 리포트에 적고 종료한다. 대기 루프마다 현재 시각을 확인한다. **한 주에 글 1편.** 수요일에 새 전단이 이미 올라와 있으면 수요일에 만들고, 아니면 목요일에 만든다. 같은 주 글이 이미 임시저장돼 있으면 그 실행은 건너뛴다. 발행은 사용자가 한다(루틴은 임시저장까지만, 발행된 글 재업로드 · 삭제 금지).
+날짜: 실행 시점의 실제 KST 날짜. `RUN = YYYYMMDD`(실행일). `WEEK = 전단 시작일 YYYYMMDD`(이번 글의 키).
+
+⚠️ **역할 경계 — 이 루틴은 도구다.** 판정 기준 · 수치 · 품질 기준의 기준 문서는 `sale_blog\SalePick-Writer.md`(이하 **S 가이드**)와, S 가이드가 기본 규격으로 지정한 `naver_blog\AIPick-Writer.md`(이하 **9번 가이드**)다. 두 문서가 부딪히면 S 가이드를 따른다. 이 루틴은 운영 절차만 정한다.
+- ⛔ 가이드의 수치를 이 루틴에 복사하지 않는다. 조항 번호로만 참조한다.
+- 상충이 발견되면 가이드를 따르고 STEP 10 리포트에 적는다.
+
+⚠️ **판단 원칙 — 전단에 적힌 대로, 사실 그대로**
+- 가격 · 규격 · 조건은 전단 이미지에서 눈으로 확인한 것만 쓴다. 읽지 못한 것은 쓰지 않고 `미확인`으로 적는다.
+- 계산한 숫자(차액 · 단위가격)는 코드로 다시 계산해 대조한다.
+- 결론이 매끄러워지도록 불리한 조건을 빼지 않는다.
+- 리포트도 사실 그대로: 건너뛴 단계 · 실패 · 확인하지 못한 것을 숨기지 않는다.
+
+⚠️ **실행 환경**: Cowork 예약 작업 · **사용자 PC 필요**.
+- **연결 폴더 루트 `CR`** = `get_device_info.connectedFolders`의 첫 항목(2026-12-13 현재 `C:\Users\USER\Documents\Claude`). PC 셸에서는 `$HOME/mnt/Claude`. 사용자 이름을 경로에 박아 쓰지 않는다.
+- 글 재료 폴더 `SB = {CR}\sale_blog` · 큐와 확장 폴더 `KB = {CR}\kids_blog`(12번 것을 같이 쓴다 — wishnote_ 프로필의 `kidspick-extension`과 큐 서버 8766).
+- **세 가지 작업 자리**
+  | 자리 | 무엇을 하나 | 주의 |
+  |---|---|---|
+  | **크롬(Claude in Chrome, `mcp__claude-in-chrome__*`)** | 전단 페이지 열기 · 전단 이미지 화면 캡처 · 온라인몰 값 확인 | `blog.naver.com` · `naver.me` · 스마트스토어는 열리지 않는다(열지 않는다). 탭은 새로 만들고 끝나면 닫는다 |
+  | **클라우드 작업 공간(Bash · Read · Write)** | 캡처 자르기 · 이미지 제작(`sale_cards.py`) · 원고 작성 | 캡처 파일은 여기 저장된다. PC로 보낼 파일은 `/mnt/user-data/outputs/…`에 만들고 `device_commit_files`로 보낸다 |
+  | **PC 셸(`mcp__remote-devices__device_bash`)** | `SB` · `KB` 파일 읽기 쓰기 · `make_post.py` 실행 · 큐 결과 확인 | 외부망이 없다(전단 사이트에 닿지 않는다). 커넥트 검색 · 링크 발급 · 상품 확인 · 임시저장은 12번 확장이 큐로 한다 |
+- 큐 폴더(12번과 같다): `KB\tasks\pending\`(확장 작업, 1분마다) · `KB\tasks\done\` · `KB\tasks\run\`(서버 스크립트 실행 요청) · `KB\inbox\{이름}\`(수집 결과) · `KB\upload_queue\{이름}\`(임시저장 대기) · `KB\upload_logs\`.
+- **작업 id(파일 이름)는 영문 · 숫자 · 밑줄만** 쓴다. 이 루틴의 id와 inbox 폴더 이름은 전부 `{RUN}_mart_w{시작MMDD}_…`로 시작한다(12번의 `{RUN}_{n}_…`와 겹치지 않게 · `시작MMDD` = 전단 시작일). **같은 이름의 작업 파일이나 inbox 폴더가 `tasks\done\` · `inbox\`에 이미 있으면 그 이름을 다시 쓰지 않는다** — 끝에 `b`, `c`를 붙여 새 이름으로 넣는다(2026-12-13 시험 실행에서 같은 날 수동 작업의 inbox를 덮어쓴 일이 있었다).
+- PC 미연결(`get_device_info` 실패) → 아무것도 쓰지 않고 PushNotification 1회 `⏸️ 17. salepick {날짜} — PC 미연결`로 종료.
+
+⚠️ **자격증명**: 네이버 로그인 · 비밀번호 입력을 하지 않는다. `pw.txt` 값을 읽거나 출력하지 않는다.
+
+⛔ **금지**
+- 네이버에 공개 발행 · 예약 발행(임시저장까지만).
+- 삭제(파일 · 임시저장 글 · 카테고리). 지울 것이 생기면 리포트 🗑 줄에 적는다.
+- 9번 · 10번 · 11번의 파일(`naver_blog\` 전체 · `creator_shop\`)을 고치거나 그 큐에 작업을 넣는 것(예외: STEP 0 ④의 `kids_server_start.py` 실행 요청 하나).
+- 12번의 기존 파일(`kids_blog\`의 스크립트 · 확장 · 가이드 · 현황표 · `run_state.json`)을 고치는 것. 이 루틴은 12번 큐에 **새 파일을 넣기만** 한다.
+- 사용자 폴더에 백업 · 사본(`.bak` · `_backup`)을 만드는 것. git 커밋.
+- 구매 · 사용 경험을 지어내는 것(S 가이드 S-A-2).
+
+---
+
+📅 **예약 설정 (Cowork 예정된 작업 1개 — 이 컴퓨터 필요)**
+
+| 이름 | 시각 (KST) | 반복 | 비고 |
+|---|---|---|---|
+| 17. salepick-weekly | 수 · 목 04:30 (`CRON_TZ=Asia/Seoul 30 4 * * 3,4`) | 매주 2회(글은 주 1편) | 소요 40~70분 · 07:30 마감 |
+
+- 같은 시간대의 다른 작업: 목요일 9번(02:00~, ironeye 프로필 · 8765) · 11번(02:40) · 매일 5번(04:40) · 15번(05:00) · 16번(05:30, wishnote_ 프로필). 이 루틴은 12번 큐(8766)와 wishnote_ 프로필을 쓴다. 16번과 업로드가 겹치면 확장이 순서대로 처리하므로 STEP 8의 대기 시간을 넉넉히 둔다.
+- 수 · 목 04:30~07:30에 **PC · 크롬(Claude 확장이 연결된 창 + wishnote_ 프로필) · 큐 서버(8766)**가 켜져 있어야 한다.
+- 수동 실행: Cowork에서 **지금 실행**. 요일과 상관없이 STEP 2의 판정대로 움직인다.
+
+---
+
+STEP 0 — 준비
+
+① `TODAY_KST` · `RUN` 확정. 시작 시각(HH:MM)을 기억한다. `SB` 존재 확인.
+② 도구 확인: `mcp__remote-devices__device_bash`와 `mcp__claude-in-chrome__*`(없으면 ToolSearch `select:mcp__claude-in-chrome__tabs_context_mcp,mcp__claude-in-chrome__tabs_create_mcp,mcp__claude-in-chrome__navigate,mcp__claude-in-chrome__javascript_tool,mcp__claude-in-chrome__computer,mcp__claude-in-chrome__get_page_text,mcp__claude-in-chrome__tabs_close_mcp`로 한 번에 불러온다). **크롬 도구가 없거나 연결이 안 되면** 전단을 볼 수 없다 → STEP 10 리포트 + PushNotification `⏸️ 17. salepick {날짜} — 크롬 확장 미연결: 전단을 읽지 못했습니다` 후 종료(재시도는 2회까지).
+③ **확장 연결 확인**: `KB\upload_logs\heartbeat.txt`의 시각이 3분보다 오래됐으면 12번 확장 미연결이다. 이때도 STEP 2~7(전단 읽기 · 이미지 · 원고)은 끝까지 하고 `SB\out\{WEEK}_이번주마트\`에 둔다. 큐에는 넣지 않고 리포트 + PushNotification `⏸️ 17. salepick {날짜} — 원고만 완성: wishnote_ 크롬 프로필의 확장이 연결돼 있지 않습니다`. 이 경우 수익 링크는 넣지 않는다(커넥트 확인을 못 하므로).
+④ **큐 서버(8766) 확인**: `KB\upload_logs\{오늘}.log`에 최근 10분 내 기록이 없으면 `KB\tasks\run\{RUN}_mart_w{시작MMDD}_ping.json` ← `{"script":"ping"}`을 쓰고 60초 안에 `KB\tasks\run_done\`에 생기는지 본다. 안 생기면 9번 큐 서버로 켠다 — `{CR}\naver_blog\tasks\run\{RUN}_mart_w{시작MMDD}_kids_server.json` ← `{"script":"kids_server_start.py"}`. 60초 뒤 로그에 `서버 시작`이 생기면 계속하고, 안 생기면 ③과 같이 원고까지만 만들고 알린다.
+⑤ **지난 회차 뒷정리**: `SB\현황표.md`에서 상태가 `큐 대기`인 줄은 `KB\upload_queue\{그 폴더}\result.json`(또는 `KB\upload_posted\{그 폴더}\result.json`)을 읽어 `임시저장됨` / `실패(사유)`로 고친다.
+
+STEP 1 — 가이드 읽기
+
+- PC 셸로 `SB\SalePick-Writer.md`(S 가이드 — 반드시 준수)를 `wc -l` 후 `sed -n`으로 나눠 **끝까지** 읽는다.
+- `{CR}\naver_blog\AIPick-Writer.md`(9번 가이드)는 S 가이드가 지정한 조항(A-3 · A-3b · 3-2 · 3-2a · 3-2b · 3-5 · 3-6 · 3-7)을 `grep -n`으로 찾아 그 부분을 읽는다.
+- 기준 완성본 `SB\out\20261213_이번주마트\원고.html` · `captions.json` · `태그.txt`를 읽는다(구성과 말투의 기준이다. 문장을 베끼지 않는다).
+- `SB\현황표.md`(지난 글 제목 · 품목)와 `SB\prices.csv`의 지난주 줄을 읽는다.
+- S 가이드를 못 읽으면 아무것도 쓰지 않고 종료.
+
+STEP 2 — 전단 확인 · 이번 실행에서 만들지 판정
+
+2-A. 크롬에서 새 탭을 만들고 두 페이지를 차례로 연다(S 가이드 S-0 표).
+```
+이마트:   https://store.emart.com/news/leaflet.do?division=2
+롯데마트: https://www.mlotte.net/leaflet?hfrom=LEAFLET&rst1=HYPER
+```
+페이지마다 `javascript_tool`로 기간과 전단 이미지 주소를 읽는다.
+```js
+// 이마트
+JSON.stringify({urls:[...new Set(document.documentElement.outerHTML.match(/[^"'\s(]*news_leaflet\/[^"'\s)]+\.(?:jpg|png)/g)||[])], period:(document.body.innerText.match(/행사기간\s*:\s*[^\n]{0,40}/g)||[]).slice(0,5)})
+// 롯데마트 (그림이 늦게 뜨므로 2.5초 기다린다)
+await new Promise(r=>setTimeout(r,2500)); JSON.stringify({urls:[...document.images].filter(i=>i.naturalWidth>1000).map(i=>i.src), period:(document.body.innerText.match(/전단적용기간\s*:\s*[^\n<]{0,60}/g)||[])})
+```
+- 이마트 페이지에는 주간 전단 말고 다른 전단(예: 완구 특별전단)의 이미지가 섞여 있을 수 있다. `금주의 전단광고`에 속한 면만 쓴다(이미지 주소 순서와 면을 눈으로 확인).
+- 이어서 `get_page_text`로 두 페이지의 **글자 전체**를 받아 클라우드에 `/home/claude/mart/{WEEK}/emart.txt` · `lotte.txt`로 적어 둔다(STEP 3 재료).
+
+2-B. **판정**
+| 상황 | 할 일 |
+|---|---|
+| 두 매장의 주간 기간이 같고 종료일 ≥ 오늘, `SB\out\{WEEK}_이번주마트\`가 **없다** | **만든다** — STEP 3으로 |
+| 그 폴더가 있고 `KB\upload_queue` 또는 `upload_posted`의 그 주 폴더 `result.json`이 `drafted` | **건너뜀** — STEP 10 리포트 `이미 만든 주`(알림 없음) |
+| 그 폴더가 있는데 임시저장 결과가 없거나 실패 | 남은 단계부터 이어서 한다(원고가 있으면 STEP 8부터) |
+| 한쪽만 새 전단이거나 두 기간이 다르다 | 수요일: 건너뜀(목요일에 다시). 목요일: 건너뜀 + PushNotification `⏸️ 17. salepick — 전단 기간 불일치: 이마트 {기간} · 롯데마트 {기간}` |
+| 기간을 읽지 못했다 | 지어내지 않는다. 한 번 더 열어 보고 안 되면 리포트 + PushNotification 후 종료 |
+
+`WEEK` = 전단 시작일. 작업 폴더 `SB\out\{WEEK}_이번주마트\`.
+
+STEP 3 — 품목 대조 · 선정 (S 가이드 S-1 · S-2)
+
+3-A. 두 글자 파일에서 품목 목록을 만든다(`매장 · 품목 · 규격 · 가격 · 정가 · 조건`). 주간 기간과 끝나는 날이 다른 특가(4일 특가 · 주말 특가)는 표시해 둔다.
+3-B. 양쪽에 모두 있는 품목을 찾아 같은 급인지 보고(S-2-2), 단위가격을 코드로 계산한다.
+3-C. S-2-1대로 세 묶음을 정한다: **차이 나는 품목 1~3 · 가까운 곳에서 0~4 · 한쪽 전단에만 있는 특가 매장당 1~2(양쪽 같은 수)**. 뺀 품목과 이유(S-2-4)를 적어 둔다.
+3-D. 선정 결과를 클라우드 `/home/claude/mart/{WEEK}/plan.json`에 적는다(품목마다 두 매장의 값 · 규격 · 조건 · 단위가격 · 묶음 · 결론 한 줄).
+
+STEP 4 — 전단 이미지 캡처 · 눈으로 확인
+
+글에 쓰는 품목마다 두 매장 전단의 해당 부분을 캡처한다. **캡처한 그림을 직접 보고** 3-A의 값 · 규격 · 조건이 맞는지 대조한다(다르면 이미지가 기준, 못 읽으면 그 품목을 뺀다).
+
+4-A. 전단 이미지 주소를 탭에서 직접 연다(이미지 한 장이 한 화면). 아래 도우미를 넣는다.
+```js
+window.show=(x,y,w,h)=>{const im=document.images[0];document.documentElement.style.cssText='margin:0;overflow:hidden;background:#fff';document.body.style.cssText='margin:0;overflow:hidden;background:#fff';const s=Math.min(innerWidth/w,innerHeight/h);im.style.cssText=`position:absolute;transform-origin:0 0;transform:scale(${s});left:${-x*s}px;top:${-y*s}px;max-width:none;width:${im.naturalWidth}px;height:${im.naturalHeight}px`;return JSON.stringify({nat:[im.naturalWidth,im.naturalHeight],scale:+s.toFixed(4),shown:[Math.round(w*s),Math.round(h*s)],view:[innerWidth,innerHeight]})}
+```
+- `show(x, y, w, h)`는 원본 이미지의 `(x,y)`에서 `w×h` 영역을 화면 왼쪽 위에 꽉 차게 띄운다.
+- **먼저 면 전체를 훑는다**: `show(0,0,가로,세로/2)` · `show(0,세로/2,가로,세로/2)`를 `computer` `screenshot`(`scale: 0.4`)으로 보고 품목 위치를 잡는다.
+- **품목 영역을 캡처한다**: 품목의 사진 · 값 · 조건이 다 들어가게 `show(x,y,w,h)` → `computer` `screenshot`(`save_to_disk: true`, `scale` 지정 없음). 결과의 `[Image source: /tmp/claude-tool-results/…/….jpg]`가 저장 경로다.
+- 저장된 파일에서 실제 그림이 차지하는 부분은 왼쪽 위 `shown × (저장 파일 가로 ÷ view 가로)` 크기다. 나머지는 흰 여백이다. `spec.json`의 `box`는 **저장 파일의 픽셀 좌표**로 적는다(클라우드에서 `PIL`로 파일 크기를 확인하고 잘라 본다).
+- 한 품목 영역은 원본 기준 가로 400~800px로 잡으면 글자가 또렷하다.
+- 화면을 다른 사이트로 옮긴 뒤에는 `show`를 다시 넣어야 한다.
+
+4-B. 캡처 목록을 `/home/claude/mart/{WEEK}/shots.json`에 적는다(품목 · 매장 · 저장 파일 · box). 비교 품목마다 `pairs`용(사진 + 값 + 조건) 1장씩, 카드용 작은 사진(`th`)은 같은 캡처에서 품목 사진 부분만 box로 잡는다. 특가 품목은 `photo`용으로 가로로 긴 영역을 잡는다.
+
+STEP 5 — 상대 매장 온라인 값 (S 가이드 S-2-3)
+
+- 한쪽 전단에만 있는 특가 품목마다, 크롬으로 상대 매장 온라인몰에서 같은 품목을 검색해 값 · 규격을 읽는다(이마트 전단 품목 → 롯데마트 제타, 롯데마트 전단 품목 → 이마트몰. 주소는 각 매장 누리집의 온라인몰 메뉴로 들어가 확인한다).
+- 찾으면 `매장 · 품목 · 규격 · 값 · 확인일`을 `plan.json`에 적는다. 못 찾으면 그 줄을 비운다. 사이트가 로그인 · 점포 선택을 요구해 값이 안 보이면 `미확인`으로 두고 넘어간다(로그인하지 않는다).
+- 카드에 넣는 `other` 문구는 `롯데마트 제타: 생물(중) 1마리 1,990원`처럼 짧게.
+
+STEP 6 — 수익 링크 후보 (S 가이드 S-3-5) — 확장이 연결돼 있을 때만
+
+6-A. 본문에 나온 품목 중 온라인으로 사기 좋은 것(S-3-5 ②)을 고른다. 없으면 이 STEP을 건너뛴다(링크 0개가 정상).
+6-B. 품목마다 **두 매장 전단의 브랜드를 각각** 커넥트에서 검색한다.
+```json
+KB\tasks\pending\{RUN}_mart_w{시작MMDD}_cs{n}.json  ←  {"type":"connect_search","keyword":"{브랜드 + 종류 + 규격}","inbox":"{RUN}_mart_w{시작MMDD}_cs{n}"}
+→ KB\inbox\{RUN}_mart_w{시작MMDD}_cs{n}\connect.json (items: name · price_won · commission_pct · review_count · product_url)
+```
+60초 간격으로 `KB\tasks\done\`을 확인, 최대 10분.
+6-C. 결과에서 같은 종류 · 같은 규격대 후보의 **단위가격**을 코드로 계산하고, **두 매장 중 싼 쪽의 단위가격보다 낮은 것 중 가장 낮은 후보 1개**를 고른다. 없으면 그 품목은 링크 없음.
+6-D. 고른 후보의 상품 정보를 확인한다(브랜드 · 옵션명 · 상품명 오타).
+```json
+KB\tasks\pending\{RUN}_mart_w{시작MMDD}_nv{n}.json  ←  {"type":"naver_collect","products":[{"name":"{connect.json의 name 그대로}","url":"{product_url}"}],"inbox":"{RUN}_mart_w{시작MMDD}_cs{n}","max_products":1,"max_pages":1}
+→ KB\inbox\{RUN}_mart_w{시작MMDD}_cs{n}\naver_*.json (product_name · page_url · reviews[].option 등)
+```
+브랜드를 확인하지 못하면 걸지 않는다. 배송비가 결과에 없으면 본문에 "배송비는 상품에서 확인하세요"를 넣는다.
+6-E. 링크 발급.
+```json
+KB\tasks\pending\{RUN}_mart_w{시작MMDD}_ln{n}.json  ←  {"type":"connect_links","models":["{connect.json의 name 그대로}"],"inbox":"{RUN}_mart_w{시작MMDD}_cs{n}"}
+→ KB\inbox\{RUN}_mart_w{시작MMDD}_cs{n}\links.json ("links": {name: "https://naver.me/…"})
+```
+발급이 안 되면 그 품목은 링크 없이 쓴다(자리표시를 남기지 않는다).
+6-F. 계산식(후보 값 ÷ 총량 = 단위가격, 두 매장 단위가격)을 리포트에 남긴다.
+
+STEP 7 — 이미지 제작 · 원고 · 점검
+
+7-A. **스크립트 가져오기**: `device_stage_files`로 `{CR}\sale_blog\scripts\sale_cards.py` · `{CR}\sale_blog\assets\logo_emart.png` · `logo_lottemart.png`를 가져온다(클라우드 `/mnt/user-data/uploads/Claude/sale_blog/…` — 스크립트는 자기 옆 `..\assets`에서 로고를 찾는다. 경로가 다르면 `ls`로 확인).
+7-B. **`spec.json` 작성**(S 가이드 S-4 형식) → `/home/claude/mart/{WEEK}/spec.json`. `shots_dir`은 캡처 저장 폴더.
+7-C. **제작**
+```bash
+OUTD=/mnt/user-data/outputs/mart_{WEEK}
+python3 /mnt/user-data/uploads/Claude/sale_blog/scripts/sale_cards.py /home/claude/mart/{WEEK}/spec.json $OUTD test   # 마지막 장면만, 빠름
+python3 /mnt/user-data/uploads/Claude/sale_blog/scripts/sale_cards.py /home/claude/mart/{WEEK}/spec.json $OUTD        # 실제 GIF
+```
+- `QA 실패`가 찍히면 목록의 글자를 줄여 다시 돌린다(가격 · 규격의 뜻은 바꾸지 않는다).
+- `test`로 만든 `compare_final.png` · `only_final.png`와 `cards\thumb.png` · 전단 사진 전부를 **Read로 직접 본다**: 글자 넘침 · 겹침 · 잘린 값 · 다른 품목이 섞인 캡처가 없는지. 문제가 있으면 box나 글자를 고쳐 다시 만든다. 확인이 끝나면 `*_final.png`는 PC로 보내지 않는다.
+7-D. **원고 작성**(S 가이드 S-3): `원고.html` · `제목.txt` · `카테고리.txt`(`이번 주 마트`) · `주제.txt`(`상품리뷰`) · `태그.txt` · `captions.json`을 `$OUTD`에 쓴다. 사람이 쓴 글처럼 읽히게 쓴다(S 가이드 · 9번 가이드 3-5 · 3-6).
+7-E. **점검**(S 가이드 S-5 전 항목). 코드로 하는 것: ① 한 줄 길이(태그 제거 후 `<br>` 단위, 18자 초과 줄 목록 — 가격 기준 줄과 대가성 문구 제외) ② 본문 글자 수 ③ `[사진N 삽입: …]` · `[카드0 삽입: …]`의 파일이 실제로 있고 `captions.json`에 있는지 ④ 본문의 가격 숫자가 `plan.json`에 전부 있는지 ⑤ 차액 · 단위가격 재계산. 눈으로 하는 것: 오타 · 경험 날조 문장 · 조건 누락 · 링크 규칙. **통과 전에는 큐에 넣지 않는다.** 걸리면 고쳐서 다시 점검한다(보류로 끝내지 않는다).
+
+STEP 8 — PC로 보내기 · 임시저장 · 결과 확인
+
+8-A. `device_commit_files`로 `$OUTD`의 파일을 `{CR}\sale_blog\out\{WEEK}_이번주마트\`에 보낸다: `원고.html` · `제목.txt` · `카테고리.txt` · `주제.txt` · `태그.txt` · `captions.json` · `cards\thumb.png` · `photos\*`(전단 사진 · `compare.gif` · `only.gif`) · `spec.json` · `plan.json`.
+8-B. **카테고리 확인**(확장): `KB\tasks\pending\{RUN}_mart_w{시작MMDD}_adm.json` ← `{"type":"blog_admin","step":"blog_category_add","url":"https://admin.blog.naver.com/wishnote_/config/blog","inbox":"{RUN}_mart_w{시작MMDD}_adm","out":"cat.json","names":["이번 주 마트"]}`. 로그에 `추가할 것 없음(이미 있음)` 또는 추가 완료가 찍히면 통과.
+8-C. **큐 넣기**(PC 셸, `KB`에서):
+```bash
+python3 scripts/make_post.py "../sale_blog/out/{WEEK}_이번주마트" "upload_queue/{RUN}_M_이번주마트_{시작MMDD}"
+```
+출력의 `검증: OK` · 이미지 수 · 링크카드 수를 확인한다. 큐 폴더명은 **항상 새 이름**(재시도는 `_v2`, `_v3`).
+8-D. **결과 기다리기**: `KB\upload_queue\{폴더}\result.json`이 생길 때까지 60초 간격 최대 15분. 성공 조건은 전부:
+- `status: drafted`
+- steps에 `이미지 {넣은 수}장 확인`
+- 링크가 있으면 `링크 카드 n/n OK`
+- `카테고리 확인: 이번 주 마트` · `주제 확인: 상품리뷰` · `태그 확인: 5/5`
+- `임시저장 확인됨`
+아니면 원인을 고쳐 새 큐 이름으로 다시 넣는다(최대 2회). 7분 넘게 진행이 없으면 12번 루틴 STEP 0 ⑨ (c)의 방법(`KB\tasks\run\{RUN}_mart_w{시작MMDD}_kick.json` ← `{"script":"open_write_tab.py","args":["Profile 1"]}`)으로 잠김을 풀고 새 이름으로 다시 넣는다. 이전 임시저장분은 🗑 줄에 제목을 적는다(삭제는 사용자).
+
+STEP 9 — 가격 기록 · 현황표
+
+9-A. `SB\prices.csv`에 이번 주 줄을 **덧붙인다**(S 가이드 S-6 열 순서 · UTF-8 BOM 유지 · 기존 줄은 고치지 않는다). 3-A에서 읽은 전단 품목 전부 + STEP 5 · 6에서 확인한 온라인 값. 같은 `행사시작 · 매장 · 품목 · 규격` 줄이 이미 있으면 넣지 않는다.
+9-B. 노션 「🛒 마트 전단 가격 기록」(`collection://435bfe4a-2ae1-817e-9cdd-000bf8d405ba`)에 같은 줄을 `notion-create-pages`로 넣는다(한 번에 100줄까지). 노션 도구가 없거나 승인을 기다리며 멈추면 건너뛰고 리포트에 `노션 미반영 n줄`을 적는다(CSV가 원본이다).
+9-C. `SB\현황표.md`(없으면 만든다)에 한 줄 덧붙인다.
+```
+# SalePick 현황표
+| 전단 기간 | 제작일 | 제목 | 차이 나는 품목 | 수익 링크 | 큐 폴더 | 상태 | 공개 URL |
+|---|---|---|---|---|---|---|---|
+```
+상태는 `임시저장됨` / `큐 대기` / `원고만` / `실패(사유)`. 공개 URL은 사용자가 발행 뒤 채운다.
+
+STEP 10 — 리포트 (SendUserMessage — 사용자가 없을 수 있다)
+
+```
+🛒 SalePick 실행 — {TODAY_KST} ({수|목} 04:30 회차) · 소요 {n}분
+📅 전단: 이마트 {기간} · 롯데마트 {기간} → {만듦 / 이미 만든 주 / 아직 지난주 전단 / 기간 불일치}
+🥇 차이 나는 품목: ① {품목} — {이긴 매장} {값}({규격}) vs {값}({규격}) · 단위가격 {a} vs {b} · ② …
+🤝 가까운 곳에서: {품목 — 차이} …
+🎁 한쪽 전단에만: 이마트 {품목 값} … · 롯데마트 {품목 값} … · 상대 매장 온라인 값 {확인 n / 미확인 n}
+💰 수익 링크: {품목 → 상품 · 값 ÷ 총량 = 단위가격 · 두 매장 단위가격 · 묶음 조건 · 수수료 %} / 없음(사유: 더 싼 후보 없음 · 확장 미연결 · 온라인에 맞는 품목 없음)
+🏷️ 제목: {제목}
+✅ 점검: 숫자 대조 {n}개 · 한 줄 길이 · 오타 · 정직 · 링크 규칙 — {통과 / 고쳐서 통과(무엇을)}
+🖼 이미지: 대표 1 · 비교 카드 1 · 전단 사진 {n} · 특가 카드 {1/0} · QA {넘침·겹침 없음}
+📤 업로드: {임시저장됨 — 이미지 n장 · 링크 카드 n/n · 카테고리 확인 · 주제 확인 · 태그 5/5 · 재큐 n회 / 원고만 / 실패(사유)}
+🧾 가격 기록: CSV +{n}줄 · 노션 +{n}줄(미반영 n)
+🗑 삭제 필요(사용자): {재큐로 남은 이전 임시저장분 제목 / 없음}
+🙋 사용자 할 일: 임시저장함에서 「{제목}」 확인 후 발행 → 발행 URL을 현황표에 적기
+⚠️ 특이사항: {없음 / 내용}
+```
+
+- PushNotification: **글을 임시저장했을 때 1회**(`🛒 17. salepick {날짜} — 임시저장: {제목}`), 그리고 실패 · 사용자 할 일이 있을 때. `이미 만든 주` · 수요일의 `아직 지난주 전단`은 보내지 않는다. 목요일인데 새 전단이 없으면 보낸다.
+- 크롬에서 만든 탭은 전부 닫는다.
+
+---
+
+## 🧾 마지막 STEP — 실행 기록 한 줄 (관제탑용)
+
+어떤 경로로 끝나든(정상 완료 · 건너뜀 · 조기 종료 · 오류 · 마감 중단) 끝내기 직전에 아래 한 줄을 남긴다. STEP 10 리포트를 보낸 직후에 PC 셸에서 실행한다.
+
+- 위치: `{CR}\control_tower\runs\YYYY-MM.jsonl` (한 회차에 한 줄만 덧붙인다. 기존 줄은 고치지 않는다)
+- `result`: `성공`(임시저장까지) · `부분`(원고만) · `건너뜀`(이미 만든 주 · 아직 지난주 전단) · `실패`
+- `count`: 이번 회차에 큐에 넣은 글 수(0 또는 1)
+- `summary` 60자 이내 / `warnings`: 사용자가 봐야 할 것만
+
+```bash
+python3 - <<'PY'
+import json, os, datetime
+now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
+root = os.path.expanduser("~/mnt/Claude/control_tower/runs")
+os.makedirs(root, exist_ok=True)
+rec = {"routine": "17. salepick-weekly", "file": "Routine_SalePick-Writer.md",
+       "date": now.strftime("%Y-%m-%d"), "start": "{시작 HH:MM}",
+       "end": now.strftime("%H:%M"), "result": "{성공|부분|건너뜀|실패}",
+       "count": 0, "summary": "{한 줄 요약}", "warnings": []}
+with open(os.path.join(root, now.strftime("%Y-%m") + ".jsonl"), "a", encoding="utf-8") as f:
+    f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+PY
+```
+
+---
+
+⚠️ 전제조건
+
+| 항목 | 조건 |
+|---|---|
+| 실행 위치 | 사용자 PC(`{CR}`) 연결. 수 · 목 04:30~07:30에 PC가 켜져 있어야 한다 |
+| 크롬 | Claude 확장이 연결된 크롬 창(전단 캡처용)과 wishnote_ 프로필(`Profile 1`)의 `kidspick-extension`(커넥트 · 임시저장용)이 둘 다 켜져 있어야 한다 |
+| 큐 서버 | `kids_blog\uploader\server.py`(8766). 꺼져 있으면 STEP 0 ④로 켠다 |
+| 가이드 | `sale_blog\SalePick-Writer.md` + `naver_blog\AIPick-Writer.md`(기본 규격). 커밋은 사용자가 직접 |
+| 스크립트 | `sale_blog\scripts\sale_cards.py`(클라우드에서 실행 · Pillow · Noto Sans CJK) · `kids_blog\scripts\make_post.py`(PC 셸에서 실행 · 읽기만) |
+| 발행 | 확장은 임시저장까지. 발행은 사용자. 발행된 글의 재업로드 · 삭제 금지 |
