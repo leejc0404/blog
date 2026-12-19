@@ -1,6 +1,6 @@
-# KoreaPlug 자동 이미지 삽입 태스크 (v8.4)
+# KoreaPlug 자동 이미지 삽입 태스크 (v8.5)
 
-> 버전 요약: **v8.4 (2026-12-13)** 이미지 고르는 순서를 공식 사진 → 실제 사진 → Flow → 모션 그래픽으로 변경(§0) · 브랜드·앱·서비스·기업이 나오는 글은 공식 사진(로고·앱 화면·실물) 1장 이상 필수 + 저장 가드 `brandOff`(§0·§3-7·§7-1) · 엉터리 한글 무관용(§3-3·§5-3·§7.5) · Flow 프롬프트 길이 제한 폐지 — 장면이 정확히 그려질 만큼 상세하게(§3-3) · **v8.3 (2026-12-12)** Flow에서 Nano Banana Pro가 사라져 모델 우선순위를 Pro → Nano Banana 3 → 2.1/2로 변경, Nano Banana 3 출력(1344×756 → 크롭 1194×756)을 정상 규격에 추가(§5-1·§5-4) · **v8.2 (2026-12-08)** 모션 업로드 기본 경로를 클라우드 REST(pw.txt Basic Auth)로 변경 — 브라우저 file_upload 도구가 없는 세션 대응(§3-6) · **v8.1 (2026-12-05)** 캐릭터·브랜드 글은 공식 이미지(실제 캐릭터·로고 포함)를 그대로 쓰고 Flow는 공식 이미지를 참고해 현장만 맞춤 — Flow로 캐릭터·로고 생성 금지(§3-7) · **v8.0 (2026-11-28)** 실행본/참고본 분리(1,889줄 → 약 560줄) · STEP 1을 WP REST 우선으로(Notion 41만 자 조회 제거) · 사실감 강화(A 슬롯을 제품·음식까지 확대, Openverse 추가, Flow 결함 검수 7항목) · Flow 모델 목록 갱신(Pro / 2 Lite / 2.1)
+> 버전 요약: **v8.5 (2026-12-18)** 소제목 앞에 「N / 6」 배지가 있는 글은 이미지를 배지 앞(`<!-- SECTION` 주석)에 삽입 — 배지와 제목 사이에 끼던 문제 수정(§7-1) · **v8.4 (2026-12-13)** 이미지 고르는 순서를 공식 사진 → 실제 사진 → Flow → 모션 그래픽으로 변경(§0) · 브랜드·앱·서비스·기업이 나오는 글은 공식 사진(로고·앱 화면·실물) 1장 이상 필수 + 저장 가드 `brandOff`(§0·§3-7·§7-1) · 엉터리 한글 무관용(§3-3·§5-3·§7.5) · Flow 프롬프트 길이 제한 폐지 — 장면이 정확히 그려질 만큼 상세하게(§3-3) · **v8.3 (2026-12-12)** Flow에서 Nano Banana Pro가 사라져 모델 우선순위를 Pro → Nano Banana 3 → 2.1/2로 변경, Nano Banana 3 출력(1344×756 → 크롭 1194×756)을 정상 규격에 추가(§5-1·§5-4) · **v8.2 (2026-12-08)** 모션 업로드 기본 경로를 클라우드 REST(pw.txt Basic Auth)로 변경 — 브라우저 file_upload 도구가 없는 세션 대응(§3-6) · **v8.1 (2026-12-05)** 캐릭터·브랜드 글은 공식 이미지(실제 캐릭터·로고 포함)를 그대로 쓰고 Flow는 공식 이미지를 참고해 현장만 맞춤 — Flow로 캐릭터·로고 생성 금지(§3-7) · **v8.0 (2026-11-28)** 실행본/참고본 분리(1,889줄 → 약 560줄) · STEP 1을 WP REST 우선으로(Notion 41만 자 조회 제거) · 사실감 강화(A 슬롯을 제품·음식까지 확대, Openverse 추가, Flow 결함 검수 7항목) · Flow 모델 목록 갱신(Pro / 2 Lite / 2.1)
 > 이전 규칙의 근거·사고 기록·예시 프롬프트·舊 방식은 **`Schd_KoreaPlug-Image_ref.md`(v7.3 원문)** 에 있다. 매 실행마다 읽지 않는다. 본문에 `→ ref` 표시가 있는 곳만, 막혔을 때 `grep -n` 으로 그 절만 찾아 읽는다.
 
 > 🖥️ **실행 환경 공통** — 이 블록이 아래 경로·셸 전제보다 우선한다.
@@ -505,7 +505,7 @@ const SLOT = n => { const cap = (window._caps || {})[n] ? '\n  <figcaption style
   const mp4 = by(n, '\\.mp4$'); if (mp4) { const p = by(n, '-poster\\.webp$');
     return '\n<figure class="kp-motion" style="margin:20px 0">\n  <video src="' + mp4.url + '"' + (p ? ' poster="' + p.url + '"' : '') + ' width="1226" height="768" autoplay muted loop playsinline preload="metadata" aria-label="' + mp4.alt + '" style="width:100%;height:auto;display:block;border-radius:8px;"></video>' + cap + '\n</figure>\n'; }
   const u = by(n, '\\.webp$'); return u ? '\n<figure' + (/koreaplug-photo-/.test(u.tag) ? ' class="kp-photo"' : /koreaplug-official-/.test(u.tag) ? ' class="kp-official"' : '') + ' style="margin:20px 0">\n  ' + IMG(u) + cap + '\n</figure>\n' : ''; };
-const h2 = [...c0.matchAll(/<h2[^>]*>/g)].map(x => x.index), pts = PLAN.map(([, k]) => h2[k]);
+const h2 = [...c0.matchAll(/<h2[^>]*>/g)].map(x => x.index), pts = PLAN.map(([, k]) => { const q = c0.lastIndexOf('<!-- SECTION', h2[k]); return q > 0 && h2[k] - q < 400 ? q : h2[k]; });   // v8.5: 「N / 6」 배지 앞(SECTION 주석)에 넣는다
 let c = c0; for (let i = PLAN.length - 1; i >= 0; i--) c = c.slice(0, pts[i]) + SLOT(PLAN[i][0]) + c.slice(pts[i]);
 const hero = window._uploadedIds.find(u => /-hero\.webp$/.test(u.tag)), body = window._uploadedIds.filter(u => /-\d\.webp$/.test(u.tag) && !/poster/.test(u.tag));
 let n = 0; c = c.replace(/<img[^>]*>/g, t => { if (!/unsplash\.com|pexels\.com|pixabay\.com|FEATURED_IMAGE/.test(t)) return t; n++;

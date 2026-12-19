@@ -1,4 +1,4 @@
-# Schd_0and1Life-Revenue — 0and1Life 수익 루틴 (네이버 쇼핑커넥트 · 수익 레이더) — Cowork 예약 작업용 v1.1 (2026-11-27 — 레이더 D_시즌 사전 측정)
+# Schd_0and1Life-Revenue — 0and1Life 수익 루틴 (네이버 쇼핑커넥트 · 수익 레이더) — Cowork 예약 작업용 v1.2 (2026-12-18 — 백업 삭제를 한 달에 한 번으로)
 
 > 🖥️ **실행 환경 공통(2026-11-18 새 PC 이전)** — 이 블록이 문서 안의 옛 경로·셸 전제보다 우선한다.
 > - **연결 폴더 루트 `CR`** = `get_device_info.connectedFolders` 첫 항목(현재 `C:\Users\USER\Documents\Claude`, 이전 PC는 `C:\Users\win\Documents\Claude`). 문서의 `{CR}`·`$HOME/mnt/Claude`·`~/mnt/Claude`는 모두 이 폴더를 가리킨다. 사용자 이름(`win`/`USER`)을 경로에 박아 쓰지 않는다.
@@ -33,7 +33,7 @@
 | 무엇 | 어디 | 비고 |
 |---|---|---|
 | 작업 폴더 | `{CR}\0and1life-revenue\` (PC 셸 `$HOME/mnt/Claude/0and1life-revenue`) | blog 저장소 밖 — 커밋되지 않는다. ⛔ `revenue\`·`koreaplug-revenue\`(KoreaPlug 수익 루틴 폴더)는 쓰지 않는다 — 2026-10-10 두 루틴이 같은 폴더를 써서 상태 파일이 덮인 사고 |
-| 글별 상태 | `0and1life-revenue\state.json` | `{"posts": {slug: {...}}, "radar": {키워드: {...}}, "weekly_last": "YYYY-MM-DD"}` — **같은 글에 두 번 넣지 않는 유일한 근거** |
+| 글별 상태 | `0and1life-revenue\state.json` | `{"posts": {slug: {...}}, "radar": {키워드: {...}}, "weekly_last": "YYYY-MM-DD", "backup_pending": [파일명], "backup_cleanup_last": "YYYY-MM-DD"}` — **같은 글에 두 번 넣지 않는 유일한 근거** |
 | 기록 | `0and1life-revenue\log.md`(사람이 읽는 기록, 맨 위에 추가) · `0and1life-revenue\backups\{slug}-{날짜}.json`(반영 전 원본) · `0and1life-revenue\weekly\{날짜}.md` · `0and1life-revenue\inbox\`(사용자가 넣는 쇼핑커넥트 실적 파일) | |
 | 유입 데이터 | `naver-ctr\ctr_engine.py ingest` → `naver-ctr\snapshots\{날짜}.json` | 서치어드바이저 TOP30 CSV(확장 `naver-advisor-export`가 06:00 수집). CTR 판정·plan 기능은 쓰지 않는다 |
 | 수요 조회 | `naver-ctr\naver_volume.py`(월간 검색수·연관어) · `naver-ctr\naver_trend.py`(검색어트렌드) | 사이트 릴레이 경유 |
@@ -54,7 +54,7 @@
 
 ⚠️ [에디터·REST 충돌 규약 — Schd_0and1Life-Draft.md [6m-0]과 같다] 이 루틴은 **에디터(post.php)를 열지 않고 REST로만** 본문을 고친다. 반영 직전에 글의 `modified` 를 다시 읽어 회수 시점과 다르면(다른 루틴·사용자가 방금 고침) 그 글은 반영하지 않고 다음 회차로 넘긴다.
 
-⚠️ 삭제 금지: 글·리비전·파일·Notion 행·큐 작업 파일을 삭제하지 않는다. 필요하면 STEP 10에 "삭제 필요 — 사용자 확인"으로만 남긴다. **단 하나의 예외: [5-5] 반영 후 검사를 모두 통과한 글의 `backups\{slug}-{TODAY}.json`(이 루틴이 이번 회차에 만든 반영 전 원본)은 지운다(2026-10-20 사용자 지시).** 검사 실패·원복·보류(`hold`) 글의 백업은 지우지 않는다.
+⚠️ 삭제 금지: 글·리비전·파일·Notion 행·큐 작업 파일을 삭제하지 않는다. 필요하면 STEP 10에 "삭제 필요 — 사용자 확인"으로만 남긴다. **단 하나의 예외: [5-6] 월 1회 백업 정리 — 반영 후 검사를 모두 통과해 `state.json` 의 `backup_pending` 에 적힌 백업만 지운다(2026-12-18 사용자 지시 — 매 회차 삭제 권한 창이 떠서 루틴이 멈추던 문제. 2026-10-20 '바로 삭제' 지시를 대체).** 정리하는 회차가 아니면 삭제도, 삭제 권한 요청도 하지 않는다. 검사 실패·원복·보류(`hold`) 글의 백업은 지우지 않는다.
 ⚠️ 변경 금지(항상): 글의 status·**슬러그**·카테고리·발행일·제목·SEO 제목·메타 설명·Focus Keyword·기존 문단·기존 이미지·FAQ·ld+json. **이 루틴이 본문에 하는 일은 "상품 블록 삽입"과 "고지 한 줄 삽입" 두 가지뿐이다.**
 ⚠️ 사실: 상품명·가격·리뷰 수·평점은 **이번 회차에 회수한 `connect.json` 값만** 쓴다. 써 보지 않은 체험·효능·순위 단정은 쓰지 않는다(지침 2-10).
 ⚠️ git commit·push 하지 않는다 — 사용자가 직접 한다.
@@ -150,7 +150,11 @@ curl -s -o /dev/null -w "WP %{http_code}\n" --max-time 20 -u "$U:$P" "https://0a
 | 공개 페이지 | `publish` 글만: `https://0and1life.com/{slug}/?nc={epoch}` 200 · 블록 문구 보임 · `<meta name="robots">` 에 noindex 없음. 캐시로 안 보이면 `캐시 반영 대기` 로만 기록 |
 | 링크 | 상품 링크마다 `curl -s -o /dev/null -w "%{http_code}" -I --max-time 15` → 200·301·302 면 정상 · 404·410 이면 그 상품 줄을 빼고 다시 반영(1회) · **000(연결 거부)은 네트워크 정책 탓이므로 `링크 확인 불가` 로만 기록하고 그대로 둔다**(2026-10-10 실측: naver.me 는 PC 셸·클라우드 모두 프록시가 막는다. 링크는 커넥트가 방금 발급한 원문이라 반영을 막지 않는다) |
 
-[5-5] 성공하면 상태 `applied` · `applied_at` · `products[]`(name·link·price_won·commission_pct·review_count·rating·checked)를 기록하고, [5-1]에서 만든 `backups\{slug}-{TODAY}.json` 을 지운다(`backup` 경로는 기록하지 않는다). 공개 페이지가 `캐시 반영 대기`인 경우도 구조·스키마·블록 검사를 통과했으면 성공으로 보고 지운다. 원복한 글의 백업은 남긴다. PC 셸에서 삭제가 막혀 있으면(`Operation not permitted`) 삭제 권한 요청을 1회만 하고, 허락이 없으면 지우지 않은 채 STEP 10 알림에 `백업 n개 삭제 대기` 로만 남긴다.
+[5-5] 성공하면 상태 `applied` · `applied_at` · `products[]`(name·link·price_won·commission_pct·review_count·rating·checked)를 기록하고, [5-1]에서 만든 백업의 파일명을 `state.json` 의 `backup_pending[]` 에 추가한다. **이때 파일은 지우지 않는다.** 공개 페이지가 `캐시 반영 대기`인 경우도 구조·스키마·블록 검사를 통과했으면 성공으로 보고 추가한다. 원복한 글의 백업은 추가하지 않는다.
+
+[5-6] 월 1회 백업 정리 (2026-12-18 사용자 지시) — **다른 단계를 막지 않도록 STEP 10 알림과 실행 기록 한 줄까지 끝낸 뒤, 회차의 맨 마지막에** 한다.
+- 조건: `backup_cleanup_last` 에서 30일 이상 지났고 `backup_pending` 이 비어 있지 않을 때만. 아니면 아무것도 하지 않는다(권한 요청 금지).
+- 조건이 맞으면 먼저 `backup_cleanup_last = TODAY` 를 저장한다(허락이 없어도 다음 시도는 30일 뒤). 그다음 `backup_pending` 의 파일만 지운다. `Operation not permitted` 면 삭제 권한 요청을 **1회만** 하고, 허락되면 지운 뒤 목록에서 뺀다. 허락이 없으면 그대로 두고 끝낸다.
 
 ## STEP 6 — 새 수익 슬롯 (하루 SLOT_NEW_PER_DAY 편 — CUTOFF_KST 전까지만)
 

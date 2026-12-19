@@ -234,6 +234,13 @@ Array.from(document.querySelectorAll('figure.evidence-capture img'))
 > - 1~3이 모두 실패했을 때만 반려한다. 반려 로그 '어떻게' 칸에 시도한 대체 경로 3개와 각각 실패한 이유를 적는다
 > - 실측: #174 네이버 멤버십(2026-12-02) — 약관 페이지(nid.naver.com)가 브라우저 안전 제한으로 막혔지만, 같은 회사 보도자료(navercorp.com)의 '구독료 동일' 문장 캡처(WP 미디어 2966)로 대체해 draft 2963 업로드
 
+④ 요금 표기 (2026-12-19 신설, 사용자 지시) — 금액은 **공식 홈페이지에 표시된 원화 가격**이 기준이다.
+· 증빙 캡처(또는 공식 요금 페이지)에 원화 가격이 보이는데 본문 금액이 달러×환율 계산값이면, 본문·차트·각주·3줄 요약·제목·H1·SEO 제목·메타 설명의 금액을 **홈페이지 원화 기준**으로 고치고 환율 계산값은 괄호에 적는다. 형식: `34만8천원(환율 기준 약 322,320원)` · 월 단가는 `월 20달러(약 26,860원)`
+· 연간·절약액은 원화 가격 × 개월 수로 다시 계산한다. 차트 막대 폭은 최대값 대비 비율로 맞춘다. 슬러그는 바꾸지 않는다
+· 홈페이지에 원화 표시가 없으면(달러만) 달러 금액을 쓰고 원화 환산은 괄호에 `(약 00,000원, {M.D} 환율 {n}원)`
+· 이것은 [4f]② 가짜경험처럼 **최소 수정 후 통과** 항목이다. 반려하지 않는다. 고친 숫자 전·후를 STEP 7 알림에 한 줄로 남긴다
+· 근거: 2026-12-19 #191 — 본문 연 32.2만원(달러×환율, 세금 별도) vs 요금 페이지 Plus 월 29,000원(연 34만8천원). 사용자가 홈페이지 기준 + 괄호 환율로 정정 지시
+
 ①~③ 중 하나라도 자체 해소 불가면 (위 🔁 대체 경로 1~3까지 실패한 경우만) STEP 5~6을 건너뛴다 (Draft일 공란 유지). 그리고 발행 반려 로그에 행 추가:
 https://www.notion.so/3adbfe4a2ae1817994f0f901de5c8dec
 형식: | {TODAY} | {SLUG} | {사유 코드} | {무엇을} | {어디에} | {왜} | {어떻게} | {루틴 또는 사용자} | 대기 |
@@ -314,9 +321,9 @@ throw 발생 시 → [6e]~[6g] 클릭 폴백.
 POST /wp-json/wp/v2/posts/{WP_POST_ID} · {"content": "<!-- wp:freeform -->\n{HTML_BODY}\n<!-- /wp:freeform -->"}
 ⚠️ 실행 전 반드시 [6m-0] 탭 정리 절차를 먼저 거친다.
 
-[6j] SEO 점수 기록 및 기술 항목 보정 (2026-11-27 개정 — 점수 목표 폐지)
+[6j] SEO 점수 보정 (2026-12-19 개정, 사용자 지시 — 70점 이상 권장)
 
-에디터 새로고침 → wait 3초 → `wp.data.select('rank-math').getAnalysisScore()` 값을 **기록만** 한다. 목표 점수는 없다(Writer 5-1). 0and1life 유입의 99%는 네이버이고, Rank Math의 길이·키워드 밀도·소제목 키워드 점수를 맞추려다 #2846처럼 결론 4번 반복·키워드 7회 글이 나왔다.
+에디터 새로고침 → wait 3초 → `wp.data.select('rank-math').getAnalysisScore()` 값을 기록하고 **70점 이상을 권장 목표**로 아래 ✅ 항목을 최대한 보정한다. 보정 후에도 70점이 안 되면 그 점수를 '가능한 점수'로 보고 넘어가되 STEP 7에 `⚠️ SEO {n}점 — 70 미만, 남은 실패 {항목}`을 적는다(Draft일 기록은 막지 않는다). 70점 이상이면 남은 ⛔ 항목은 그대로 둔다. (2026-11-27 경위: 0and1life 유입의 99%는 네이버이고, Rank Math의 길이·키워드 밀도·소제목 키워드 점수를 맞추려다 #2846처럼 결론 4번 반복·키워드 7회 글이 나왔다 — 그래서 분량 추가·키워드 반복은 계속 금지한다.)
 
 ⛔ **재분석 트리거를 돌리지 말 것.** 클라이언트 분석은 `getEditedPostContent()` 를 쓰는데 이 값은 freeform 직렬화에서 `<p>`가 소실된 상태라 구조적으로 불리하다 — 트리거를 돌리면 낮은 클라이언트 점수가 서버 점수를 덮어쓴다.
 
@@ -327,14 +334,14 @@ await new Promise(r=>setTimeout(r,1500));
 JSON.stringify([...p.querySelectorAll('[class*="seo-check-"]')].filter(n=>/test-fail/.test(n.className)).map(n=>(n.className.match(/seo-check-([A-Za-z]+)/)||[])[1]));
 
 2) 판정표 (지침서 `0and1Life-Draft.md` 5-3-B가 SSOT)
-⛔ 사양 — 손대지 않고 기록만: `keywordInPermalink` · `hasContentAI` · `contentHasShortParagraphs` · `lengthContent`(분량은 Writer 2-5 공백 제외 1,200~2,500자) · `keywordDensity` · `keywordInSubheadings` · `keywordInImageAlt`
-✅ 조치 — 기술 항목만: `keywordIn10Percent`(공감 한마디에 키워드가 자연스럽게 1회 — 문장 앞에 붙이지 않는다) · `keywordInMetaDescription`(메타 150자 이내 + 키워드로 시작) · `linksHasInternal`(공개 글 `/slug/` 1개 이상) · `contentHasAssets`(이미지 1개 이상)
+⛔ 사양 — 손대지 않고 기록만: `keywordInPermalink`(공개·예약 글 주소는 바꾸지 않는다) · `hasContentAI` · `contentHasShortParagraphs` · `lengthContent`(분량은 Writer 2-5 공백 제외 1,200~2,500자) · `keywordDensity`
+✅ 조치 — 기술 항목만: `keywordIn10Percent`(공감 한마디에 키워드가 자연스럽게 1회 — 문장 앞에 붙이지 않는다) · `keywordInMetaDescription`(메타 150자 이내 + 키워드로 시작) · `linksHasInternal`(공개 글 `/slug/` 1개 이상) · `contentHasAssets`(이미지 1개 이상) · **(2026-12-19 추가)** `keywordInImageAlt`(대표 이미지 alt 앞에 메인 키워드를 자연스럽게 1회 — 예: `모두의 AI 챗GPT 비교에 쓰인 …`) · `keywordInSubheadings`(FAQ 소제목을 `💬 {메인 키워드} 자주 묻는 질문`으로 — 본문 H2 문장은 바꾸지 않는다)
 
 3) ✅ 항목이 없으면 보정 없이 점수를 그대로 기록하고 [6k]로.
 
 4) ✅ 항목이 있을 때만: [6m-0] 탭 정리 → REST로 해당 부분만 수정 → 8초 후 검증. **재시도 1회.**
 
-⛔ 절대 금지: core/heading 블록 추가 / 슬러그 한글화 / **키워드 삽입·반복** / **점수를 위한 본문 분량 추가**(문단·FAQ·설명 문장 덧붙이기)
+⛔ 절대 금지: core/heading 블록 추가 / 슬러그 한글화 / **위 ✅ 2곳(대표 이미지 alt·FAQ 소제목) 밖의 키워드 삽입·반복** / **점수를 위한 본문 분량 추가**(문단·FAQ·설명 문장 덧붙이기)
 
 [6k] (2026-12-05 폐지) 현황표 SEO 셀은 갱신하지 않는다 — 점수 목표 폐지(11-27) 뒤 읽는 루틴이 없다. 점수는 STEP 7 알림과 실행 기록에만 남긴다.
 
@@ -394,6 +401,11 @@ document.getElementById('mf-wrap').remove();
 [6l] Draft일 기록 (STEP 6 전 과정 성공 시에만) · **[6k-M] 📱 모바일 점검 🔴 0건일 때만**
 ⚠️ 아래 중 하나라도 있었으면 공란으로 남긴다: Chrome 로그인 실패 / GP 레이아웃 미반영(재시도 후에도) / Rank Math 설정 throw 후 클릭 폴백까지 실패.
 성공 시: 메인 테이블(현황표) "Draft일" 셀 → TODAY **한 칸만** 고친다 (실행 전 현재 셀 원문을 재확인해 old_str 구성 — "—"가 아니라 빈 칸일 수 있다). 같은 행의 다른 셀과 서브페이지는 건드리지 않는다.
+
+[6m-0-S] 🚨 상태 확인 (2026-12-19 신설 — REST 본문 수정 전 필수)
+REST로 본문을 쓰기 전에 `GET /wp-json/wp/v2/posts/{id}?context=edit&_fields=status,content` 로 **현재 상태와 현재 본문**을 다시 읽는다.
+· `publish`·`future` 이거나, 내가 올린 뒤 다른 루틴(이미지 루틴 등)이 본문을 바꿨으면 **반드시 방금 읽은 현재 본문(content.raw)에 수정만 덧씌운다.** Notion 원본이나 세션 초반의 사본으로 본문을 통째로 덮어쓰지 않는다.
+· 근거: 2026-12-19 #191 — 06:00 예약 발행된 글을 업로드 당시 사본으로 덮어써 대표 이미지가 1~2분간 플레이스홀더로 노출됐다. 리비전 중 author 0 이 남긴 정리본(grid-area·ld+json 빠짐)은 복원 기준으로 쓰지 않는다.
 
 [6m-0] ⭐ 탭 정리 절차 (REST 본문 수정 전 필수)
 1) 열려 있는 모든 post.php 탭에서 `wp.data.select('core/editor').isEditedPostDirty()` 확인
@@ -462,7 +474,7 @@ Writer 지침([0-6]) fetch 실패 | 저장소 루트 1회 → Chrome 1회 → �
 3단 검증 후에도 조항 결번 | [0-4] 조항을 직접 작성해 로컬 0and1Life-Draft.md 에 추가 → 즉시 적용해 배포 계속 → STEP 7 알림에 전문 기록(Notion에는 쓰지 않는다). 커밋·푸시는 사용자
 지침서 개정 이력이 루틴이 아는 버전보다 낮음 | 캐시 사본 의심 — 새 ?cb= 로 재조회 + Chrome 재확인. 캐시로 확인되면 상충 보고 금지
 Rank Math store 미등록 | 3초 대기 재시도 → 실패 시 클릭 폴백
-Rank Math 점수가 낮음 | (2026-11-27) 목표 점수 없음 — [6j] ✅ 기술 항목만 조치, 나머지는 사양으로 기록. 키워드·분량을 늘리지 않는다
+Rank Math 점수가 낮음 | (2026-12-19) 70점 이상 권장 — [6j] ✅ 항목을 보정, 그래도 70 미만이면 그 점수로 넘어가고 STEP 7에 경고 한 줄. 분량·키워드 반복은 늘리지 않는다
 캡처 대상이 행정규칙 별표 | HTML 렌더링 불가 — 법령 조문으로 대체하고 경로 변경 사실 기록
 슬러그 중복이지만 GP/RankMath 미설정 | STEP 6부터 재개 ([4c] 참고)
 관문 반려 ([4f] 불통과) | 반려 로그 행 추가 + Draft일 공란 유지 + 다음 포스트 진행
