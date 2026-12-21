@@ -368,6 +368,7 @@
 1. **제품이 나오는 장면 = 판매처 실물 사진**(`photos\m1*.jpg` — 정사각 원본 그대로, 자르지 않는다). 사진을 격자로 붙여 `Read` 하고, **문장이 말하는 동작과 맞는 사진**을 고른다(12/05 시험 지적: 말은 마우스인데 그림은 폰·병뚜껑). 맞는 사진이 없으면 ㉠ Flow 에 1위 판매처 사진을 재료로 넣어 그 동작의 착용 컷을 1번 만들어 보고 — 모양·색·로고가 실물과 다르면 버린다 — ㉡ 안 되면 **문장을 있는 사진에 맞게 바꾼다**(근거 리뷰도 함께).
 2. **상황 장면(①②③ — 판매처에 맞는 사용 컷이 없을 때) = Google Flow 실사 컷**(Claude in Chrome · `https://labs.google/fx/tools/flow` → 새 프로젝트):
    - 설정 칩(오른쪽 아래 `Nano Banana Pro`)에서 **이미지 · 9:16 · x2 · '생성 시 0 크레딧'** 확인. 크레딧이 들면 만들지 않는다.
+   - (2026-12-22) **Flow 에이전트가 기본 ON** 이면 입력창이 「목표 설명」이고 설정 칩이 빈 글자로 보인다. 입력바 옆 spark 버튼(`aria-label="Flow 에이전트"`)을 눌러 끄면 칩이 `🍌 Nano Banana 3 crop_9_16 x2` 처럼 돌아온다. 모델은 3·4번 이미지 지침 §5-1 의 우선순위(Pro → Nano Banana 3 → 2.1/2)를 따른다.
    - 설정 팝업을 `Escape` 로 닫고 **프롬프트 칸을 클릭한 뒤** 타이핑한다(칸 밖에서 타이핑하면 단축키로 필터가 걸린다 — 12/05 실측).
    - 프롬프트 틀(영문): `Photorealistic vertical smartphone-style photo, candid documentary look. Close-up of a Korean {화자} {상황·동작}, {빛}. Focus on {손·부위} in the center of the frame, face partly out of frame and soft. No {상품군}, no text, no logos. Natural colors, shallow depth of field.` — 장면 2개(① 불편한 순간 · ② 평소 상황)를 따로 만든다. 실존 인물·연예인 금지.
    - **가져오기**(12/05 실측): `javascript_tool` 로 썸네일 `img`(src 에 `/asb/`)의 끝 `=s512-rw` 를 `=s1920` 으로 바꾼 주소로 `location.href` 이동 → `computer zoom`(region `[0,0,434,778]` · `save_to_disk: true`)으로 709×1271 PNG 저장 → 저장 경로의 파일을 `ai/` 로 복사. base64 로 돌려받는 방법은 도구가 막는다. 끝나면 탭을 닫는다.
