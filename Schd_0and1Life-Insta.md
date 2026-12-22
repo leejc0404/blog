@@ -1,8 +1,8 @@
-# Schd_0and1Life-Insta — 블로그 글 → 인스타 릴스 제작·전달 루틴 (v5.0 · 2026-12-23)
+# Schd_0and1Life-Insta — 블로그 글 → 인스타 릴스 제작·전달 루틴 (v5.1 · 2026-12-23)
 
 내용 기준은 지침 `0and1Life-Insta.md`가 정하고, 이 문서는 순서와 명령만 정한다. 옛 판(v2~v4.9) 규칙은 쓰지 않는다.
 
-**하는 일**: 블로그 글 1편의 3줄 요약을 20~28초 릴스로 만들어, 사용자가 바로 게시할 수 있게 전달한다. 목적은 블로그 유입이다.
+**하는 일**: 블로그 글 1편에서 사람들이 궁금해할 것을 골라 20~30초 릴스로 풀어, 사용자가 바로 게시할 수 있게 전달한다. 목적은 블로그 유입이다.
 
 **지키는 것**
 - 사용자가 없는 시간에 돈다. 폴더 접근 요청을 하지 않는다. 모든 답변과 알림은 한글.
@@ -24,7 +24,7 @@ PC 셸(`device_bash`)이 없으면 `device_stage_files`로 받아 클라우드�
 
 ## STEP 0. 준비
 
-1. 지침을 끝까지 읽는다: `curl -s "https://raw.githubusercontent.com/leejc0404/blog/main/0and1Life-Insta.md?cb=$(date +%s)"`. 첫 줄이 v5.0 미만이면 PC의 `blog\0and1Life-Insta.md`를 읽고 알림에 `📐 지침 커밋 필요`.
+1. 지침을 끝까지 읽는다: `curl -s "https://raw.githubusercontent.com/leejc0404/blog/main/0and1Life-Insta.md?cb=$(date +%s)"`. 첫 줄이 v5.1 미만이면 PC의 `blog\0and1Life-Insta.md`를 읽고 알림에 `📐 지침 커밋 필요`.
 2. 시작 시각(KST)을 기억한다. PC 셸에서:
 ```bash
 cd "$HOME/mnt/Claude/instagram/relay" && python3 ig.py me && python3 v5/measure.py
@@ -41,27 +41,29 @@ curl -s "https://0and1life.com/wp-json/wp/v2/posts?status=publish&per_page=20&or
 - `ledger.reels`에 `retry` 글이 있으면 그 글을 먼저 끝낸다. 없으면 최신 글부터 지침 2의 순서로 1편.
 - 고른 글의 본문을 `post_text.txt`(태그 제거)로 저장하고, 📌 3줄 요약 · `✅ 그래서 오늘 할 일` · 표와 차트 · 이미지 주소 · 출처를 뽑는다. **본문을 끝까지 읽는다.**
 - `concepts.md` 맨 위에 "이 글을 찾는 사람이 이 영상에서 무엇을 알게 되나" 한 문장을 적는다.
+- 궁금증 뽑기(지침 3-1): WebSearch로 주제어를 2~3번 찾아 사람들이 묻는 질문을 모으고, 질문 10개쯤 → 고른 2~4개와 본문에 있는 답을 `concepts.md`에 적는다.
 
 ## STEP 2. 주제 이미지 모으기 (지침 4)
 
 1. 주제의 공식 로고·실물 이미지를 공식 사이트에서 받는다. 클라우드 `curl` → PC 셸 `curl` → 브라우저 순서.
 2. 브라우저는 공식 사이트를 열어 **이미지 파일 주소로 이동한 뒤** `zoom`에 `save_to_disk: true`로 필요한 부분만 캡처한다(얼굴이 든 부분은 빼고). 로그인·구매·폼 제출은 하지 않는다. 쓴 탭은 닫는다.
-3. 블로그 본문 이미지를 받고, 마지막 장면용으로 블로그 화면을 휴대폰 크기(Playwright `iPhone 13`)로 캡처한다. 지침 3 ⑥에서 부른 내용이 있는 문단이 보이게 한다.
+3. 블로그 본문 이미지를 받고, 마지막 장면용으로 블로그 화면을 휴대폰 크기(Playwright `iPhone 13`)로 캡처한다. 마지막에 말할 내용이 있는 문단이 보이게 한다.
 4. 받은 이미지를 `Read`로 직접 보고 고른다. 출처를 `images.json`에 적는다.
 
 ## STEP 3. 대본과 목소리 (지침 3)
 
 클라우드 `~/ig_work/{slug}/`에 키트를 복사하고 `bash setup.sh`(백그라운드)를 먼저 돌린다.
 
-1. `script.json`을 쓴다: `[{"key":"S1","lines":[{"text":"화면 자막","say":"읽는 말(숫자를 한글로 풀 때만)"}]}, …]`. 장면은 지침 3의 표 순서대로 5~6개.
-2. `python3 tts.py` → Edge 음성 `ko-KR-SunHiNeural` 문장별 음성, `tts/timing.json`, `tts/words.json`, 총 길이와 음절 수. 28초나 175음절을 넘으면 문장을 뺀다.
-3. **일레븐랩스**는 대본이 STEP 5 시험까지 통과한 뒤, 남은 크레딧이 넉넉할 때만 쓴다.
-   - 조건: 남은 크레딧 − 글자 수 ≥ 300, 그리고 그 값을 다음 충전까지 남은 날로 나눠 하루 150 이상. 아니면 Edge 음성 그대로.
+1. 이야기 방식이 다른 대본 3개를 `concepts.md`에 쓰고 하나를 고른다(지침 3-2 · 3-3).
+2. 고른 대본을 `script.json`에 옮긴다: `[{"key":"S1","lines":[{"text":"화면 자막","say":"읽는 말(숫자를 한글로 풀 때만)"}]}, …]`. 장면은 5~7개. 장면 수와 순서는 이야기에 맞춘다.
+3. `python3 tts.py` → Edge 음성 `ko-KR-SunHiNeural` 문장별 음성, `tts/timing.json`, `tts/words.json`, 총 길이와 음절 수. 30초나 190음절을 넘으면 덜 궁금한 질문부터 뺀다.
+4. **일레븐랩스**는 대본이 STEP 5 시험까지 통과한 뒤, 남은 크레딧이 넉넉할 때만 쓴다.
+   - 조건: 남은 크레딧 − 글자 수 ≥ 300, 그리고 그 값을 다음 충전까지 남은 날로 나눠 하루 150 이상. 읽는 글이 175음절 이하일 것(넘으면 뒤로 갈수록 빨라진다). 하나라도 아니면 Edge 음성 그대로.
    - 설정(사용자 확정): `eleven_multilingual_v2` · Suzy `RiILOnUDO6p7SKXkjTWr` · speed 1.2 · 대본 전체 1회 · 결과 1개. 받은 음성은 볼륨 외에 가공하지 않고, 다시 생성하지 않는다. 조립은 `relay\el\`의 `tts_el_full.py` → `level_sentences.py` → `mix.py`.
 
 ## STEP 4. 화면과 렌더 (지침 4)
 
-1. `example_build_hf_vars.py`와 `example_om_index.html`을 복사해 이 글에 맞게 고친다. 틀(주제 이미지 → 번호 카드 1·2·3 → 할 일 → 블로그 화면)은 유지하고, 색·주제 이미지·카드 속 그림은 글마다 새로 만든다.
+1. `example_build_hf_vars.py`와 `example_om_index.html`을 코드 구조(값 읽기, 등장·퇴장 함수, 자막)만 가져온다. 장면 구성과 그림은 이 글의 대본에 맞춰 새로 만든다. 지키는 것은 처음의 주제 이미지와 마지막의 블로그 화면뿐이다. 견본의 번호 카드 세 장을 그대로 다시 쓰지 않는다.
    - 사건 시각은 `ev`, 화면 글자는 `txt`, 이미지는 `photo`(키 이름은 `…Img`)에 두고 HTML은 그 값만 읽는다. 효과음 시각도 `ev`에서만 가져온다.
    - 움직임은 `tl.fromTo`·`tl.to`·`tl.set`만 쓴다. 난수·실시간 시계·콜백 금지. 글꼴은 Pretendard만.
 2. `bash build.sh` → 검사, 렌더, 소리 합치기, 싱크 검사, `stills.jpg`, `blind/`, 커버까지 한 번에 나온다(Bash `timeout` 600000).
@@ -89,7 +91,7 @@ curl -s -u "$U:$P" -H "Content-Disposition: attachment; filename=reel-{slug}-cov
 ```json
 {"slug":"reel-dl-latest","title":"0and1life 릴스 저장 (최신)","items":[{"label":"{글 제목}","note":"{길이}초","video_url":"{영상 주소}","filename":"0and1life-reel-{slug}.mp4","caption_file":"{절대 경로}/caption.txt"}]}
 ```
-4. 프로필 링크 페이지 카드: `hub_card.json`(`slug, title, date, category, thumb`=커버 주소, `ig_url`="", `points`=3줄 요약을 짧게) → `python3 hub.py add {회차 폴더}/hub_card.json` → 8초 뒤 `/ig/`에 `o1-ig-card:{slug}`가 있는지 확인.
+4. 프로필 링크 페이지 카드: `hub_card.json`(`slug, title, date, category, thumb`=커버 주소, `ig_url`="", `points`=영상에서 답한 것을 짧게) → `python3 hub.py add {회차 폴더}/hub_card.json` → 8초 뒤 `/ig/`에 `o1-ig-card:{slug}`가 있는지 확인.
 5. `ledger.reels.{slug} = {date, status:"handoff", caption1:"{캡션 첫 줄}", video_media_id, cover_media_id, dur, voice, blind:{점수}}`. `caption1`이 있어야 다음 실행이 게시를 알아본다.
 6. 정리: `python3 cleanup_reel_temp.py --days 3`. 휴지통을 지원하지 않아 보류된 파일은 지우지 않고 건수만 알린다.
 
@@ -98,9 +100,10 @@ curl -s -u "$U:$P" -H "Content-Disposition: attachment; filename=reel-{slug}-cov
 PushNotification 1회. 아래 줄만 쓴다.
 ```
 📱 인스타 릴스 {날짜} — {글 제목} 준비 완료 · {길이}초
-알게 되는 것: {한 문장}
+답한 궁금증: {고른 질문 2~4개를 짧게}
 저장: https://0and1life.com/reel-dl-latest/
 지난 편: {slug} 조회 {n} · 스킵 {n}% · 평균 {n}초
+📝 글에 더하면 좋을 내용: {많이 묻는데 본문에 없는 질문 — 있을 때만}
 확인할 것: {사용자가 정하거나 알아야 할 것이 있을 때만}
 ```
 - 만들지 못했으면 첫 줄을 `⏸️ 인스타 릴스 {날짜} — {사유}`로 쓴다.
