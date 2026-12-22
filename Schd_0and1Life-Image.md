@@ -1,4 +1,6 @@
-# 0and1Life 자동 이미지 삽입 태스크 (v8.5 — 실행 본문)
+# 0and1Life 자동 이미지 삽입 태스크 (v8.6 — 실행 본문)
+
+> **v8.6 (2026-12-22)**: 유튜브 임베드가 워드프레스 편집 화면에서 "동영상 플레이어 구성 오류(오류 153)"로 보이던 문제 수정(사용자 지적 12/22). 영상 코드를 `ytH()`로 교체하고(§3-B·STEP 7-1), 영상은 **재생 버튼을 눌러 실제 재생을 확인**해야 통과로 한다(STEP 7.5 ②).
 
 > **v8.5 (2026-12-22)**: Flow 에이전트가 기본 ON 으로 바뀌어 설정 칩이 빈 글자로 보이는 문제 대응 — spark 를 끄고 다시 확인(§5-1).
 
@@ -222,18 +224,19 @@ window.opener.postMessage({dataUrl: url, filename: 'evidence-' + SLUG + '-' + N 
 
 **찾는 법 (호출 3회까지)**: `WebSearch "{대상} 공식 유튜브 {핵심 동작}"`(standard) 1회 → 후보 영상 페이지를 열어 채널명·업로드일·길이를 확인한다. **임베드 허용 확인**: `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ID&format=json`을 탭에서 열어 JSON이 나오면 허용된 것이다(401·404면 쓰지 않는다).
 
-**마크업** (STEP 7이 만든다 · 쿠키 없는 도메인 · 지연 로딩)
+**마크업** (v8.6 · STEP 7-1의 `ytH()`가 만든다 · 손으로 쓰지 않는다)
 
 ```html
 <figure class="ol-video" style="margin:20px 0">
   <div style="position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000">
-    <iframe src="https://www.youtube-nocookie.com/embed/VIDEO_ID?rel=0" title="영상 제목 한국어" loading="lazy"
-      allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen
-      style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+    <!-- ytH(VIDEO_ID, 영상 제목 한국어) 결과: <iframe srcdoc="…" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" …></iframe> -->
   </div>
   <figcaption style="font-size:13px;color:#777;margin-top:6px">영상: {채널명} 공식 유튜브 · YYYY-MM-DD 확인</figcaption>
 </figure>
 ```
+
+- **`<iframe src="…/embed/ID">`를 본문에 직접 넣지 않는다.** 워드프레스 편집 화면은 `blob:` 주소로 떠서 유튜브에 사이트 주소(리퍼러)가 전달되지 않고 오류 153이 난다. `referrerpolicy`·`origin`·`widget_referrer`를 붙여도 해결되지 않는다(2026-12-22 실측 4종 모두 실패).
+- `ytH()`는 공개 페이지에서는 유튜브 플레이어를 바로 띄우고(한 번 클릭으로 재생), 편집 화면에서는 썸네일만 보여 준다. 편집 화면에서 썸네일을 누르면 재생되지 않는 것은 정상이다.
 
 - 영상은 이미지 장수에 넣지 않는다. 다만 **같은 내용의 사진·설명컷과 연달아 두지 않는다**(인접 이미지와 5%pt 이상 떨어뜨린다).
 - 영상만으로 정보를 전하지 않는다. 핵심 내용은 본문 텍스트에 이미 있어야 한다.
@@ -493,6 +496,12 @@ const before = d.content.raw; window._finalContent = before; window._postId = PO
 window._byTag = {}; window._uploadedIds.forEach(u => { const m = u.tag.match(/-(hero|\d)\.webp$/); if (m) window._byTag[m[1]] = u; });
 const capH = t => t ? '\n    <figcaption style="font-size:13px;color:#777;margin-top:6px">' + t + '</figcaption>' : '';
 const imgH = (u, lazy) => '<img class="wp-image-' + u.id + '"' + (lazy ? ' loading="lazy" decoding="async"' : '') + ' style="width:100%;display:block;height:auto;border-radius:8px;" src="' + u.url + '" alt="' + u.alt + '" />';
+// (v8.6) 유튜브 — 공개 페이지는 플레이어, 편집 화면(blob:)은 썸네일. 오류 153 방지
+const ytH = (id, t) => { const e = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const doc = "<style>*{margin:0;padding:0}html,body{height:100%;background:#000;overflow:hidden}a{position:absolute;inset:0;display:block}img{width:100%;height:100%;object-fit:cover;display:block}span{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;background:#f00;border-radius:12px}i{position:absolute;left:27px;top:14px;border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #fff}</style>"
+    + "<a href='https://www.youtube.com/watch?v=" + id + "' target='_blank' rel='noopener' aria-label='유튜브에서 보기'><img src='https://i.ytimg.com/vi/" + id + "/hqdefault.jpg' alt=''><span><i></i></span></a>"
+    + "<script>try{if(/^http/.test(parent.location.protocol))location.replace('https://www.youtube-nocookie.com/embed/" + id + "?rel=0')}catch(e){}</scr" + "ipt>";
+  return '<iframe srcdoc="' + e(doc) + '" title="' + e(t) + '" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>'; };
 const mv = window._mv || {}; let c = before; const skipped = [];
 // 뒤 슬롯부터 넣어야 앞 인덱스가 밀리지 않는다
 const pts = SLOTS.map(s => { const h = [...c.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].find(m => m[1].includes(s.h2)); return h ? c.indexOf('</p>', h.index) + 4 : -1; });
@@ -503,7 +512,7 @@ SLOTS.map((s, i) => [s, pts[i]]).sort((a, b) => b[1] - a[1]).forEach(([s, at]) =
   if (s.type === 'official' && u) blk = '<figure class="evidence-capture" style="margin:20px 0">\n    ' + imgH(u, true) + capH(s.cap) + '\n  </figure>';
   if (s.type === 'still' && mv[s.n]?.still) blk = '<figure style="margin:20px 0">\n    ' + imgH({...mv[s.n].still, alt: mv[s.n].alt}, true).replace('<img ', '<img width="1280" height="720" ') + capH(s.cap) + '\n  </figure>';
   if (s.type === 'motion' && mv[s.n]?.mp4) blk = '<figure class="ol-motion" style="margin:20px 0">\n    <video src="' + mv[s.n].mp4.url + '" poster="' + mv[s.n].poster.url + '" width="1280" height="720" autoplay muted loop playsinline preload="metadata" aria-label="' + mv[s.n].alt + '" style="width:100%;height:auto;display:block;border-radius:8px;"></video>' + capH(s.cap) + '\n  </figure>';
-  if (s.type === 'video' && s.vid) blk = '<figure class="ol-video" style="margin:20px 0">\n    <div style="position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/' + s.vid + '?rel=0" title="' + s.vtitle + '" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>' + capH(s.cap) + '\n  </figure>';
+  if (s.type === 'video' && s.vid) blk = '<figure class="ol-video" style="margin:20px 0">\n    <div style="position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000">' + ytH(s.vid, s.vtitle) + '</div>' + capH(s.cap) + '\n  </figure>';
   if (s.type === 'embed' && s.ig) blk = '<figure class="ol-video" style="margin:20px 0">\n    <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/' + s.ig + '/" data-instgrm-version="14" style="max-width:540px;width:100%;margin:0 auto"></blockquote>\n    <script async src="https://www.instagram.com/embed.js"></script>' + capH(s.cap) + '\n  </figure>';
   if (!blk) return skipped.push(s.n + ':' + s.type);
   c = c.slice(0, at) + '\n  ' + blk + c.slice(at);
@@ -558,7 +567,7 @@ out + ' | recheck ' + chk.status + ' fm ' + chk.featured_media + ' sameLen ' + (
 - 저장 뒤 `video`나 `iframe` 개수가 줄었으면 WP가 걸러낸 것이다. 모션이면 포스터 `<img>`로 바꾸고, 유튜브면 그 figure를 빼고 다시 저장한다. 그리고 🔴로 보고한다.
 - 대표이미지가 이미 지정된 글은 덮어쓰지 않는다.
 
-## STEP 7.5. 프리뷰 검증 (호출 3회 이내)
+## STEP 7.5. 프리뷰 검증 (호출 3회 이내 · 영상이 있으면 4회)
 
 `https://0and1life.com/?p=POST_ID&preview=true`를 연다.
 
@@ -588,7 +597,7 @@ out.join(' ; ') + ' || TOC ' + document.querySelectorAll('#ez-toc-container, .ez
 - 통과 조건: 생성·공식 이미지가 모두 `srcset Y · cls Y`, 히어로는 `eager`, 본문은 `lazy`, `TOC 1`, `broken 0`, `h1InFig Y`, `mobileMargin ≥ 0`(10 미만이면 320px로 한 번 더 잰다), 인접 이미지·영상 간격 5%pt 이상.
 - 대표이미지 테마 블록(`.featured-image.page-header-image-single`)은 `display:none`이다. 히어로가 두 번 잡혀도 결함이 아니다.
 
-**② 육안 확인 (스크린샷 2장, `scale 0.6`)**: 맨 위(히어로 + 제목)와 새 본문 이미지 위치. 워터마크 흔적·글과 맞지 않는 장면·가짜 화면 글자를 본다. 유튜브는 플레이어 썸네일이 보이면 통과다.
+**② 육안 확인 (스크린샷 2장, `scale 0.6`)**: 맨 위(히어로 + 제목)와 새 본문 이미지 위치. 워터마크 흔적·글과 맞지 않는 장면·가짜 화면 글자를 본다. **(v8.6) 유튜브는 썸네일이 보이는 것만으로 통과시키지 않는다.** 영상을 화면 가운데로 스크롤하고 재생 버튼을 눌러 5초 뒤 스크린샷 1장을 더 찍어, 장면이 바뀌면 통과다. "동영상 플레이어 구성 오류"·"재생할 수 없음"이 보이면 그 figure를 빼고 다시 저장한 뒤 🔴로 보고한다. 재생을 확인하지 않았으면 보고에 '통과'라고 쓰지 않는다.
 
 **③ 뒷정리**: 이 루틴이 연 탭(Flow 그리드·이미지·WP)을 닫고 프리뷰 탭 1개만 남긴다.
 
