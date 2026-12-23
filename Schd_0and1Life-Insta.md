@@ -1,4 +1,4 @@
-# Schd_0and1Life-Insta — 블로그 글 → 인스타 릴스 제작·전달 루틴 (v5.1 · 2026-12-23)
+# Schd_0and1Life-Insta — 블로그 글 → 인스타 릴스 제작·전달 루틴 (v5.2 · 2026-12-23)
 
 내용 기준은 지침 `0and1Life-Insta.md`가 정하고, 이 문서는 순서와 명령만 정한다. 옛 판(v2~v4.9) 규칙은 쓰지 않는다.
 
@@ -24,13 +24,14 @@ PC 셸(`device_bash`)이 없으면 `device_stage_files`로 받아 클라우드�
 
 ## STEP 0. 준비
 
-1. 지침을 끝까지 읽는다: `curl -s "https://raw.githubusercontent.com/leejc0404/blog/main/0and1Life-Insta.md?cb=$(date +%s)"`. 첫 줄이 v5.1 미만이면 PC의 `blog\0and1Life-Insta.md`를 읽고 알림에 `📐 지침 커밋 필요`.
+1. 지침을 끝까지 읽는다: `curl -s "https://raw.githubusercontent.com/leejc0404/blog/main/0and1Life-Insta.md?cb=$(date +%s)"`. 첫 줄이 v5.2 미만이면 PC의 `blog\0and1Life-Insta.md`를 읽고 알림에 `📐 지침 커밋 필요`.
 2. 시작 시각(KST)을 기억한다. PC 셸에서:
 ```bash
-cd "$HOME/mnt/Claude/instagram/relay" && python3 ig.py me && python3 v5/measure.py
+cd "$HOME/mnt/Claude/instagram/relay" && python3 ig.py me && python3 v5/measure.py && python3 v5/series.py
 ```
 - `username`이 `0and1life`가 아니면 전부 중단하고 알린다.
 - `ledger.token_refreshed`가 30일보다 오래됐으면 `python3 ig.py refresh` → 새 토큰을 `pw.txt`에 교체 저장(출력 금지) → `me` 재확인 → 날짜 갱신.
+- `series.py`는 게시된 캡션에서 센 시리즈별 다음 번호와, 가장 최근 편의 `다음 편` 예고를 보여 준다. 번호는 이 값만 쓴다.
 - `measure.py`가 `게시 확인`을 찍은 편은 그 회차 `hub_card.json`의 `ig_url`을 채워 `python3 hub.py add`를 다시 한다.
 
 ## STEP 1. 글 고르기 (지침 2)
@@ -38,7 +39,7 @@ cd "$HOME/mnt/Claude/instagram/relay" && python3 ig.py me && python3 v5/measure.
 ```bash
 curl -s "https://0and1life.com/wp-json/wp/v2/posts?status=publish&per_page=20&orderby=date&order=desc&_fields=id,slug,date,title,categories,link"
 ```
-- `ledger.reels`에 `retry` 글이 있으면 그 글을 먼저 끝낸다. 없으면 최신 글부터 지침 2의 순서로 1편.
+- `ledger.reels`에 `retry` 글이 있으면 그 글을 먼저 끝낸다. 다음은 최근 편이 캡션에 예고한 글, 그다음 최신 글부터 지침 2의 순서로 1편. 예고한 글을 못 만들면 앞 편 캡션에 넣을 새 문구를 알림 `확인할 것`에 적는다.
 - 고른 글의 본문을 `post_text.txt`(태그 제거)로 저장하고, 📌 3줄 요약 · `✅ 그래서 오늘 할 일` · 표와 차트 · 이미지 주소 · 출처를 뽑는다. **본문을 끝까지 읽는다.**
 - `concepts.md` 맨 위에 "이 글을 찾는 사람이 이 영상에서 무엇을 알게 되나" 한 문장을 적는다.
 - 궁금증 뽑기(지침 3-1): WebSearch로 주제어를 2~3번 찾아 사람들이 묻는 질문을 모으고, 질문 10개쯤 → 고른 2~4개와 본문에 있는 답을 `concepts.md`에 적는다.
@@ -68,11 +69,11 @@ curl -s "https://0and1life.com/wp-json/wp/v2/posts?status=publish&per_page=20&or
    - 움직임은 `tl.fromTo`·`tl.to`·`tl.set`만 쓴다. 난수·실시간 시계·콜백 금지. 글꼴은 Pretendard만.
 2. `bash build.sh` → 검사, 렌더, 소리 합치기, 싱크 검사, `stills.jpg`, `blind/`, 커버까지 한 번에 나온다(Bash `timeout` 600000).
    - `errors`가 있으면 고친다. `static-cues`에 나온 시각은 소리만 나고 화면이 안 변한 곳이니 그 시각의 움직임을 키우거나 소리를 뺀다.
-3. `caption.txt`를 쓴다(지침 5).
+3. `caption.txt`를 쓴다(지침 5). 둘째 줄은 `{시리즈 이름} #{series.py가 준 번호}`.
 
 ## STEP 5. 확인 (지침 6)
 
-1. `python3 check_text.py` — 숫자와 캡션 길이. 이어서 숫자끼리 더하고 뺀 값이 맞는지 직접 본다.
+1. `python3 check_text.py` — 숫자, 캡션 길이, 시리즈 줄, 권유 하나, 첫 줄 %·배수. 이어서 숫자끼리 더하고 뺀 값이 맞는지 직접 본다.
 2. `stills.jpg`를 `Read`로 보고 겹침·잘림·빈 카드·주제가 보이는지 확인한다.
 3. 처음 보는 사람 시험(지침 6-7): 서브에이전트에게 `blind/` 폴더만 보게 한다.
 4. 고칠 것이 있으면 STEP 3이나 4로 돌아간다. 통과한 판만 전달한다. 실행이 끊기면 파일을 PC에 저장하고 `ledger.reels.{slug}.status = "retry"`와 마지막 지적을 남긴다.
@@ -92,7 +93,7 @@ curl -s -u "$U:$P" -H "Content-Disposition: attachment; filename=reel-{slug}-cov
 {"slug":"reel-dl-latest","title":"0and1life 릴스 저장 (최신)","items":[{"label":"{글 제목}","note":"{길이}초","video_url":"{영상 주소}","filename":"0and1life-reel-{slug}.mp4","caption_file":"{절대 경로}/caption.txt"}]}
 ```
 4. 프로필 링크 페이지 카드: `hub_card.json`(`slug, title, date, category, thumb`=커버 주소, `ig_url`="", `points`=영상에서 답한 것을 짧게) → `python3 hub.py add {회차 폴더}/hub_card.json` → 8초 뒤 `/ig/`에 `o1-ig-card:{slug}`가 있는지 확인.
-5. `ledger.reels.{slug} = {date, status:"handoff", caption1:"{캡션 첫 줄}", video_media_id, cover_media_id, dur, voice, blind:{점수}}`. `caption1`이 있어야 다음 실행이 게시를 알아본다.
+5. `ledger.reels.{slug} = {date, status:"handoff", caption1:"{캡션 첫 줄}", video_media_id, cover_media_id, dur, voice, blind:{점수}, series:"{이름 #번호}", next:"{예고한 글 slug 또는 빈 값}"}`. `caption1`이 있어야 다음 실행이 게시를 알아본다.
 6. 정리: `python3 cleanup_reel_temp.py --days 3`. 휴지통을 지원하지 않아 보류된 파일은 지우지 않고 건수만 알린다.
 
 ## STEP 7. 알림과 실행 기록 (어떤 경로로 끝나도 한다)
@@ -101,6 +102,7 @@ PushNotification 1회. 아래 줄만 쓴다.
 ```
 📱 인스타 릴스 {날짜} — {글 제목} 준비 완료 · {길이}초
 답한 궁금증: {고른 질문 2~4개를 짧게}
+캡션: {시리즈 이름 #번호} · {저장|공유|팔로우}
 저장: https://0and1life.com/reel-dl-latest/
 지난 편: {slug} 조회 {n} · 스킵 {n}% · 평균 {n}초
 📝 글에 더하면 좋을 내용: {많이 묻는데 본문에 없는 질문 — 있을 때만}
