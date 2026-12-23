@@ -1,5 +1,7 @@
 # 0and1Life 자동 이미지 삽입 태스크 (v8.6 — 실행 본문)
 
+> 📔 **[예비아빠 일기 — 2026-12-23 사용자 지시]** 일기 글은 비공개(`private`)라 STEP 1의 draft·future 조회에 안 잡힌다. STEP 1 직후 `posts?status=private&categories=32&per_page=5&context=edit` 를 한 번 더 조회해 slug 가 `pregnancy-*-weeks-dad-diary` 이고 `[FEATURED_IMAGE_URL]` 이 남은 글을 대상에 넣는다. 이 글은 `blog\0and1Life-Diary.md` 3절(한국적 삽화 1장)을 §2·STEP 2 장수 규칙보다 우선해 적용하고 상태는 그대로 둔다. 대상이 일기뿐이어도 0건으로 끝내지 않는다.
+
 > 📚 **이 파일은 매 실행마다 처음부터 끝까지 읽는 '실행 본문'이다.** 실측 사례, 舊 버전 이력, 드물게 쓰는 절차(설명컷 SVG/HF 제작, 리비전 복구, 헤더 B형 병합, Flow UI 장애 대응)는 `Schd_0and1Life-Image.부록.md`에 있다.
 > 부록은 **통째로 읽지 않는다.** 본문이 `→ 부록 §X`로 가리킬 때만 `grep -n "§X\|^#### X" 부록.md`로 줄 번호를 찾아 `sed -n 'a,bp'`로 그 절만 읽는다.
 > 우선순위는 **본문 > 부록**이다. 부록의 舊 규칙이 본문과 다르면 본문을 따른다.
