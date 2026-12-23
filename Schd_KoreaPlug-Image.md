@@ -1,4 +1,4 @@
-# KoreaPlug 자동 이미지 삽입 태스크 (v8.6)
+# KoreaPlug 자동 이미지 삽입 태스크 (v8.7)
 
 > 이전 규칙의 근거·사고 기록·예시 프롬프트·舊 방식은 **`Schd_KoreaPlug-Image_ref.md`(v7.3 원문)** 에 있다. 매 실행마다 읽지 않는다. 본문에 `→ ref` 표시가 있는 곳만, 막혔을 때 `grep -n` 으로 그 절만 찾아 읽는다.
 
@@ -89,6 +89,11 @@ const seen = {}; window._cand = [...a, ...b.filter(p => p.modified >= since)].fi
  + window._cand.map(p => p.id + ' ' + p.status + ' ' + p.date + ' ' + p.slug.slice(0, 50)).join('\n')
 ```
 
+- **밀린 모션 먼저 확인 (후보가 0건이어도 매번)**: PC 셸 `python3 $HOME/mnt/Claude/blog/tools/wp_send.py queue list 3`. 항목이 있으면 새 글보다 먼저 처리한다.
+  1. 그 글을 `context=edit` 로 읽어 `<video` 가 이미 있거나 글이 없으면 `queue done ID` 로 닫는다.
+  2. `control_tower/tmp/` 에 그 파일이 있으면 다시 만들지 않고 §3-6 업로드부터, 없으면 본문 수치로 새로 만든다(§3-6).
+  3. STEP 6-1·2로 LT를 열고 §7-1을 **그 모션 슬롯 하나만**(`PLAN = [[N, K]]`) 돌린다. 다른 이미지는 건드리지 않는다. 가드·저장·미리보기 검증은 평소와 같다.
+  4. 저장·검증까지 되면 `queue done ID`, 안 되면 `queue try ID`(3회째에 자동으로 멈춘다 → 보고에 적는다).
 - `after` 는 글 날짜 기준이라 **오늘·어제 작성된 draft, 오늘·어제 발행분, 이후로 예약된 future 글**이 모두 잡힌다. 이미 처리된 글은 STEP 2에서 `gen:0` 으로 걸러진다.
 - **후보 0건이면** 그때만 Notion으로 확인한다: `notion-fetch` 결과 파일에서 `.{0,90}Draft 배포 실행: YYYY-MM-DD.{0,90}`(오늘·어제)를 python으로 찾아 그 블록 2,500자만 읽는다. 배포 로그에 신규 draft가 있는데 WP에 없으면 **미배포 → 8-A 보고 후 종료**. 로그도 없으면 「최근 2일 글 없음」으로 종료.
 - 여러 건이면 **오래된 날짜부터** 처리한다(§7.9).
@@ -278,22 +283,18 @@ ffmpeg -y -loglevel error -ss 3 -i koreaplug-motion-SLUG-N.mp4 -frames:v 1 mid.p
 - ⛔ `Read` 로 `mid.png`·`poster.png` 2장을 직접 보고(겹침·잘림·오타·숫자 대조) 통과한 뒤에만 `mkdir -p /mnt/user-data/outputs/kp_motion && cp koreaplug-motion-SLUG-N* /mnt/user-data/outputs/kp_motion/`.
 - 600KB 초과·종료코드 2·시간 초과면 canvas 경로(→ ref §3-6 ③)로 한 번 만든다. 실패하면 슬롯 생략.
 
-**업로드 — 클라우드 REST (v8.2 기본 경로)**
-브라우저 파일 업로드 도구가 없는 세션이 있다(2026-12-08 실측). 모션·포스터는 클라우드에서 바로 올린다.
-1. `device_stage_files` 로 `{CR}\pw.txt` 를 스테이징한다. 값은 출력하지 않는다.
-2. 클라우드 Bash:
+**업로드 — PC 셸 (기본 경로)**
+클라우드에서 바로 올리면 사이트 보안 확인 화면(HTTP 200 + HTML)에 무작위로 막힌다. PC로 옮겨 `blog/tools/wp_send.py` 로 올린다. 이 도구가 응답이 JSON인지 보고 최대 5회까지 다시 보내며, 같은 이름이 이미 있으면 중복으로 올리지 않는다.
+1. 용량을 줄인 뒤(아래 4) 파일 2개를 `/mnt/user-data/outputs/kp_motion/` 에 두고 `device_commit_files` 로 `{CR}\control_tower\tmp\` 에 같은 이름으로 쓴다(방금 만든 파일을 못 찾으면 10초 뒤 1회 더).
+2. PC 셸. **mp4가 성공한 뒤에만 포스터를 올린다**(포스터만 남는 일을 막는다):
 ```bash
-F=/mnt/user-data/uploads/Claude/pw.txt
-U=$(grep '^KOREAPLUG_WP_USER' $F | cut -d'=' -f2- | tr -d ' \r\n'); P=$(grep '^KOREAPLUG_WP_APP_PASSWORD' $F | cut -d'=' -f2- | tr -d '\r\n' | sed 's/^ *//')
-for f in koreaplug-motion-SLUG-N.mp4 koreaplug-motion-SLUG-N-poster.webp; do
-  T=$([[ $f == *.mp4 ]] && echo video/mp4 || echo image/webp)
-  curl -s -u "$U:$P" -X POST https://koreaplug.com/wp-json/wp/v2/media -H "Content-Disposition: attachment; filename=$f" -H "Content-Type: $T" --data-binary @$f | python3 -c "import sys,json;d=json.load(sys.stdin);print(d.get('id'),d.get('source_url'))"
-done
-rm -f $F
+cd $HOME/mnt/Claude; W="python3 blog/tools/wp_send.py"; M=control_tower/tmp/koreaplug-motion-SLUG-N
+$W media koreaplug $M.mp4 --name koreaplug-motion-SLUG-N.mp4 --alt "ALT" && $W media koreaplug $M-poster.webp --name koreaplug-motion-SLUG-N-poster.webp --alt "ALT"; echo "exit=$?"
 ```
-3. 받은 id·URL을 LT 탭의 `window._uploadedIds.push({id, url, alt, tag: 파일명})` 로 넣으면 STEP 7이 그대로 돈다. alt는 같은 방식으로 `/media/{id}` POST.
+3. 출력된 `id`·`source_url` 을 LT 탭의 `window._uploadedIds.push({id, url, alt, tag: 파일명})` 로 넣으면 STEP 7이 그대로 돈다.
 4. 업로드 전 용량 축소: `ffmpeg -i in.mp4 -c:v libx264 -preset veryfast -crf 34 -pix_fmt yuv420p -an -movflags +faststart out.mp4` (7.4초 그래픽 약 45KB, 2026-12-08 실측). 축소 후 마지막 프레임을 Read로 다시 확인한다.
-- 브라우저에 file_upload 도구가 있는 세션에서만 아래 「kp motion picker」 경로를 쓴다.
+5. **`exit` 가 0이 아니면** 순서대로 한다: ① 아래 「kp motion picker」 경로(브라우저에 file_upload 도구가 있을 때) → ② PC 셸이 없는 세션이면 `pw.txt` 를 스테이징하고 저장소를 받은 `hfkit/tools/wp_send.py` 로 클라우드에서 같은 명령(끝나면 스테이징한 `pw.txt` 를 지운다) → ③ 그래도 안 되면 나머지 이미지로 저장하고 다음 회차로 넘긴다:
+   `$W queue add 3 motion POST_ID --note "슬롯 N, 앞에 넣을 h2 번호 K, 파일 koreaplug-motion-SLUG-N, alt …"` · 실행 기록은 `부분`.
 
 **업로드(대체 경로)** — 리스너 탭에서 전용 입력 생성 → `find "kp motion picker"` → `file_upload` → REST:
 ```javascript
@@ -506,7 +507,7 @@ const SLOT = n => { const cap = (window._caps || {})[n] ? '\n  <figcaption style
   const mp4 = by(n, '\\.mp4$'); if (mp4) { const p = by(n, '-poster\\.webp$');
     return '\n<figure class="kp-motion" style="margin:20px 0">\n  <video src="' + mp4.url + '"' + (p ? ' poster="' + p.url + '"' : '') + ' width="1226" height="768" autoplay muted loop playsinline preload="metadata" aria-label="' + mp4.alt + '" style="width:100%;height:auto;display:block;border-radius:8px;"></video>' + cap + '\n</figure>\n'; }
   const u = by(n, '\\.webp$'); return u ? '\n<figure' + (/koreaplug-photo-/.test(u.tag) ? ' class="kp-photo"' : /koreaplug-official-/.test(u.tag) ? ' class="kp-official"' : '') + ' style="margin:20px 0">\n  ' + IMG(u) + cap + '\n</figure>\n' : ''; };
-const h2 = [...c0.matchAll(/<h2[^>]*>/g)].map(x => x.index), pts = PLAN.map(([, k]) => { const q = c0.lastIndexOf('<!-- SECTION', h2[k]); return q > 0 && h2[k] - q < 400 ? q : h2[k]; });   // v8.5: 「N / 6」 배지 앞(SECTION 주석)에 넣는다
+const h2 = [...c0.matchAll(/<h2[^>]*>/g)].map(x => x.index), pts = PLAN.map(([, k]) => { const b = Math.max(0, h2[k] - 400, k ? h2[k - 1] : 0), q = [...c0.slice(b, h2[k]).matchAll(/<!--[^>]*SECTION/g)].pop(); return q ? b + q.index : h2[k]; });   // 「N / 6」 배지 앞(SECTION 주석)에 넣는다. `<!-- ④ SECTION 1 -->` 처럼 번호가 붙은 주석도 잡는다
 let c = c0; for (let i = PLAN.length - 1; i >= 0; i--) c = c.slice(0, pts[i]) + SLOT(PLAN[i][0]) + c.slice(pts[i]);
 const hero = window._uploadedIds.find(u => /-hero\.webp$/.test(u.tag)), body = window._uploadedIds.filter(u => /-\d\.webp$/.test(u.tag) && !/poster/.test(u.tag));
 let n = 0; c = c.replace(/<img[^>]*>/g, t => { if (!/unsplash\.com|pexels\.com|pixabay\.com|FEATURED_IMAGE/.test(t)) return t; n++;
@@ -599,6 +600,7 @@ const v = document.querySelector('article video'); if (!v) 'no video'; else { v.
 - 슬롯 표: 슬롯 · 유형(A/B/C) · media ID · 위치 % · 훅 문장 · 출처(실사진: 저작자·라이선스·페이지 / 모션: 템플릿·용량·검수 / Flow: 채택 번호·결함 7항목 결과)
 - STEP 2 분류, 가드 결과 요약, 대표이미지 결과, 스톡 교체 수
 - Flow 모델·크레딧 표시(폴백 여부) · Openverse 시도 결과(시도했을 때)
+- 다음 회차로 넘긴 모션 · 이번에 이어서 끝낸 모션(대기열 ID)
 - 「삭제 대기」 미디어, 사용자 판단이 필요한 이미지
 - 루틴 결함을 발견했으면 **고칠 조항과 교체용 전문**
 

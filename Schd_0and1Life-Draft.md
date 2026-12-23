@@ -93,7 +93,7 @@ STEP 2 — Notion 후보 글 수집 → CANDIDATE_POSTS
 두 페이지에서 "Draft일" 컬럼이 비어 있는(— 또는 빈 칸) 행 수집:
 EFFICIENCY: notion-fetch → https://app.notion.com/p/37cbfe4a2ae1819f8664ff3d38fffe56
 나의이야기: notion-fetch → https://app.notion.com/p/37cbfe4a2ae181b9a9ced0b937edd344
-각 행에서: #번호, 제목, 서브카테고리, SOURCE_PAGE. 둘 다 비어 있으면 STEP 7로 건너뜀.
+각 행에서: #번호, 제목, 서브카테고리, SOURCE_PAGE. 둘 다 비어 있으면 STEP 6-R(밀린 내부 링크)로 건너뜀.
 [2-guard] (2026-12-13 추가) **최근 3일 안에 작성된 행은 Draft일이 채워져 있어도 WP 에 그 글 slug(서브페이지 섹션 1 `Slug`)가 있는지 `GET /wp-json/wp/v2/posts?slug={slug}&status=any` 로 확인한다.** 없으면 후보에 넣고 Draft일 칸은 성공 시 [6l]에서 다시 TODAY 로 고친다. 근거: 12/13 #185 행의 Draft일이 작성일로 미리 채워져(Writer STEP 7 은 공란이 규칙) 이 루틴이 '후보 0건'으로 건너뛰었고 WP 배포가 하루 밀렸다.
 [2-old] 오래된 초안 거르기 (2026-10-19 추가 — 독자 신뢰·사실 최신성)
   근거: 10월 발행 글 상단에 "2026년 8월 24일 작성"(노트북 가격 인상, 10/19 발행)·"8월 26일"(이직 연봉, 10/16 발행)이 찍혔다 — 두 달 묵은 초안이 숫자 재확인 없이 그대로 올라왔다.
@@ -115,7 +115,12 @@ STEP 3 — WordPress 인증 및 카테고리 ID
   U=$(grep '^ONEANDZERO_WP_USER' pw.txt | cut -d'=' -f2- | tr -d ' \r\n')
   P=$(grep '^ONEANDZERO_WP_APP_PASSWORD' pw.txt | cut -d'=' -f2- | tr -d '\r\n' | sed 's/^ *//')
   curl -s -u "$U:$P" "https://0and1life.com/wp-json/wp/v2/users/me?context=edit"
-200이면 이후 모든 REST 호출을 이 방식으로 수행한다.
+200이고 응답이 JSON이면 이후 모든 REST 호출을 이 방식으로 수행한다.
+🔁 **사이트 보안 확인 화면 대응**: 이 사이트는 가끔 `One moment, please...` HTML을 **HTTP 200으로** 돌려준다. 상태 코드로 성공을 판정하지 않는다. 읽기·쓰기 모두 아래 도구로 보낸다. JSON이 올 때까지 최대 5회 다시 보내고, 끝내 안 되면 종료코드 3을 준다.
+  `W="python3 $HOME/mnt/Claude/blog/tools/wp_send.py"` (셸 호출마다 다시 정의한다)
+  읽기: `$W send 0and1life GET "posts/{id}?context=edit" --out p.json` · 쓰기: `$W send 0and1life POST posts/{id} --json payload.json`(새 글은 `posts`) · 이미지: `$W media 0and1life {파일} --name {영문이름} --alt "{alt}"`
+  종료코드 2 = WP가 거절(내용 확인) · 3 = 보안 화면·연결 실패 → [3-2] 브라우저 경로로 1회 · 4 = 시간 초과라 처리 여부를 모름 → **다시 보내기 전에** slug·본문을 조회해 확인한다(중복 글 방지).
+  PC 셸을 우선한다. 클라우드에서 보내면 이 화면이 더 잘 뜬다. 브리지 모드면 `{CR}\blog\tools\wp_send.py` 와 `pw.txt` 를 스테이징해 같은 명령을 쓴다.
 ⚠️ 비밀번호 값을 응답·로그·Notion에 절대 출력하지 않는다. bash 변수로만 다룬다.
 ※ 샌드박스 네트워크는 0and1life.com 만 열려 있다. unsplash·pexels·github raw는 curl 불가 — 브라우저 또는 web_fetch 경로를 쓴다.
 ⚠️ 파일 생성 후 곧바로 curl 업로드할 때는 `[ -f "$f" ] || continue` 로 존재를 확인한다 (빈 페이로드 덮어쓰기 방지).
@@ -420,7 +425,8 @@ REST로 본문을 쓰기 전에 `GET /wp-json/wp/v2/posts/{id}?context=edit&_fie
 1) GET /wp-json/wp/v2/posts?slug={기존슬러그}&_fields=id
 2) GET /wp-json/wp/v2/posts/{id}?context=edit → content.raw
 3) "함께 읽으면 좋은 글" <ul>에 `<li><a href="/{신규슬러그}/">{신규 제목}</a></li>` 추가 (섹션이 없으면 `<p><strong>함께 읽으면 좋은 글</strong></p>\n<ul>...</ul>` 신설). **(2026-11-27) 위치는 `✅ 그래서 오늘 할 일` 박스 뒤 · FAQ 앞, 항목 3개까지.** 3줄 요약·본문 섹션 사이·마무리 박스(`trust-note`) 안에는 넣지 않는다 — 결론과 궁금증 흐름을 끊는다.
-4) 저장 전 여닫이 짝 검증 → POST. 실패 시 오류 로그만 남기고 발행은 유지.
+4) 저장 전 여닫이 짝 검증 → [3-1] 도구로 POST → 다시 읽어 링크가 들어갔는지 확인. 종료코드 3이면 [3-2] 브라우저 경로로 1회.
+   그래도 안 되면 다음 회차로 넘긴다: `$W queue add 2 inbound {대상 글 ID} --note "/{신규슬러그}/ | {신규 제목}"`. 신규 글 업로드 결과는 그대로 둔다.
    ⚠️ 짝 검증은 정규식 `<ul[\s>]` 로 센다 (`<ul style="...">` 때문에 단순 문자열 비교는 오탐)
    ⚠️ 전송 직전 `[ -f "$f" ]` 로 페이로드 파일 존재 확인
    ⚠️ 대상 글의 에디터 탭이 열려 있으면 [6m-0]을 먼저 거친다
@@ -447,6 +453,12 @@ Track 행이 "S"로 시작하는 글은 정보만 정리해 알린다:
 ⚠️ [0-6] 조회에 실패했으면 판정을 생략하고 `⚠️ 카테고리 균형 판정 불가 — Writer 지침 접근 실패` 만 기재한다. **낡은 사본·기억으로 대신 판정하지 않는다.**
 ⚠️ 발행량 가드(F등급)도 Writer 소관이다. [0-6]에서 읽은 '발행량 가드' 문단 기준으로 해당되면 STEP 7에 `⚠️ F등급 {n}% — 정리 우선 구간` 을 덧붙인다.
 
+STEP 6-R — 밀린 내부 링크 이어서 넣기 (신규 글이 없어도 매번)
+1) `$W queue list 2` — 비어 있으면 STEP 7로.
+2) 항목마다 대상 글(`post_id`)의 **현재 본문**을 다시 읽는다. `note` 의 슬러그 링크가 이미 있으면 `$W queue done {id}` 로 닫는다. 신규 글이 `trash` 이거나 없어도 닫는다.
+3) 없으면 [6m] 3)~4)의 위치·개수·짝 검증 규칙 그대로 넣는다. "함께 읽으면 좋은 글"이 이미 3개면 넣지 않고 닫는다.
+4) 들어간 것을 확인하면 `queue done {id}`, 안 되면 `queue try {id}`(3회째에 자동으로 멈춘다). 결과는 STEP 7에 `🔁 밀린 링크 {완료}/{전체}` 한 줄.
+
 STEP 7 — 완료 알림 (이전 단계의 성공 여부와 무관하게 반드시 실행)
 
 신규 있음: "0and1Life 발행완료 ✅ draft {N}개 | 관문반려 {R}건 | 인바운드링크 {L}건 | SEO {점수}점 | FAQ스키마 {F}건 | 오류 {E}개 ({TODAY_KST})"
@@ -461,7 +473,7 @@ STEP 7 — 완료 알림 (이전 단계의 성공 여부와 무관하게 반드�
 - 조치 불가 항목만 남아 보정을 생략 → "SEO {n}점 — 실패 {항목들} 전부 조치 불가(구조적/PRO), 보정 생략"
 
 🚨 오류 처리
-WordPress API 실패 | 로그 기록 후 다음 포스트 진행
+WordPress API 실패 | [3-1] 도구의 종료코드대로 처리(3 → [3-2] 1회, 4 → 조회 후 판단) → 그래도 실패면 로그 기록 후 다음 포스트 진행
 Notion 페이지 없음 | 로그 기록 후 다음 포스트 진행
 pw.txt 접근 실패 | [3-0] 1) bash 탐색부터 재확인 → 실패 시에만 request_cowork_directory 1회 → 그래도 실패면 [3-2] nonce 폴백. 셋 다 불가하면 [3-3]대로 로그 후 STEP 7
 승인 창 무응답(AbortError) | 같은 호출을 반복하지 않는다. 즉시 다음 폴백으로 이동하고 "무인 시간대 승인 대기 실패"로 기록
