@@ -35,7 +35,7 @@
 | 작업 폴더 | `{CR}\0and1life-revenue\` (PC 셸 `$HOME/mnt/Claude/0and1life-revenue`) | blog 저장소 밖 — 커밋되지 않는다. ⛔ `revenue\`·`koreaplug-revenue\`(KoreaPlug 수익 루틴 폴더)는 쓰지 않는다 — 2026-10-10 두 루틴이 같은 폴더를 써서 상태 파일이 덮인 사고 |
 | 글별 상태 | `0and1life-revenue\state.json` | `{"posts": {slug: {...}}, "radar": {키워드: {...}}, "weekly_last": "YYYY-MM-DD", "backup_pending": [파일명], "backup_cleanup_last": "YYYY-MM-DD"}` — **같은 글에 두 번 넣지 않는 유일한 근거** |
 | 기록 | `0and1life-revenue\log.md`(사람이 읽는 기록, 맨 위에 추가) · `0and1life-revenue\backups\{slug}-{날짜}.json`(반영 전 원본) · `0and1life-revenue\weekly\{날짜}.md` · `0and1life-revenue\inbox\`(사용자가 넣는 쇼핑커넥트 실적 파일) | |
-| 유입 데이터 | `naver-ctr\ctr_engine.py ingest` → `naver-ctr\snapshots\{날짜}.json` | 서치어드바이저 TOP30 CSV(확장 `naver-advisor-export`가 06:00 수집). CTR 판정·plan 기능은 쓰지 않는다 |
+| 유입 데이터 | `naver-ctr\ctr_engine.py ingest` → `naver-ctr\snapshots\{날짜}.json` | 서치어드바이저 TOP30 CSV(확장 `naver-advisor-export`가 PC 사용 시작 때 수집). CTR 판정·plan 기능은 쓰지 않는다 |
 | 수요 조회 | `naver-ctr\naver_volume.py`(월간 검색수·연관어) · `naver-ctr\naver_trend.py`(검색어트렌드) | 사이트 릴레이 경유 |
 | 상위 글 조사 | 사이트 릴레이 `o1/v1/naver-check`(스니펫 1692) | `q`·`type=webkr|blog`·`display` |
 | **쇼핑커넥트 수집·링크 발급** | AIPick 확장 큐 `{CR}\naver_blog\tasks\pending\` | 확장이 1분마다 읽어 실행하고 결과를 `naver_blog\inbox\{inbox}\connect.json`·`links.json` 에 쓴 뒤 작업 파일을 `tasks\done\` 으로 옮긴다(AIPick 루틴과 같은 큐 — 한 번에 하나씩 순서대로 처리) |
@@ -114,17 +114,16 @@ curl -s -o /dev/null -w "WP %{http_code}\n" --max-time 20 -u "$U:$P" "https://0a
 [3-1a] CSV 미수집 진단 (2026-12-20 추가 — 12-09~12-20 연속 실패 대응) — `ingest` 결과가 비었고 최신 스냅샷이 **2일 이상** 묵었으면 실패 원인을 읽어 알림에 그대로 적는다. 루틴이 서치어드바이저를 직접 열지는 않는다(브라우저에서 막혀 있다).
 ```bash
 B="$HOME/mnt/Claude"; L="$B/naver_blog/upload_logs"
-python3 -c "import json;print(json.load(open('$B/naver-advisor-export/manifest.json'))['version'])"   # 1.4.0 이상이어야 한다
+python3 -c "import json;print(json.load(open('$B/naver-advisor-export/manifest.json'))['version'])"   # 1.5.0 이상이어야 한다
 for f in $(ls -t "$L" | head -2); do grep '\[advisor\]' "$L/$f" | tail -6 | cut -c1-260; done
 ```
-- 폴더 버전이 1.4.0 미만이면 → `⚠️ 확장 폴더가 옛 판 — v1.4.0 파일 확인 필요`.
-- 폴더는 1.4.0인데 최근 `[advisor]` 줄에 `단계 ` 로 시작하는 줄이 없고 옛 형식(`리포트 표를 찾지 못했습니다. [진단]`)만 있으면 → 크롬이 아직 옛 판을 돌리는 중 → `🙋 서치어드바이저 확장을 새로고침해 주세요(chrome://extensions → '네이버 서치어드바이저 TOP30 CSV 내보내기' ↻)`.
-- 로그 판독(v1.4.0은 단계마다 `단계 A 백그라운드 탭`·`B 콘솔 경유`·`C 새 창`·`D 새 창·콘솔 경유` 한 줄을 남긴다):
+- `[advisor]` 줄은 `v버전` 으로 시작한다. 줄에 `v` 표시가 없거나 폴더 버전보다 낮으면 → `🙋 서치어드바이저 확장을 새로고침해 주세요(chrome://extensions → '네이버 서치어드바이저 TOP30 CSV 내보내기' ↻)`. v1.5.0부터는 폴더가 바뀌면 스스로 새로고침한다.
+- **새벽의 실패는 정상으로 본다**: PC를 쓰지 않아 화면이 꺼져 있으면 크롬이 리포트를 그리지 않는다. 확장은 `자리 비움`으로 2번만 시도하고, 사용자가 PC를 쓰기 시작하면 바로 `PC 사용 시작`으로 수집한다. `자리 비움` 실패만 있고 오늘 `사용 중` 시도가 아직 없으면 알리지 않는다.
+- 로그 판독(`사용 중` 시도 기준):
   - `로그인이 풀려 있습니다` 또는 주소가 `nid.naver.com` → `🙋 크롬에서 서치어드바이저에 다시 로그인해 주세요`
-  - `4단계 모두 리포트 표를 찾지 못했습니다` + `보정=X` → `🙋 확장 새로고침 필요(보정 스크립트가 안 들어감)`
-  - `4단계 모두` + `보정=O` → `⚠️ 서치어드바이저 화면 구조 변경 의심 — 진단 줄 첨부` (진단 줄 60자를 그대로 붙인다)
-  - `[advisor]` 줄이 하루 종일 없음 → `🙋 새벽에 크롬·큐 서버가 켜져 있었는지 확인`(로그는 큐 서버가 쓰므로 서버가 꺼져 있으면 남지 않는다)
-  - `성공(… · C 새 창)` 처럼 C·D 단계에서만 성공하는 날이 이어지면 → 알림에 `ℹ️ 백그라운드 수집 실패 — 새 창 단계로 수집 중` 한 줄(동작은 정상)
+  - `4단계 모두 리포트 표를 찾지 못했습니다` + `실제숨김=X` → `⚠️ 서치어드바이저 화면 구조 변경 의심 — 진단 줄 첨부`(진단 줄 60자)
+  - `읽는 중 끊김` 뒤 `성공` → 정상(같은 탭에서 다시 읽은 것)
+  - `[advisor]` 줄이 하루 종일 없음 → `🙋 크롬·큐 서버가 켜져 있었는지 확인`(로그는 큐 서버가 쓰므로 서버가 꺼져 있으면 남지 않는다)
 - 이 진단은 STEP 10 `⚠️ 조치 필요` 줄에 `CSV 미수집 {n}일 — {판독 한 줄}` 로 적는다. 이 루틴은 확장 파일을 고치지 않는다.
 
 [3-2] 글 목록 `WP_CORPUS` — `GET /wp-json/wp/v2/posts?status=publish,future,draft&per_page=100&page={n}&_fields=id,slug,status,date,modified,title,categories` 를 `x-wp-totalpages` 까지. 세션당 1회.
@@ -294,7 +293,7 @@ PushNotification 1회. `<routine_summary>` 의 **첫 문장**(휴대폰 배너)�
 | 작성 지침 `0and1Life-Writer.md` **0-10·2-10** | ⬜ blog 폴더에 저장됨 · 커밋 필요 | 루틴은 PC 폴더 판을 읽으므로 커밋 전에도 동작한다 |
 | 브랜드커넥트 가입·로그인(확장이 쓰는 크롬 프로필) | ✅ 사용자 확인(10/10) | 로그인이 풀리면 확장 작업이 `err` 로 돌아온다 |
 | AIPick 확장·큐 서버(`naver_blog\uploader\server.py`) | ✅ 10/8 `connect_search`·`connect_links` 실측 동작 | 새벽에 PC·크롬·서버가 켜져 있어야 한다 |
-| 서치어드바이저 CSV 확장(`naver-advisor-export`) **v1.4.0** · 04:30 이후 30분마다 | ⬜ 2026-12-20 폴더 교체 — **크롬에서 확장 새로고침 필요** | 유입 순위 근거. v1.4.0: 백그라운드 탭에서도 표가 그려지게 하는 보정 스크립트(`visible-shim.js`) · 표가 없으면 콘솔 첫 화면 경유 → 보이는 새 창 순서로 재시도 · 동시 실행 차단. 이전 판 백업 `{CR}\naver-advisor-export_backup_v1.3.2\` |
+| 서치어드바이저 CSV 확장(`naver-advisor-export`) **v1.5.0** · 04:30 이후 PC를 쓰기 시작할 때 또는 30분마다 | ⬜ 크롬에서 확장 새로고침 1회 필요(다음 판부터는 스스로) | 유입 순위 근거. 화면이 꺼진 새벽에는 2번만 시도 · 사용 시작 때 수집 · 읽는 중 끊기면 같은 탭에서 3번까지 다시 읽기 |
 | Cowork 예약 `6. 0and1life 수익 루틴` 06:30 KST · 폴더 `{CR}`·`다운로드\네이버_수집` | ✅ 2026-10-10 교체(이전 이름 `6. 0and1life 네이버 CTR 개선` 06:00) | 다음 개정 때 이 파일 전문으로 다시 교체 |
 | (구) `Schd_0and1Life-NaverCTR.md` · `naver-ctr\` 엔진 | md는 2026-10-18 삭제 · 엔진 폴더는 유지 | `ctr_engine.py ingest`·`naver_volume.py`·`naver_trend.py` 만 계속 쓴다 |
 
