@@ -363,7 +363,7 @@ HTML_CONTENT 에 아래 문자열이 있으면 업로드하지 않는다:
 
 **7) FAQPage 스키마 생성 (자동 추가 — 2026-11-29 신설)**
 
-지침서 Writer `2-3`의 FAQ 마크업(`<p><strong>Q. 질문</strong><br>답</p>`)이 **2쌍 이상**이면 FAQPage JSON-LD를 HTML_CONTENT **맨 끝**에 붙인다. 근거: 지침서는 "Draft가 FAQ를 인식해 스키마를 만든다"고 적었지만 이 단계가 없어, 2026-11-29 기준 표준 FAQ가 있는 공개 글 56편 중 스키마가 있는 글은 손으로 넣은 4편뿐이었다. 그 4편 중 1편(seoul-bus-strike)은 본문 FAQ가 7개로 늘었는데 스키마는 5개로 남아 있었다 — 손으로 넣으면 본문과 어긋난다. 그래서 업로드할 때마다 본문에서 새로 만든다.
+지침서 Writer `2-3`의 FAQ 마크업(`<strong>Q. 질문</strong>` 다음에 답. `strong`에 style이 붙어도, 질문과 답 사이가 `<br>`이든 줄바꿈이든 인식한다 — 2026-12-26 개정)이 **2쌍 이상**이면 FAQPage JSON-LD를 HTML_CONTENT **맨 끝**에 붙인다. 근거: 지침서는 "Draft가 FAQ를 인식해 스키마를 만든다"고 적었지만 이 단계가 없어, 2026-11-29 기준 표준 FAQ가 있는 공개 글 56편 중 스키마가 있는 글은 손으로 넣은 4편뿐이었다. 그 4편 중 1편(seoul-bus-strike)은 본문 FAQ가 7개로 늘었는데 스키마는 5개로 남아 있었다 — 손으로 넣으면 본문과 어긋난다. 그래서 업로드할 때마다 본문에서 새로 만든다.
 
 ```bash
 # HTML_CONTENT 를 html.txt 로 저장한 뒤 (Basic Auth 경로와 같은 작업 폴더)
@@ -372,7 +372,7 @@ import html, json, re, sys
 h = open(sys.argv[1], encoding="utf-8").read()
 if "FAQPage" in h:
     print("FAQ스키마 skip-exists"); sys.exit(0)            # 이미 있으면 두 번 넣지 않는다
-pairs = re.findall(r'<p[^>]*>\s*<strong>\s*Q\.\s*(.+?)</strong>\s*<br\s*/?>(.*?)</p>', h, re.S)
+pairs = re.findall(r'<strong[^>]*>\s*Q\.\s*(.+?)</strong>\s*(?:</p>\s*<p[^>]*>|<br\s*/?>)?(.*?)(?=</p>|\n\s*\n|<h[1-6]|<div|<strong[^>]*>\s*Q\.|\Z)', h, re.S)
 clean = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", s))).strip()
 qa = [(clean(q), clean(a)) for q, a in pairs if clean(q) and clean(a)]
 if len(qa) < 2:
@@ -385,8 +385,9 @@ print(f"FAQ스키마 added-{len(qa)}")
 PY
 ```
 
-- 질문은 `Q.` 뒤 글자, 답은 `<br>` 뒤 **전문**(태그만 제거 — 0and1Life Draft 4e 2026-11-27 개정과 같은 기준). 문장을 다듬거나 줄이지 않는다.
+- 질문은 `Q.` 뒤 글자, 답은 질문 `</strong>` 뒤부터 그 문단 끝까지 **전문**(태그만 제거 — 0and1Life Draft 4e 2026-11-27 개정과 같은 기준). 문장을 다듬거나 줄이지 않는다.
 - 결과(`added-N` · `skip-exists` · `skip-Npair`)를 오류 로그와 STEP 7 보고에 `FAQ스키마 {결과}` 로 남긴다. `skip-1pair`·`skip-0pair` 인데 본문에 FAQ H2가 있으면 마크업이 지침과 다른 것이므로 사유 코드 `구조-FAQ마크업` 으로 **기록만** 한다(업로드는 계속).
+- **참고 수준 항목이다(2026-12-26)**: 구글은 2026-05-07부터 FAQ를 검색 결과에 따로 보여 주지 않는다. 스키마가 없다는 이유만으로 회차를 '미흡'으로 판정하거나 업로드를 멈추지 않는다.
 - 이 스크립트는 본문 문장을 바꾸지 않고 끝에 `<script>` 한 줄만 더한다. 헤더·WPCode·광고 영역은 건드리지 않는다(STEP -1 무관).
 
 ### [5-1] 업로드

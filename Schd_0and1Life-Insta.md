@@ -66,6 +66,7 @@ curl -s "https://0and1life.com/wp-json/wp/v2/posts?status=publish&per_page=20&or
 
 1. `example_build_hf_vars.py`와 `example_om_index.html`을 코드 구조(값 읽기, 등장·퇴장 함수, 자막)만 가져온다. 장면 구성과 그림은 이 글의 대본에 맞춰 새로 만든다. 지키는 것은 처음의 주제 이미지와 마지막의 블로그 화면뿐이다. 견본의 번호 카드 세 장을 그대로 다시 쓰지 않는다.
    - 사건 시각은 `ev`, 화면 글자는 `txt`, 이미지는 `photo`(키 이름은 `…Img`)에 두고 HTML은 그 값만 읽는다. 효과음 시각도 `ev`에서만 가져온다.
+   - **움직임은 `blog\Motion-Guide.md`(PC)를 읽고 고른다** — 장면마다 `느끼게 할 것 → 움직임 → 정점 시각(그 낱말)`을 `concepts.md`에 한 줄씩 적고 짓는다. 코드는 그 문서 4장의 8번 표.
    - 움직임은 `tl.fromTo`·`tl.to`·`tl.set`만 쓴다. 난수·실시간 시계·콜백 금지. 글꼴은 Pretendard만.
 2. `bash build.sh` → 검사, 렌더, 소리 합치기, 싱크 검사, `stills.jpg`, `blind/`, 커버까지 한 번에 나온다(Bash `timeout` 600000).
    - `errors`가 있으면 고친다. `static-cues`에 나온 시각은 소리만 나고 화면이 안 변한 곳이니 그 시각의 움직임을 키우거나 소리를 뺀다.
@@ -74,7 +75,7 @@ curl -s "https://0and1life.com/wp-json/wp/v2/posts?status=publish&per_page=20&or
 ## STEP 5. 확인 (지침 6)
 
 1. `python3 check_text.py` — 숫자, 캡션 길이, 시리즈 줄, 권유 하나, 첫 줄 %·배수. 이어서 숫자끼리 더하고 뺀 값이 맞는지 직접 본다.
-2. `stills.jpg`를 `Read`로 보고 겹침·잘림·빈 카드·주제가 보이는지 확인한다.
+2. `stills.jpg`를 `Read`로 보고 겹침·잘림·빈 카드·주제가 보이는지 확인한다. 움직임은 `Motion-Guide.md` 5장대로 본다.
 3. 처음 보는 사람 시험(지침 6-7): 서브에이전트에게 `blind/` 폴더만 보게 한다.
 4. 고칠 것이 있으면 STEP 3이나 4로 돌아간다. 통과한 판만 전달한다. 실행이 끊기면 파일을 PC에 저장하고 `ledger.reels.{slug}.status = "retry"`와 마지막 지적을 남긴다.
 

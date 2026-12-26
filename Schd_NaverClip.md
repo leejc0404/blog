@@ -94,6 +94,7 @@
 2. PC 셸: `mkdir -p "$HOME/mnt/Claude/naver_clip/refs"`, `ledger.json` 이 없으면 `{"clips":{}}` 로 만든다.
 3. 클라우드: `mkdir -p ~/clip_work/{slug}/img` · `pip install -q edge-tts scipy "rembg[cpu]" --break-system-packages` · `pip install -q --no-deps tinysoundfont --break-system-packages` · BGM 음원 `cd /tmp && mkdir -p gu && cd gu && npm pack generaluser@1.47.1 && tar xzf generaluser-1.47.1.tgz`(이미 있으면 건너뜀). 16번 글꼴: `cd /tmp && mkdir -p pt && cd pt && npm pack pretendard@1.3.9 && tar xzf pretendard-1.3.9.tgz`(`render.py` 의 `F` 경로) · 16번은 tinysoundfont·BGM 음원이 필요 없다.
 4. (15번) 키트 가져오기: `{CR}\naver_clip\_tools\mong_v1\` 의 파일(`mong.js`·`kit.js`·`index.html`·`story.js`·`narr.py`·`music.py`·`rend.py`·`fx.json`·`jua.woff2`·`Pretendard-Bold.otf`)을 스테이징해 `~/clip_work/{slug}/` 로 복사한다. 키트 원본 폴더는 고치지 않는다.
+   - (15·16번) 움직임 지침 `{CR}\blog\Motion-Guide.md` 를 읽고, 도구를 같은 작업 폴더에 둔다: 15번 `{CR}\blog\tools\motion\motion.js`(키트 `index.html` 이 불러온다) · 16번 `{CR}\blog\tools\motion\motion.py`(쓸 때만 `import motion as M`). 이 파일을 못 가져오면 키트에 있는 움직임(`eo`·`bk`·`hop`)만으로 만든다.
 5. (15번) 겹치지 않게: `ledger.json` 에서 `aipick` 의 최근 5편의 `title`·`bg`·`mood`·`seed` 를 본다(STEP S 7번).
 
 ## STEP 1-K. 소재 고르기 — kids(16번) 전용 (v2.7-K: RSS 로 어제 공개된 글 · 이미 있으면 쉼 · v2.12 마트 비교 글 제외)
@@ -164,13 +165,14 @@ window.STORY={ end:{head:'이야기 속 그 {상품군}',name:'{short}',price:'{
 | `pop(글자,x,y,크기,색,시각)` · `tag(글자,x,y,크기,바탕,글자색,pr(t,시각,.3))` · `bubble(글자,x,y,크기,pr(…),꼬리x)` | 큰 감탄·숫자 · 알약 딱지 · 말풍선 |
 | `rings`·`sparks`·`hearts`·`zzz`·`quilt`·`stool`·`table`·`sofa(g)`·`plant(g,…)` | 소리 고리 · 반짝 · 하트 · 잠 · 이불(침실) · 걸상 · 탁자 · 가구 |
 
+- **움직임은 `Motion-Guide.md` 1장에서 고른다** — `story.js` 안에서 `MO.…` 로 쓴다(예: 상품 등장 `prod('main',x,1196,520,{k:MO.go(u,.1,.5,'spring')})` · 딱지 여러 개 `MO.stag(t,mid(2),i)` · 착지 `MO.squash`). 장면마다 주인공 움직임 하나, 정점은 `at(i)`·`mid(i)` 시각에. 캐릭터의 생김새·색은 그대로 두고 상품 사진은 찌그러뜨리지 않는다. 고른 것을 `concepts.md` 에 장면당 한 줄.
 - 장면마다 **몸짓이 하나는 바뀐다**(문장 둘째 줄 시각에 표정 변화 + 폴짝/귀 쫑긋/고개). 가만히 서 있는 장면을 두지 않는다.
 - 상품은 **이야기의 비밀이 풀리는 장면부터** 크게 보이고, 그 뒤 장면의 절반 이상에 나온다. 문장이 말하는 변화(열림·크기·들어감)를 상품 사진이 직접 보여 준다.
 - 말풍선·딱지는 한 장면에 2개까지. 조건이 붙는 사실은 작은 딱지로 함께 쓴다(견본: `10~13kg 쓰던 후기 기준 · 집마다 재 보세요`).
 
 ### 6. 점검표 (`snap.jpg`·`sheet.jpg`)
 - [ ] 얼굴·귀·상품이 화면 밖으로 잘리지 않음 · 캐릭터가 상품을 가리지 않음 · 글자끼리, 글자와 얼굴이 겹치지 않음
-- [ ] 말과 그림이 맞음(그 문장에 그 표정·그 상품 모습) · 둘째 줄 시각에 사건
+- [ ] 말과 그림이 맞음(그 문장에 그 표정·그 상품 모습) · 둘째 줄 시각에 사건 · 한 장면에 크게 움직이는 것은 하나
 - [ ] 첫 장면에 두 줄 제목 · 상시 표기 · 자막 오타 없음
 - [ ] 끝 화면 이름·가격·별점·리뷰 수·기준일이 이 회차 값(견본의 세탁기 값이 남아 있지 않음)
 - [ ] 영상 어디에도 `광고` 글자가 없음 · 설명 마지막 줄에는 고지가 있음
@@ -198,7 +200,7 @@ window.STORY={ end:{head:'이야기 속 그 {상품군}',name:'{short}',price:'{
    - 화면 위에 처음부터 끝까지 `구매 후기를 바탕으로 꾸민 이야기`. 끝 가격 장면에 `광고` 2초.
 3. **사진**: ①~⑤ = Google Flow(`flow.google.com` 새 프로젝트 · 이미지 · 9:16 · x2 · '0 크레딧' 확인) 실사 컷 4장 안팎 — 30·40대 부모와 4~10세 아이(실존 인물·연예인 금지) · **아이들 얼굴과 상반신이 프레임 안에 보이게** · 상품과 같은 종류의 일반 물건은 브랜드·로고 없이. ⑥~⑩ = 판매처 실물 사진(S-3 0번 상세 이미지 포함). 가져오기(12/19 실측): 썸네일 주소 끝 `=s512-rw` → `=s1920` 로 탭을 열고 `img` 를 683×1215 로 맞춰 `computer zoom`(region `[0,0,418,744]` · `save_to_disk`) → 682×1215 PNG. 손가락·얼굴·글자 깨짐을 `Read` 로 확인하고 이상하면 다른 장.
    - (v2.17) 인물 = 음성과 같은 성별의 부모 1명(여성 음성 → 엄마) + 아이, 모두 밝은 미소 · 같은 옷·머리 고정. 생성이 한도로 막히면 0 크레딧 무료 모델로 바꿔 1번 더(맨 위 v2.17 지시).
-4. **짓기**: 키트 `_tools\scene_story_v1\`(`narr.py` 문장 목록·간격, 첫 시작 `t=0.3` · `render.py` 장면 목록 `S` — `s`=시작 문장 번호 · `kind` ai/prod/cta · `head` 두 줄 · `rev` 리뷰 원문 · `spot` 고리 · `gray` 흐린 색). 실패 장면(④)은 그 문장 시각에 화면 흔들림 + 빨간 고리, 포기 장면(⑤)은 흐린 색. 끝 장면 가격·기준일·별점·리뷰 수는 회차 값으로 바꾼다. 4조각 병렬 렌더 → `narr.wav` 합치기 → `reel-final.mp4`.
+4. **짓기**: 키트 `_tools\scene_story_v1\`(`narr.py` 문장 목록·간격, 첫 시작 `t=0.3` · `render.py` 장면 목록 `S` — `s`=시작 문장 번호 · `kind` ai/prod/cta · `head` 두 줄 · `rev` 리뷰 원문 · `spot` 고리 · `gray` 흐린 색). 실패 장면(④)은 그 문장 시각에 화면 흔들림 + 빨간 고리, 포기 장면(⑤)은 흐린 색. 끝 장면 가격·기준일·별점·리뷰 수는 회차 값으로 바꾼다. 장면의 움직임은 `Motion-Guide.md` 1장에서 고른다(사진은 켄 번스가 기본 · 장면마다 확대 방향과 초점을 바꾸고 끝점은 문장이 말하는 곳에). 4조각 병렬 렌더 → `narr.wav` 합치기 → `reel-final.mp4`.
 5. **검수**: 1초 간격 프레임 시트를 `Read` 로 본다 — 사람이 잘린 컷(다리만·얼굴 반) · 글자 겹침 · 가격 줄 겹침 · ▼ 위치(x 450 · 끝 y 1430 이하) · `광고` 2초. 첫 말소리 0.3초(`silencedetect`). 처음 보는 사람 시험은 참고로만 적는다(점수로 다시 렌더하지 않는다 — 말·그림 어긋남과 잘린 사람만 고친다).
 6. **저장·업로드·알림**: STEP 7·8·9 그대로(ledger `structure: "D"` · `format: "scene_story_v1"` · `audio: "edge"` · `lead_s: 0.3` · `ai_images: n`). 알림의 `🔊 음성:` 줄은 `Edge(16번 기본 · v2.15)`.
 
