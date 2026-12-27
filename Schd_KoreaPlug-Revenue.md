@@ -37,7 +37,7 @@
 ## ⛔ 절대 규칙 (모든 STEP 에 우선)
 
 1. **삭제 0건.** 글·미디어·리비전·파일·예약 작업·유튜브 영상을 지우지 않는다. 진단에 "삭제"로 적힌 항목도 이 루틴에서는 noindex 까지만 하고, 삭제는 사용자에게 넘긴다.
-2. **게시·공개는 사용자가 한다.** 글의 발행 상태(`status`)를 공개로 바꾸지 않는다. 유튜브는 PC 공정이 **비공개**로만 올리고, 공개 전환·썸네일 업로드는 사용자가 한다. 고정 댓글 게시·고정과 블로그 글에 쇼츠 삽입은 **사용자가 공개한 영상에만** 루틴이 한다(2026-12-22 사용자 지시, `대본만들기.md` 7-0장).
+2. **게시·공개는 사용자가 한다.** 글의 발행 상태(`status`)를 공개로 바꾸지 않는다. 유튜브는 PC 공정(실패하면 STEP 5-2 7-1의 크롬 업로드)이 **비공개**로만 올리고, 공개 전환·썸네일 업로드는 사용자가 한다. 고정 댓글 게시·고정과 블로그 글에 쇼츠 삽입은 **사용자가 공개한 영상에만** 루틴이 한다(2026-12-22 사용자 지시, `대본만들기.md` 7-0장).
 3. **사용자 확정(2026-11-26): 모든 제안은 자동 승인이다.** 루틴은 제안을 `koreaplug-revenue\승인.md`(루틴 전용 작업 목록 — 사용자는 관리하지 않는다)에 처음부터 `[x]` 로 적고, 해당 요일 회차에 실행한다. 사용자 승인을 기다리지 않는다.
 4. **애드센스 광고 코드를 건드리지 않는다.** WPCode 스니펫 `999`, ads.txt, 헤더 영역은 읽기만 한다. 상세 규칙은 `Schd_KoreaPlug-Draft.md` STEP -1 을 따른다.
 5. **변경 금지:** 슬러그(URL), Focus Keyword 첫 항목, 카테고리, 발행일, 대표 이미지. 기존 1급 자료·캡처·표·이미지·내부 링크는 지우지 않는다(위치 이동은 가능).
@@ -83,6 +83,17 @@ AMAZON_READY_CLICKS  = 1500   # 블로그 28일 클릭이 이 이상이거나
 AMAZON_READY_SHORTS  = 10     # 공개된 쇼츠가 이 편수 이상이면 "가입할 때" 알림
 C_SCRIPTS_PER_RUN    = 1      # 유튜브 모듈 회차당 대본 수(수·토 → 주 2편)
 ```
+
+---
+
+## 유튜브 크롬 접속 (스튜디오를 읽거나 올리기 전 공통 · 2026-12-27 사용자 지시)
+
+Korea_Plug 채널은 **jc 계정으로 로그인된 Chrome** 에 있다. 이 Chrome 은 다른 채널(`왓's 베버리지` 등)로 열려 있을 때가 많으므로, `studio.youtube.com` 을 바로 열지 말고 아래 순서로 들어간다.
+
+1. `https://www.youtube.com/channel_switcher` 를 열고 **Korea_Plug** 를 누른다. 활동이 개인 계정으로 집계된다는 안내창이 뜨면 `확인` 을 누른다.
+2. `https://studio.youtube.com/channel/UCUfedjYdbmQoSVVU5ELcjpg/videos/short` 를 연다.
+3. 화면 오른쪽 위에 `Korea_Plug` 가 보이는지 확인한다. 안 보이거나 "권한이 없습니다"가 나오면 `계정 전환` 에서 Korea_Plug 를 한 번 더 고른 뒤 2번을 다시 연다. 그래도 안 되면 `유튜브 미확인` 으로 적는다.
+4. 채널 전환 말고는 계정 로그인·로그아웃·채널 만들기·설정 저장을 하지 않는다. 로그인 화면이 나오면 아무것도 누르지 않는다.
 
 ---
 
@@ -224,7 +235,7 @@ ls -d $S/out_*_mg; ls $S/upload_*.bat; tail -6 $S/episodes.csv; tail -20 $S/auto
 - 업로드는 루틴이 저장 직후 큐 서버로 한 번 실행하고(5-2 7번), 놓친 편은 PC 작업 스케줄러 `KoreaPlug-쇼츠-자동업로드`(매일 06:10 · `auto_upload.bat` → 비공개 · 2026-12-23 08:10에서 변경)가 올린다. `tail -20 $S/auto_upload.log` 를 읽어 마지막 실행·성공·실패를 적는다.
 - 업로드 대기가 **3편 이상** 쌓이거나 `auto_upload.log` 에 이틀 넘게 기록이 없으면 새 편을 만들지 않고 `🟡 쇼츠 자동 업로드 멈춤 — 작업 스케줄러 KoreaPlug-쇼츠-자동업로드 확인` 으로 보고한다(log 의 실패 줄을 함께 적는다).
 - 옛 B-roll 공정(`pipeline.py`·`queue\`·윈도우 작업 스케줄러)은 2026-12-12 부로 쓰지 않는다. 점검도 하지 않는다.
-- **유입 장치 점검 (2026-12-22 추가)** — `youtube_id` 가 있는 최근 모션그래픽 편마다 스튜디오 콘텐츠 목록(읽기)에서 공개 여부·조회수를 읽는다. **공개**인데 `meta.json` 에 `pinned`·`embedded` 가 없으면 `대본만들기.md` 7-0장 5번(고정 댓글 게시·고정, 블로그 글 첫 H2 아래 쇼츠 삽입)을 이 회차에 한다. 짧은 주소(`short_url`)가 없는 공개 편은 7-0장 1번으로 만들어 고정 댓글에 쓴다. 결과를 `health-{TODAY}.md` 에 표(영상·공개·조회수·고정 댓글·블로그 삽입·짧은 주소)로 적는다. 채널 헤더에 `koreaplug.com` 링크가 안 보이면 보고에 적는다(설정은 바꾸지 않는다).
+- **유입 장치 점검 (2026-12-22 추가)** — `youtube_id` 가 있는 최근 모션그래픽 편마다 스튜디오 콘텐츠 목록(읽기 — 접속은 「유튜브 크롬 접속」)에서 공개 여부·조회수를 읽는다. **공개**인데 `meta.json` 에 `pinned`·`embedded` 가 없으면 `대본만들기.md` 7-0장 5번(고정 댓글 게시·고정, 블로그 글 첫 H2 아래 쇼츠 삽입)을 이 회차에 한다. 짧은 주소(`short_url`)가 없는 공개 편은 7-0장 1번으로 만들어 고정 댓글에 쓴다. 결과를 `health-{TODAY}.md` 에 표(영상·공개·조회수·고정 댓글·블로그 삽입·짧은 주소)로 적는다. 채널 헤더에 `koreaplug.com` 링크가 안 보이면 보고에 적는다(설정은 바꾸지 않는다).
 
 ### 5-2. 한 편 만들기 (회차당 `C_SCRIPTS_PER_RUN`편)
 
@@ -235,6 +246,7 @@ ls -d $S/out_*_mg; ls $S/upload_*.bat; tail -6 $S/episodes.csv; tail -20 $S/auto
 5. `대본만들기.md` 7장대로 `out_{slug}_mg\` 다섯 파일 · `upload_{slug}.bat` · `episodes.csv` 한 줄을 `device_commit_files` 로 PC 에 쓰고, 영상은 `SendUserFile` 로 보낸다. 설명란 아마존 줄은 `amazon\config.json` 의 `amazon_tag` 가 있고 그 글의 상품 자리가 `승인` 일 때만 넣는다.
 6. 쇼츠 설명란·댓글 링크는 눌리지 않으므로(YouTube 정책) 블로그 유입은 `대본만들기.md` 7-0장으로 만든다 — 짧은 주소를 마지막 장면·고정 댓글·설명란 세 곳에 같은 글자로 넣고, 공개 뒤 고정 댓글·블로그 삽입은 다음 C 회차 5-1이 한다. 보고에 짧은 주소와 "공개하면 다음 C 회차가 고정 댓글·블로그 삽입"을 적는다.
 7. **저장 직후 비공개로 바로 올린다 (2026-12-23 사용자 지시).** `device_commit_files` 와 `episodes.csv` 한 줄까지 끝나면 `{CR}\naver_blog\tasks\run\` 에 `{"script":"shorts_auto_upload_run.py","args":[]}` 를 `shorts_upload_{YYYYMMDD}.json` 이름으로 쓰고, `tasks\run_done\` 에 같은 이름이 생길 때까지 5초 간격으로 최대 3분 기다린다. 먼저 `{"script":"ping"}` 으로 큐 서버를 확인한다(60초 안에 답이 없으면 이 단계를 건너뛰고 06:10 자동 업로드에 맡긴다). 결과의 `stdout_tail` 에서 `성공(비공개): {slug} → https://youtu.be/{id}` 를 찾아 보고에 영상 주소를 적고, `episodes.csv` 의 `youtube_id` 가 채워졌는지 확인한다. 실패면 재시도하지 않고 보고에 `⚠️ 즉시 업로드 실패 — 06:10 자동 업로드 대기` 와 실패 줄을 적는다. **공개 전환은 하지 않는다**(`auto_upload.py` 는 항상 비공개). 고정 댓글은 공개된 영상에만, 다음 C 회차 5-1에서.
+   - **7-1. 크롬 업로드 (자동 업로드가 실패했을 때만 · 2026-12-27 추가)**: 06:10 자동 업로드까지 지난 다음 C 회차에도 `episodes.csv` 의 `youtube_id` 가 비어 있고 `.meta.json.보류` 가 아닌 편은, 「유튜브 크롬 접속」으로 들어가 **먼저 Shorts 목록에 같은 제목이 없는지 확인**한 뒤 `meta.json` 의 제목·설명으로 **비공개** 업로드한다(아동용 아님). 올린 ID 는 `episodes.csv` 에 적는다. 파일 선택이 되지 않으면 더 시도하지 않고 보고에 `.mp4` 위치를 적는다. 공개로 바꾸지 않는다.
 8. 렌더가 두 번 실패하면 대본과 `index.html` 만 저장하고 `부분` 으로 기록한다.
 
 ### 5-3. 채널 기본기 (토요일만, 한 달에 한 번 갱신)
@@ -250,7 +262,7 @@ ls -d $S/out_*_mg; ls $S/upload_*.bat; tail -6 $S/episodes.csv; tail -20 $S/auto
 1. **서치콘솔 28일 페이지 표** — `https://search.google.com/search-console/performance/search-analytics?resource_id=https%3A%2F%2Fkoreaplug.com%2F&breakdown=page&metrics=CLICKS%2CIMPRESSIONS%2CCTR%2CPOSITION&start_date={LATEST−27}&end_date={LATEST}` (LATEST = TODAY−2일, 날짜는 YYYYMMDD). 7초 대기 후 `javascript_tool` 로 표를 읽어 900자씩 나눠 받는다. 반환 문자열에는 `.replace(/[=&?]/g,' ')` 를 붙인다(쿼리 문자열 차단 회피). 사이트 총 클릭·노출·CTR 과 글별 클릭을 `state.json.gsc.{TODAY}` 에 저장한다. 로그인 화면이면 `GSC 읽기 실패` 로 적고 다음으로 간다.
    - **1-b. 7일끼리 비교 (2026-11-29 추가 — 스킬 패스 AN)**: 같은 주소에서 `breakdown=page` 를 빼고 날짜만 바꿔 두 번 더 연다 — 최근 7일 `start_date={LATEST−6}&end_date={LATEST}`, 직전 7일 `start_date={LATEST−13}&end_date={LATEST−7}`. 각 화면 위쪽의 사이트 총 클릭·노출만 읽어 `state.json.gsc.{TODAY}.d7 = {cur:{clicks,impr}, prev:{clicks,impr}}` 에 둔다. 근거: 11-22 보고가 28일 클릭 +58%로 "크게 늘었다"고 썼지만, 같은 보고의 GA4 최근 7일은 직접 유입을 빼면 −22%·구글 자연 약 −30%였다 — 28일 합계는 지난 성수기를 품어 최근 흐름을 가린다.
 2. **GA4 유입 경로** — KoreaPlug 속성(계정 a393066616 · 속성 p535142552)의 트래픽 획득 보고서(세션 소스/매체)를 연다. 날짜는 **1-b 최근 7일과 같은 날짜**(`{LATEST−6}`~`{LATEST}` — GSC가 2일 늦으므로 GA4도 같은 날까지로 맞춘다)로 둔다. 전체 세션, **`google / organic` 세션**(1-b와 맞춰 보는 값), 그 밖의 상위 소스(youtube.com, reddit, bing, direct 등)의 세션을 적는다. 화면 주소는 GA4 왼쪽 메뉴 `보고서 → 획득 → 트래픽 획득` 에서 얻는다. 열리지 않으면 `GA4 미확인`.
-3. **유튜브** — `episodes.csv` 의 `youtube_id` 가 있는 영상과 `studio.youtube.com` 의 콘텐츠 목록(읽기만)에서 공개 여부·조회수·구독자 수를 읽는다. 로그인 화면이면 `유튜브 미확인`. 아무것도 누르지 않는다.
+3. **유튜브** — 「유튜브 크롬 접속」으로 들어가 `episodes.csv` 의 `youtube_id` 가 있는 영상과 스튜디오 콘텐츠 목록(읽기만)에서 공개 여부·조회수·구독자 수를 읽는다. 로그인 화면이면 `유튜브 미확인`. 아무것도 누르지 않는다.
 4. 탭을 모두 닫는다.
 
 ### 7-2. `koreaplug-revenue\report-{TODAY}.md` 쓰기
@@ -345,7 +357,7 @@ KoreaPlug 수익·유입 {TODAY}({요일}) — {모듈}: {가장 중요한 결�
 | Cowork 예약 `7. KoreaPlug 수익·유입` (05:30 KST — 2026-11-24 변경, 종전 07:00, 폴더 `Documents\Claude`·`Documents\Claude\blog`, 사용자 PC 필요) | 2026-10-10 기존 7번(구글 CTR 개선) 이름·본문 교체 · 2026-10-20 07:00으로 변경 |
 | `쇼츠) KoreaPlug 대본 2편 만들기 (주간)` | 2026-10-10 일시정지(삭제 안 함) |
 | 작업 스케줄러 `KoreaPlug-쇼츠-자동업로드`(매일 06:10 — 2026-12-23 08:10에서 변경 · `shorts\auto_upload.bat`) · 큐 서버 `naver_blog\uploader\server.py`(즉시 업로드 경로) · `py -3.12` · `shorts\token.json`(Korea_Plug 채널) 유효 · 허용 목록 `commons.wikimedia.org`·`upload.wikimedia.org` | 사용자 몫 — 2026-12-12 등록. 옛 작업 `KoreaPlug-쇼츠`(`pipeline.py`)는 사용 안 함 |
-| 크롬 로그인: 서치콘솔·GA4·유튜브 스튜디오 | 유지 |
+| 크롬 로그인: 서치콘솔·GA4·유튜브 스튜디오(jc 계정 Chrome — Korea_Plug 관리자) | 유지 |
 | 아마존 어소시에이트 가입 · `koreaplug-revenue\amazon\config.json` 의 `amazon_tag` | 루틴이 "가입할 때"를 알린 뒤 사용자가 |
 | 애드센스 재검토 요청 | 체크리스트가 다 채워진 뒤 사용자가 |
 | 문서 `blog\Schd_KoreaPlug-Revenue.md` GitHub 커밋 | 사용자가 직접 |

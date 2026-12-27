@@ -173,13 +173,13 @@ function Count-Commits($range) {
 $ahead  = Count-Commits "origin/$branch..HEAD"
 $behind = Count-Commits "HEAD..origin/$branch"
 
-Say "로컬이 원격보다 앞선 커밋 $ahead개 / 뒤처진 커밋 $behind개" DarkGray
+Say "로컬이 원격보다 앞선 커밋 ${ahead}개 / 뒤처진 커밋 ${behind}개" DarkGray
 
 # ── 3단계: 뒤처졌으면 먼저 받아온다 (non-fast-forward 거부의 원인) ──
 # GitHub 웹에서 직접 편집·삭제하면 원격에만 커밋이 생겨 로컬이 뒤처진다.
 if ($behind -gt 0) {
     Say ""
-    Say "[원격에만 있는 커밋 $behind개]" Cyan
+    Say "[원격에만 있는 커밋 ${behind}개]" Cyan
     git log --oneline "HEAD..origin/$branch"
 
     if ($ahead -eq 0) {
@@ -194,17 +194,42 @@ if ($behind -gt 0) {
         Say "로컬 커밋을 원격 위로 재배치(rebase)합니다..." DarkGray
         $code = Run-Git pull --rebase origin $branch
         if ($code -ne 0) {
-            Say ""
-            Say "rebase 충돌이 발생했습니다. 같은 파일을 로컬과 GitHub 양쪽에서 고친 경우입니다." Red
-            Say "자동으로 되돌립니다..." DarkYellow
+            # 2026-12-27: 충돌이면 되돌린 뒤 어느 쪽을 우선할지 묻고 합친다
+            $conf = @(git -c core.quotepath=false diff --name-only --diff-filter=U 2>&1 | Where-Object { "$_".Trim() })
             $null = git rebase --abort 2>&1
+            if ((Test-Path ".git\rebase-merge") -or (Test-Path ".git\rebase-apply")) {
+                Say "되돌리기에 실패했습니다. 열려 있는 편집기를 닫고 'git rebase --abort' 를 실행하세요." Red
+                exit 1
+            }
             Say ""
-            Say "해결 방법 (둘 중 하나):" Yellow
-            Say "  1) 로컬 내용을 살리려면: git pull --rebase origin $branch 후 충돌 파일을 직접 정리" Yellow
-            Say "  2) GitHub 내용을 살리려면: git reset --hard origin/$branch  (로컬 변경분은 사라집니다)" Yellow
-            exit 1
+            if ($conf.Count -eq 0) {
+                Say "재배치 실패(충돌은 아님). 위의 회색 메시지를 확인하세요. 커밋은 PC에 그대로 있습니다." Red
+                exit 1
+            }
+            Say "[충돌] 같은 부분을 PC와 GitHub 양쪽에서 고쳤습니다." Yellow
+            $conf | ForEach-Object { Say "  $_" Yellow }
+            Say ""
+            Say "겹친 부분만 어느 쪽으로 할지 고르세요. 겹치지 않은 수정은 양쪽 모두 남습니다." Cyan
+            Say "  1 = PC 내용 우선" Gray
+            Say "  2 = GitHub 내용 우선" Gray
+            Say "  Enter = 멈추기 (아무것도 바뀌지 않음)" Gray
+            $pick = "$(Read-Host '번호')".Trim()
+            if ($pick -eq "1") { $side = "ours" }
+            elseif ($pick -eq "2") { $side = "theirs" }
+            else {
+                Say "멈췄습니다. 커밋은 PC에 그대로 있고 GitHub에는 올라가지 않았습니다." Yellow
+                exit 1
+            }
+            $code = Run-Git merge --no-edit -X $side "origin/$branch"
+            if ($code -ne 0) {
+                $null = git merge --abort 2>&1
+                Say "자동으로 합치지 못해 되돌렸습니다(한쪽에서 파일을 지우거나 이름을 바꾼 경우). 직접 확인이 필요합니다." Red
+                exit 1
+            }
+            Say "합치기 완료. 선택하지 않은 쪽 내용도 git 기록에 남아 있습니다." Green
+        } else {
+            Say "재배치 완료." Green
         }
-        Say "재배치 완료." Green
     }
 
     $ahead = Count-Commits "origin/$branch..HEAD"
@@ -218,7 +243,7 @@ if ($ahead -eq 0) {
 }
 
 Say ""
-Say "[푸시할 커밋 $ahead개]" Cyan
+Say "[푸시할 커밋 ${ahead}개]" Cyan
 git log --oneline "origin/$branch..HEAD"
 
 $code = Run-Git push origin $branch
@@ -231,6 +256,6 @@ if ($code -ne 0) {
 }
 
 Say ""
-Say "푸시 완료 ($ahead개 커밋)" Green
+Say "푸시 완료 (${ahead}개 커밋)" Green
 Say ("원격 최신: " + "$(git rev-parse --short "origin/$branch" 2>&1)".Trim()) DarkGray
 exit 0
