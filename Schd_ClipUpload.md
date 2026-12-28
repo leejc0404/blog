@@ -5,7 +5,7 @@
 ## 구성
 | 무엇 | 어디 |
 |---|---|
-| 서버(이 PC 안에서만 · 8767) | `{CR}\naver_clip\_uploader\server.py` · 켜기 `start_server.bat` · **매일 06:10 윈도우 작업 스케줄러(`18_NaverClipUploader`)가 켠다**(시작프로그램에 넣지 않는다 · 등록 `register_0610.bat` 한 번) |
+| 서버(이 PC 안에서만 · 8767) | `{CR}\naver_clip\_uploader\server.py` · 켜기 `start_server.bat` · **매일 06:10 윈도우 작업 스케줄러(`18_NaverClipUploader`)가 켠다**(시작프로그램에 넣지 않는다 · 등록 `register_0610.bat` 한 번) · 07:40 이 지나고 30분 동안 쓰지 않으면 스스로 꺼진다(그 뒤 직접 실행하려면 `start_server.bat` 먼저) |
 | 크롬 확장 | `{CR}\naver_clip\_uploader\clip-extension\` — `ironeye`·`wishnote_` 두 크롬 프로필에 각각 설치 |
 | 설정 | `_uploader\config.json` |
 | 처리 기록 · 로그 | `_uploader\state.json` · `_uploader\logs\{날짜}.log` |
