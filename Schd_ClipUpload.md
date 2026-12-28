@@ -5,7 +5,7 @@
 ## 구성
 | 무엇 | 어디 |
 |---|---|
-| 서버(이 PC 안에서만 · 8767) | `{CR}\naver_clip\_uploader\server.py` · 켜기 `start_server.bat` |
+| 서버(이 PC 안에서만 · 8767) | `{CR}\naver_clip\_uploader\server.py` · 켜기 `start_server.bat` · **매일 06:10 윈도우 작업 스케줄러(`18_NaverClipUploader`)가 켠다**(시작프로그램에 넣지 않는다 · 등록 `register_0610.bat` 한 번) |
 | 크롬 확장 | `{CR}\naver_clip\_uploader\clip-extension\` — `ironeye`·`wishnote_` 두 크롬 프로필에 각각 설치 |
 | 설정 | `_uploader\config.json` |
 | 처리 기록 · 로그 | `_uploader\state.json` · `_uploader\logs\{날짜}.log` |
@@ -32,6 +32,16 @@
 - 로그인·보안 확인은 하지 않는다. 로그인이 풀려 있으면 멈춘다.
 - 자동 공개는 15번·16번 클립에만 쓴다(2026-12-27 사용자 승인).
 
+## Claude 예약 작업 — 결과 확인 (매일 06:30 · 읽기만)
+1. PC 셸에서 `naver_clip\_uploader\state.json` 과 `logs\{오늘}.log`, 오늘 날짜 폴더(`{오늘}_aipick_*` · `{오늘}_kids_*`)를 읽는다.
+2. aipick·kids 각각 `scheduled` 가 있으면 정상. `working` 이면 3분 뒤 한 번만 다시 읽는다.
+3. 둘 다 정상이면 **알림 없이** 끝낸다. 하나라도 아니면 폰 알림 1회: 계정 · 멈춘 이유 · 할 일.
+   - 오늘 폴더 없음 → 15번·16번이 클립을 못 만듦
+   - 오늘 로그가 없거나 `state.json` 에 기록이 없음 → 서버나 크롬이 꺼져 있음. PC 에서 `start_server.bat` 과 크롬을 켜면 07:40 전에는 확장이 스스로 올린다
+   - `failed` → `step`·`note` 를 그대로 적고, 확장 창에서 폴더 이름을 넣어 직접 실행
+   - `unknown` → 다시 실행하지 말고 `콘텐츠` 목록에서 등록됐는지 먼저 확인
+4. 하지 않는 것: 네이버 접속, 서버·크롬·확장 실행, 파일 고치기, 삭제, 커밋.
+
 ## 가동 전 할 일
 | 항목 | 상태 |
 |---|---|
@@ -41,6 +51,7 @@
 | 서버 켜기 · 확장 설치 · 계정 선택 | ✅ `ironeye` · ✅ `wishnote_` |
 | 실제 화면에서 시험 모드 1편씩(등록 안 누름) | ✅ `ironeye` 24초(공개 예약 체크까지) · `wishnote_` 블로그 연결까지 통과, 날짜 바꾸기에서 멈춤 → 확장 0.1.6 에서 고쳐 등록까지 통과 |
 | `등록 완료` 창의 `확인` 누르기(확장 0.1.7) | 모의 화면 ✅ · 실제 화면 ⬜ |
+| `register_0610.bat` 로 작업 스케줄러 등록(사용자) | ⬜ |
 | 06:10 자동 시작 | ⬜ 첫 실행 2026-12-29 |
 | `config.json` 의 `dry_run`(계정별 · `false` = 실제 예약) | ✅ `ironeye` · ✅ `wishnote_`(사용자 지시 2026-12-28) |
 | `Schd_NaverClip.md` 의 '사용자가 폰에서' 안내 바꾸기 | ✅ 15번 · ✅ 16번 |
