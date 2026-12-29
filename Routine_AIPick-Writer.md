@@ -147,15 +147,18 @@ STEP 6 — 이미지 (가이드 Phase 4)
 - `tasks\run\{RUN}_img{n}.json` ← `{"script":"fetch_images.py","args":["out\\{폴더}"]}` → 끝나면 `{"script":"fetch_gallery.py","args":["out\\{폴더}","inbox\\{inbox}"]}`. 두 작업을 동시에 넣지 않는다.
 - `scripts\_contact.py out\{폴더}`로 모아 보고 컷을 고른다. **링크한 제품이 맞는지** 대표 이미지와 견준다.
 - `meta`에 `thumb_q`(질문 두 줄, `|`로 나눔) · `thumb_sub` · `charts`(답을 보여 주는 막대) · `others`(2·3번째 제품 — 선택, 없으면 그 카드만 만들지 않는다) → `cards_info.py out\{폴더}`. 본문에는 `info0_thumb.png`만 쓴다.
+- **정보 그림 1~2장**(가이드 Phase 4): `meta.figs`(형식은 `info_fig.py` 머리말)를 쓰고 `python3 scripts\info_fig.py out\{폴더}`. 치수 표시도처럼 모양이 필요하면 클라우드에서 SVG로 그려 `device_commit_files`로 `cards\`에 넣는다. `captions.json`에 `label`을 적고, 스펙에서는 첫 답 아래 `"img"`, 소제목 아래 `sections[].img`로 넣는다. 제품 뒤로 보낼 설명은 `"after"`. 본보기: `scratch_1229\spec51_1b.json`.
 - `captions.json`: 썸네일 `{"label":"","alt":"","mark_delete":true}` · 제품 사진 `label` = `<pn>제품명</pn>` 또는 `① 이유 · <pn>제품명</pn>`, `alt`는 비움. 썸네일과 사진을 전부 열어 확인한다.
 
 STEP 7 — 원고 · 점검 · 업로드
 
 7-A. **원고**: `scratch_{MMDD}\spec50_{n}.json`(형식은 `_gen_post_v50.py` 머리말) → `python3 scripts\_gen_post_v50.py out\{폴더} scratch_{MMDD}\spec50_{n}.json`. 가이드 3-1·3-2e·3-5·3-6. 초안 뒤 `{CR}\skills\ROUTINE-SKILLS.md`의 스킬 패스 H를 거친다(줄바꿈·인용·숫자는 보존). `제목.txt` · `태그.txt` · `태그_주제.txt` · `카테고리.txt` · `주제.txt`를 쓴다.
 7-S. **글 끝 컬렉션 블록**(가이드 3-4b): `python3 scripts\shop_block.py out\{폴더}`. 원고를 다시 만들면 다시 돌린다. `처음 보는 제품군`으로 멈추면 `shop_block.py list`로 기준을 보고 `--no {번호}`(맞는 것이 없으면 `--no 0`). 블록 글자를 손으로 고치지 않는다. 고른 번호는 11번이 이어받는다.
-7-B. **점검**: `python3 scripts\check_v50.py out\{폴더}` + 가이드 Phase 5의 사람 눈 확인 6개. `check.py`는 옛 형식용이므로 쓰지 않는다. 통과 전에는 큐에 넣지 않는다.
+7-B. **점검**: `python3 scripts\check_v50.py out\{폴더}` + 가이드 Phase 5의 사람 눈 확인 목록 전부. `check.py`는 옛 형식용이므로 쓰지 않는다. 통과 전에는 큐에 넣지 않는다.
 
-7-C. **업로드 큐 넣기** — 7-B 판정이 통과일 때만.
+7-B2. **휴대폰 화면 확인**(가이드 Phase 5): `python3 scripts\make_post.py out\{폴더} scratch_{MMDD}\m{n}` → `python3 scripts\mobile_preview.py html scratch_{MMDD}\m{n} scratch_{MMDD}\m{n}.html` → 그 html과 `scripts\mobile_preview.py`를 `device_stage_files`로 클라우드에 올려 `python3 mobile_preview.py shot {html} /tmp/s` → 출력(넘침·꺾인 줄)과 캡처 `m0.png`부터 끝까지 Read로 본다. 걸리면 고치고 7-B부터 다시. 캡처를 못 했으면 리포트에 `⚠️ 휴대폰 화면 미확인`을 적는다.
+
+7-C. **업로드 큐 넣기** — 7-B·7-B2를 통과했을 때만.
 - 대상: `upload_queue\{RUN}_{n}_{제품군}_{공개예정일MMDD}\` (확장이 **이름순**으로 5분 간격 **임시저장** — 발행은 사용자가 예정일 아침에 임시저장함에서 수기로)
 - `python3 scripts\make_post.py out\{폴더} upload_queue\{RUN}_{n}_{제품군}_{공개예정일MMDD}` — `post.json`: `title`·`category`(A-5 표기, 업로더가 기호 차이 무시·반영 검증)·`tags`·`visibility: draft`(기본값)·`blocks`(`html`(style_html.py로 가독성 스타일 적용 + `<table>`→세로 비교 목록 변환, 가이드 3-2) / `image`{file, alt, label} / `link`{url}). 본문에 쓰인 이미지를 같은 폴더로 복사하고, `발행정보.txt`(제목·카테고리·태그 한 줄씩 — 확인·예비용)를 같은 폴더와 `out\{폴더}\`에 쓴다. `--private`(비공개 발행)는 쓰지 않는다.
 - **임시저장 때 카테고리 선택 필수(2026-10-15 사용자 지시, 가이드 3-7)**: 확장은 저장 전에 발행 레이어를 열어 `post.json`의 `category`(A-5 하위 카테고리)를 고르고 태그 5개를 넣은 뒤, **카테고리 버튼에 그 이름이 보이는지 확인**하고 '발행'은 누르지 않고 레이어를 닫은 다음 '저장'을 누른다. 확인이 안 되면 `result.json` steps에 `⚠️ 카테고리 미반영`을 남긴다. 기본 카테고리(식당 등 맛집 하위)로 저장된 AI 리뷰분석 글은 실패로 본다.
@@ -188,7 +191,7 @@ STEP 9 — 리포트 (SendUserMessage로 전송 + PushNotification 1회) — 사
 🚫 탈락: {질문 — 이유(검색량/추세/답 확인 불가/빈틈 없음/상황 리뷰 부족/제품 없음/겹침)} …  (후보 {n}개 중)
 🔗 답의 출처: {글마다 출처 이름과 URL}
 🛒 제품: {글마다 순서와 고른 기준 · 예상 수수료}
-✅ 점검: {편별 통과/불통과} · 본문 {n}자
+✅ 점검: {편별 통과/불통과} · 본문 {n}자 · 첫 제품까지 {n}줄 · 휴대폰 화면 {확인/미확인}
 📤 업로드: {편별 링크 카드 n/n · 카테고리 · 태그} · 재큐 {n}회 · 보류 {이유}
 💰 실적: 클릭 +{n} · 직접 판매 {n}건 · 예상 수익 +{n}원 · 처음 끊긴 칸 {…}
 🔍 색인 {30위 안 n/n} · 📈 순위 재점검(한 회차만) · 👥 통계(한 회차만)
