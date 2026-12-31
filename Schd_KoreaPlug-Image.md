@@ -1,6 +1,6 @@
 # KoreaPlug 자동 이미지 삽입 태스크 (v8.7)
 
-> 이전 규칙의 근거·사고 기록·예시 프롬프트·舊 방식은 **`Schd_KoreaPlug-Image_ref.md`(v7.3 원문)** 에 있다. 매 실행마다 읽지 않는다. 본문에 `→ ref` 표시가 있는 곳만, 막혔을 때 `grep -n` 으로 그 절만 찾아 읽는다.
+> 막혔을 때 쓰는 보조 절차·코드·예시 프롬프트는 **`Schd_KoreaPlug-Image_ref.md`** 에 있다. 매 실행마다 읽지 않는다. 본문에 `→ ref` 표시가 있는 곳만, 막혔을 때 `grep -n` 으로 그 절만 찾아 읽는다.
 
 > 🖥️ **실행 환경 공통** — 이 블록이 아래 경로·셸 전제보다 우선한다.
 > - **연결 폴더 루트 `CR`** = `get_device_info.connectedFolders` 첫 항목. `{CR}`·`$HOME/mnt/Claude` 는 같은 폴더다. 사용자 이름(`win`/`USER`)을 경로에 박아 쓰지 않는다.
@@ -13,7 +13,7 @@
 
 **목적**: 최근 2일(KST 오늘·어제)에 생긴 KoreaPlug 글 중 **데코 이미지가 3장 미만인 글**에 이미지를 넣는다. 증빙+데코 합계 5장 이하(3→2→1장 자동 감축). 스톡(Unsplash 등)이 있으면 히어로로 교체한다.
 
-**이미지 고르는 순서 (v8.4)** — 슬롯마다 위에서부터 처음 맞는 것을 쓴다. 독자가 "진짜"라고 믿는 순서다.
+**이미지 고르는 순서** — 슬롯마다 위에서부터 처음 맞는 것을 쓴다. 독자가 "진짜"라고 믿는 순서다.
 
 | 순서 | 코드 | 종류 | 고르는 경우 | 절차 |
 |---|---|---|---|---|
@@ -22,31 +22,31 @@
 | ③ | **B** | Flow 생성 사진 | ①·②가 없거나, 사람이 거기서 무엇을 하는 순간을 보여줘야 할 때 | §3-3 · STEP 5 |
 | ④ | **C** | 모션 그래픽 | 언제·얼마·어떤 순서·어디로 — 본문 수치·일정의 결론 하나 | §3-6 |
 
-- **브랜드 글 판정 (v8.4)**: 제목·첫 문단에 특정 브랜드·앱·서비스·기업·제품·캐릭터 이름이 나오면 글 성격(가이드·뉴스·사고·비교)과 상관없이 **브랜드 글**이다. STEP 3에서 `window._brandPost = '{브랜드명}'` 을 적는다.
+- **브랜드 글 판정**: 제목·첫 문단에 특정 브랜드·앱·서비스·기업·제품·캐릭터 이름이 나오면 글 성격(가이드·뉴스·사고·비교)과 상관없이 **브랜드 글**이다. STEP 3에서 `window._brandPost = '{브랜드명}'` 을 적는다.
 - **브랜드 글은 본문 이미지 중 최소 1장을 ① 공식 사진으로 넣는다 — 필수.** 그 브랜드의 로고·앱 아이콘·공식 화면·실제 매장·제품이 보여야 한다. 기본 자리는 출처 캡션이 보이는 **슬롯1**이다. 브랜드가 여러 개(비교 글)면 본문이 가장 많이 다루는 1곳을 우선한다. Writer가 넣은 증빙(공지·안내문 캡처)은 이 1장으로 치지 않는다. 못 구하면 그 자리를 Flow로 메워 넘어가지 않는다 → §7-1 가드 `brandOff` 가 저장을 막고 STEP 8-A로 「공식 이미지 미확보」를 보고·알림한다.
 - 장소가 주제인 글(성당·시장·관광지)도 ② 실제 사진을 먼저 찾는다. Flow는 실물·간판·한글이 필요 없는 '사람의 순간'에 쓴다.
-- **제품·브랜드 음식이 피사체면 ①·②가 의무다.** Flow는 그 제품을 본 적이 없어 그럴듯한 가짜를 만든다 (2026-11-28 #215: 스초생 실물 사진 채택).
+- **제품·브랜드 음식이 피사체면 ①·②가 의무다.** Flow는 그 제품을 본 적이 없어 그럴듯한 가짜를 만든다.
 - **한글이 보여야 의미가 있는 장면**(간판 거리, 안내문, 메뉴판, 앱 화면)은 Flow로 만들지 않는다 — ①·②에서 찾고, 없으면 글자가 프레임에 들어오지 않는 장면으로 바꾼다. Flow는 한글을 엉터리로 그린다.
 - 히어로·대표이미지는 ② 또는 ③. ①은 캐릭터·브랜드 팝업 글에서만 히어로로 쓴다(§3-7). 그 외 브랜드 글의 공식 사진은 슬롯1에 출처 캡션과 함께 넣는다(히어로는 제목 오버레이라 출처를 달 수 없다). 글자 많은 배너·UI 스크린샷은 히어로 금지.
 - **장수**: Flow(③)는 글당 최대 2장(히어로 포함), 모션(④)은 1장 기본·최대 2장. 같은 종류가 연달아 오지 않게 배치한다.
 
 **절대선 (어떤 경우에도)**
 - 💸 비용 0원. 크레딧 차감 서비스·유료 스톡·유료 MCP(Higgsfield 등) 금지.
-- 🏷 **(v8.4) 브랜드 글은 공식 사진 1장 이상이 필수다** (§0·§3-7). 주최사·운영사·공식 채널·보도자료·앱스토어 공식 이미지는 실제 캐릭터·로고째 그대로 쓰고 `Image:` 출처를 붙인다. Flow에는 공식 이미지를 **참고용**으로만 넣고, **결과물에 캐릭터·로고를 생성하지 않는다.** 출처 불명 사진은 금지.
+- 🏷 주최사·운영사·공식 채널·보도자료·앱스토어 공식 이미지는 실제 캐릭터·로고째 그대로 쓰고 `Image:` 출처를 붙인다(§3-7). Flow에는 공식 이미지를 **참고용**으로만 넣고, **결과물에 캐릭터·로고를 생성하지 않는다.** 출처 불명 사진은 금지.
 - 🔒 글 상태 불변: 모든 저장 POST에 `status: _origStatus` 동봉, 바뀌면 즉시 되돌리고 보고. 발행·예약 전환 금지. 제목 수정 금지.
 - 🧾 본문 읽기는 `context=edit` + `content.raw` 만. `rendered` 폴백 금지.
 - 🧷 증빙(`evidence-*`, `figure.evidence-capture`)은 이동·수정·삭제 금지.
 - 🗑 미디어·Flow 항목 삭제 금지 → 보고에 「삭제 대기」로만. Flow에서 「휴지통으로 이동됨」 토스트를 보면 **무엇보다 먼저 「실행취소」**.
-- 🔑 로그인: 계정 선택 화면의 `leejc0404@gmail.com` 클릭과 기존 범위 OAuth 「계속」만 허용(2026-08-26 사전 승인). 비밀번호·2단계 코드·다른 계정·신규 권한은 즉시 중단.
+- 🔑 로그인: 계정 선택 화면의 `leejc0404@gmail.com` 클릭과 기존 범위 OAuth 「계속」만 허용(사전 승인). 비밀번호·2단계 코드·다른 계정·신규 권한은 즉시 중단.
 
-**토큰·호출 예산 (v8.0)** — 목표 **글 1편 25회 안팎**
+**토큰·호출 예산** — 목표 **글 1편 25회 안팎**
 
 1. 이 문서는 `sed -n '1,300p'` · `'301,$p'` **2회**로 읽는다. 참고본은 필요할 때만 grep.
 2. `javascript_tool` 출력은 **약 1,000자에서 잘린다.** 반환은 집계·짧은 문자열만. 긴 본문은 `window._txt` 에 담고 `slice(0,950)` · `slice(950,1900)` … 을 **한 `browser_batch`에 6개까지** 묶어 읽는다.
 3. 반환 문자열에 **URL 쿼리스트링·`?&=`** 가 섞이면 `[BLOCKED]` 로 전체가 막힌다. 파일명만 자르고 `[?&=]` 를 지운다.
 4. fetch+검증, 삽입+가드, 저장+대표이미지는 **각각 1회 호출**로 합친다(아래 스니펫이 이미 합쳐져 있다).
 5. 스크린샷은 판정이 필요할 때만. Flow 탭은 `scale`·`zoom` 금지(뷰포트 고착 → ref §5-3). 미리보기·위키 확인 탭은 `scale 0.5` 허용.
-6. 클라우드 Bash는 `upload.wikimedia.org`·`thumb.wikimedia.org` 에 접속하지 못한다(2026-11-28 실측). 이미지 확인은 **브라우저 임시 탭**에서 한다.
+6. 클라우드 Bash는 `upload.wikimedia.org`·`thumb.wikimedia.org` 에 접속하지 못한다. 이미지 확인은 **브라우저 임시 탭**에서 한다.
 
 ---
 
@@ -71,8 +71,6 @@ browser_batch([
 
 ## STEP 1. 대상 글 찾기 — WP REST 우선 (v8.0)
 
-> Notion 글 현황 페이지는 41만 자(2026-11-28 실측)라 조회만으로 토큰을 크게 쓴다. 대상 판정은 WP가 더 정확하다(본문 이미지를 직접 센다).
-
 WP 탭에서 1회 (STEP 0-3 겸용):
 
 ```javascript
@@ -95,7 +93,7 @@ const seen = {}; window._cand = [...a, ...b.filter(p => p.modified >= since)].fi
   3. STEP 6-1·2로 LT를 열고 §7-1을 **그 모션 슬롯 하나만**(`PLAN = [[N, K]]`) 돌린다. 다른 이미지는 건드리지 않는다. 가드·저장·미리보기 검증은 평소와 같다.
   4. 저장·검증까지 되면 `queue done ID`, 안 되면 `queue try ID`(3회째에 자동으로 멈춘다 → 보고에 적는다).
 - `after` 는 글 날짜 기준이라 **오늘·어제 작성된 draft, 오늘·어제 발행분, 이후로 예약된 future 글**이 모두 잡힌다. 이미 처리된 글은 STEP 2에서 `gen:0` 으로 걸러진다.
-- **후보 0건이면** 그때만 Notion으로 확인한다: `notion-fetch` 결과 파일에서 `.{0,90}Draft 배포 실행: YYYY-MM-DD.{0,90}`(오늘·어제)를 python으로 찾아 그 블록 2,500자만 읽는다. 배포 로그에 신규 draft가 있는데 WP에 없으면 **미배포 → 8-A 보고 후 종료**. 로그도 없으면 「최근 2일 글 없음」으로 종료.
+- **후보 0건이면** 그때만 Notion으로 확인한다(글 현황 페이지가 41만 자라 평소에는 열지 않는다): `notion-fetch` 결과 파일에서 `.{0,90}Draft 배포 실행: YYYY-MM-DD.{0,90}`(오늘·어제)를 python으로 찾아 그 블록 2,500자만 읽는다. 배포 로그에 신규 draft가 있는데 WP에 없으면 **미배포 → 8-A 보고 후 종료**. 로그도 없으면 「최근 2일 글 없음」으로 종료.
 - 여러 건이면 **오래된 날짜부터** 처리한다(§7.9).
 
 ---
@@ -138,7 +136,7 @@ window._cls.map(c => c.err ? c.id + ' ' + c.err : c.id + ' ' + c.status + ' fm' 
 - `RAW-MISSING` → 중단(nonce·`context=edit` 문제). rendered 폴백 금지.
 - `gen:0` 이고 `st:0` → skip. `gen:0` 이고 `st>0` → 히어로 교체만.
 - `unk` 가 있으면 자동 skip 금지 — 그 figure의 캡션·alt를 보고 증빙/데코를 손으로 정한 뒤 gen 재계산, 보고에 남긴다.
-- **`ezToc>0` 이면 오염본** → 리비전에서 `ezToc 0` 인 최신본을 찾아 그것을 기준으로 한다(→ ref §3-1 「오염 복구」). `blocks0` 자체는 KoreaPlug Writer가 클래식 HTML로 쓰므로 **정상**이다(2026-11-28 #215 확인: 리비전 모두 blocks 0~1).
+- **`ezToc>0` 이면 오염본** → 리비전에서 `ezToc 0` 인 최신본을 찾아 그것을 기준으로 한다(→ ref §3-1 「오염 복구」). `blocks0` 자체는 KoreaPlug Writer가 클래식 HTML로 쓰므로 **정상**이다.
 - genCount 1~2장이면 우선순위 **슬롯1(도입) → 슬롯3(후반) → 슬롯2(중반)**.
 
 ---
@@ -166,19 +164,18 @@ window._txt.length + ' ' + window._txt.slice(0, 950)
 
 ### 3-3. Flow(B) 프롬프트 — 사실감 규칙 (v8.0 통합판)
 
-한 프롬프트 = 아래 7블록을 모두 담은 영어 단락. **(v8.4) 길이 제한은 없다** — 장면, 인물의 위치·자세·옷, 손동작, 물건의 재질·형태, 빛의 방향, 배경까지의 거리감을 처음 보는 사람이 그대로 그릴 수 있을 만큼 상세하게 쓴다. 짧게 줄이려고 블록이나 디테일을 빼지 않는다. 예시 전문은 → ref §3-3 「프롬프트 예시 (v7.1)」(길이는 참고하지 않는다).
+한 프롬프트 = 아래 7블록을 모두 담은 영어 단락. **길이 제한은 없다** — 장면, 인물의 위치·자세·옷, 손동작, 물건의 재질·형태, 빛의 방향, 배경까지의 거리감을 처음 보는 사람이 그대로 그릴 수 있을 만큼 상세하게 쓴다. 짧게 줄이려고 블록이나 디테일을 빼지 않는다. 예시 전문은 → ref §3-3 「프롬프트 예시 (v7.1)」(길이는 참고하지 않는다).
 
 1. **장소·시각**: 실제 도시·장소 + 밝은 낮(`on a bright, sunny December afternoon`). 야간·흐림은 글 주제가 그 시간대일 때만, 4장 중 최대 1장.
 2. **사건 1개**: 훅 문장을 동작으로 — 건네는 순간, 카드를 대는 순간, 가리키며 웃는 순간. "…가 놓여 있다"로 끝나면 버린다. 긴장 동사(막 ~하는, 김이 오르는, 기울어진) 1개 이상.
 3. **사람**: 중간 거리 ¾ 측면, 웃거나 대화, `not looking at the camera`. 외국인 방문객 1명(`a foreign visitor`, 국적·인종 묘사 없음). 몸통이 보이는 인물에 `X only` 금지 → `face simply turned away` 형식(→ ref §3-3 ③).
 4. **한국 지표 2개 이상(물리 묘사)**: 버스전용차선(파란 도색)·초록 시내버스 / 층층 간판(평평한 색면) / 동 번호 큰 고층 아파트 / 스테인리스 수저·반찬 / 플라스틱 스툴 / 분홍 임산부석 / 단청·기와 / 은행잎. 실재 장소면 **혼동 후보를 정하고 그곳에만 있는 지리 요소**를 넣는다(설악=원경의 동해와 속초; → ref §3-2B ⑤). 국가·지명을 부정문에 쓰지 않는다.
-5. **초점 1곳 + 생활 흔적 1개 (v8.0)**: `X is the sharpest thing in the frame, slightly off-centre` + 실제 현장에만 있는 자국 1개 — 유리의 손자국·김 서림, 구겨진 영수증, 가격 스티커, 테이프 붙은 안내문, 바닥의 물기, 약간 비뚤어진 크림 장식. AI 이미지의 '너무 깨끗함'을 깨는 가장 싼 방법이다.
-6. **글자 처리 (v8.4 · 한글 무관용)**: Flow는 한글을 거의 항상 엉터리로 그린다. 그래서 **글자가 생길 수 있는 표면을 프레임에서 없애고, 어디에 어떻게 숨는지 문장으로 정한다.** ① 간판·현수막·안내문: 카메라가 간판을 등지게 하거나(`shop fronts seen from the side so their signs face away from the camera`), 프레임 밖으로 내보낸다(`the shop signs are above and outside the frame`). 멀리 작게 두는 것은 쓰지 않는다 — 작아도 엉터리 자모가 보인다. ② 휴대폰·모니터 화면: 비스듬히 돌려 반사광으로 가린다(`phone screen angled toward the window, showing only glare`). ③ 컵·봉투·포장·옷: 무지(`plain unprinted paper cup`, `plain unbranded coat`). ④ 실제 한글이 보여야 의미가 있는 장면이면 Flow를 쓰지 않고 ①·② 이미지로 바꾼다(§0).
+5. **초점 1곳 + 생활 흔적 1개**: `X is the sharpest thing in the frame, slightly off-centre` + 실제 현장에만 있는 자국 1개 — 유리의 손자국·김 서림, 구겨진 영수증, 가격 스티커, 테이프 붙은 안내문, 바닥의 물기, 약간 비뚤어진 크림 장식.
+6. **글자 처리 (한글 무관용)**: Flow는 한글을 거의 항상 엉터리로 그린다. 그래서 **글자가 생길 수 있는 표면을 프레임에서 없애고, 어디에 어떻게 숨는지 문장으로 정한다.** ① 간판·현수막·안내문: 카메라가 간판을 등지게 하거나(`shop fronts seen from the side so their signs face away from the camera`), 프레임 밖으로 내보낸다(`the shop signs are above and outside the frame`). 멀리 작게 두는 것은 쓰지 않는다 — 작아도 엉터리 자모가 보인다. ② 휴대폰·모니터 화면: 비스듬히 돌려 반사광으로 가린다(`phone screen angled toward the window, showing only glare`). ③ 컵·봉투·포장·옷: 무지(`plain unprinted paper cup`, `plain unbranded coat`). ④ 실제 한글이 보여야 의미가 있는 장면이면 Flow를 쓰지 않고 ①·② 이미지로 바꾼다(§0).
 7. **촬영·제외 문장 (그대로 붙인다)**:
 ```
 Bright, airy and inviting mood, gentle natural daylight, fresh true-to-life colours, cheerful everyday atmosphere, casual snapshot taken by a visitor on a recent smartphone, eye-level handheld framing with a very slightly tilted horizon, most of the scene in focus, everyday clutter partly cut off at the edges of the frame, plain unbranded clothing, aprons and packaging with no lettering, no Korean or Latin lettering anywhere in the frame, no hangul characters, shop signs and banners turned away or outside the frame, background people naturally out of focus but not smudged or blurred out, every person a distinct individual, complete natural human anatomy with no missing or cropped body parts, no headless figures, no floating clothing, no readable paragraphs, no UI text, no logos, no watermark, no 3d render, no illustration, no cinematic colour grading, no HDR look, no studio lighting, no moody dark tones, no posed model looking at camera, no stock photo look
 ```
-   - 굵게 표시할 v8.0 추가분: `plain unbranded … no lettering` · `no hangul characters … outside the frame`(v8.4, 舊 `signs and banners small and out of focus` 대체) · `not smudged or blurred out` · `every person a distinct individual` — 2026-11-28 실측 결함(앞치마의 가짜 브랜드 글자, 초점 안 가짜 한글 현수막, 뭉개진 행인 얼굴) 대응.
    - 금지어: `cinematic`·`hyperrealistic`·`8k`·`masterpiece`·`dramatic/studio lighting`·카메라·렌즈 브랜드·`the only bright accent`. 얕은 심도는 음식·손 접사에서만.
 
 **전송 전 자가 점검 6문항** (하나라도 아니면 고쳐 쓴다)
@@ -225,7 +222,7 @@ const q = 'QUERY'; const d = await fetch('https://api.openverse.org/v1/images/?q
   lic: (r.license || '').toUpperCase() + ' ' + r.license_version, licurl: r.license_url, artist: (r.creator || '').slice(0, 60), date: ''}));
 window._wm.filter(x => x.src === 'ov').map((x, i) => i + ' ' + (x.title || '').slice(0, 50).replace(/[?&=]/g, ' ') + ' | ' + x.w + 'x' + x.h + ' | ' + x.lic).join('\n')
 ```
-  - ⚠️ Openverse는 v8.0 신규 경로다. **첫 실행에서 CORS·응답을 확인**하고, 막히면 그 실행은 건너뛰고 보고에 「Openverse CORS 실패」를 남긴다. Openverse 결과는 **`page`(원 출처)를 열어 라이선스를 다시 확인**한 뒤에만 쓴다.
+  - ⚠️ CORS·응답이 막히면 그 실행은 건너뛰고 보고에 「Openverse CORS 실패」를 남긴다. Openverse 결과는 **`page`(원 출처)를 열어 라이선스를 다시 확인**한 뒤에만 쓴다.
 - 공공누리·관광공사 사진은 사진 페이지의 유형 마크가 **제1유형**인지 눈으로 보고, 그 이미지 직접 URL을 새 탭으로 열어 같은 출처에서 크롭한다(→ ref §3-5 ③).
 
 **③ 후보를 눈으로 본다 — 임시 탭 1개 + 1배치**
@@ -276,10 +273,10 @@ EOF
 timeout 300 python3 $K/hf_render.py stat_bars hfN.json koreaplug-motion-SLUG-N.mp4 --size 1226x768 --poster koreaplug-motion-SLUG-N-poster.webp; echo "exit=$?"
 ffmpeg -y -loglevel error -ss 3 -i koreaplug-motion-SLUG-N.mp4 -frames:v 1 mid.png; ffmpeg -y -loglevel error -i koreaplug-motion-SLUG-N-poster.webp poster.png
 ```
-- **(v8.0 실측) 글자 길이 한도** — `label` **16자 이하**(브랜드명만, 예: `Paris Baguette`), `subtitle` **40자 이하**, `title` 40자 이하. 넘으면 라벨이 막대·숫자와 겹치고 `Cheapest` 배지가 부제목을 가린다(2026-11-28: 1차 렌더에서 겹침 → 라벨 축약 후 통과).
+- **글자 길이 한도** — `label` **16자 이하**(브랜드명만, 예: `Paris Baguette`), `subtitle` **40자 이하**, `title` 40자 이하. 넘으면 라벨이 막대·숫자와 겹치고 `Cheapest` 배지가 부제목을 가린다.
 - `highlight` 는 **0부터 세는 번호**다.
 - 값 범위가 크면(예: ₩31,000~₩550,000) 그대로 둔다 — 차이 자체가 메시지다.
-- 구도·대비·글자 계층은 **스킬 패스 D**(`{CR}\skills\ROUTINE-SKILLS.md` — 2026-11-28)로 점검한다. 색·크기·글자 수는 위 한도와 템플릿 규격이 우선.
+- 구도·대비·글자 계층은 **스킬 패스 D**(`{CR}\skills\ROUTINE-SKILLS.md`)로 점검한다. 색·크기·글자 수는 위 한도와 템플릿 규격이 우선.
 - ⛔ `Read` 로 `mid.png`·`poster.png` 2장을 직접 보고(겹침·잘림·오타·숫자 대조) 통과한 뒤에만 `mkdir -p /mnt/user-data/outputs/kp_motion && cp koreaplug-motion-SLUG-N* /mnt/user-data/outputs/kp_motion/`.
 - 600KB 초과·종료코드 2·시간 초과면 canvas 경로(→ ref §3-6 ③)로 한 번 만든다. 실패하면 슬롯 생략.
 
@@ -292,7 +289,7 @@ cd $HOME/mnt/Claude; W="python3 blog/tools/wp_send.py"; M=control_tower/tmp/kore
 $W media koreaplug $M.mp4 --name koreaplug-motion-SLUG-N.mp4 --alt "ALT" && $W media koreaplug $M-poster.webp --name koreaplug-motion-SLUG-N-poster.webp --alt "ALT"; echo "exit=$?"
 ```
 3. 출력된 `id`·`source_url` 을 LT 탭의 `window._uploadedIds.push({id, url, alt, tag: 파일명})` 로 넣으면 STEP 7이 그대로 돈다.
-4. 업로드 전 용량 축소: `ffmpeg -i in.mp4 -c:v libx264 -preset veryfast -crf 34 -pix_fmt yuv420p -an -movflags +faststart out.mp4` (7.4초 그래픽 약 45KB, 2026-12-08 실측). 축소 후 마지막 프레임을 Read로 다시 확인한다.
+4. 업로드 전 용량 축소: `ffmpeg -i in.mp4 -c:v libx264 -preset veryfast -crf 34 -pix_fmt yuv420p -an -movflags +faststart out.mp4` (7.4초 그래픽 약 45KB). 축소 후 마지막 프레임을 Read로 다시 확인한다.
 5. **`exit` 가 0이 아니면** 순서대로 한다: ① 아래 「kp motion picker」 경로(브라우저에 file_upload 도구가 있을 때) → ② PC 셸이 없는 세션이면 `pw.txt` 를 스테이징하고 저장소를 받은 `hfkit/tools/wp_send.py` 로 클라우드에서 같은 명령(끝나면 스테이징한 `pw.txt` 를 지운다) → ③ 그래도 안 되면 나머지 이미지로 저장하고 다음 회차로 넘긴다:
    `$W queue add 3 motion POST_ID --note "슬롯 N, 앞에 넣을 h2 번호 K, 파일 koreaplug-motion-SLUG-N, alt …"` · 실행 기록은 `부분`.
 
@@ -319,11 +316,9 @@ out.join(' | ') + ' dup:' + (dup.join(',') || 'none')
 
 ### 3-7. 브랜드 글의 공식 사진 — ① O 슬롯 (v8.1 신설 · v8.4 확대·필수화)
 
-> 신설 사유 (2026-12-05 사용자 지시): 캐릭터 팝업(#222 치이카와 등)은 독자가 **실제 캐릭터와 실제 현장**을 보고 싶어 하는 글이다. 캐릭터 없는 일반 인형 컷만으로는 글의 핵심이 전달되지 않는다. 실사는 **공식 이미지**를 기준으로 한다.
-
 **① 적용 대상**
 
-**§0의 브랜드 글 전부** — 제목·첫 문단에 특정 브랜드·앱·서비스·기업·제품·캐릭터 이름이 나오는 글. 팝업스토어·캐릭터숍·콜라보만이 아니라 **앱·서비스 사용법, 기업 뉴스·사고(예: 개인정보 유출), 제품 비교, 매장 방문기**도 포함한다. 광고·협찬 여부와 무관하다 (공식 출처 이미지는 출처 표기 후 사용 가능 → ref §3-4 ①). **브랜드 글이면 본문에 1장 이상 필수다.**
+**§0의 브랜드 글 전부.** 팝업스토어·캐릭터숍·콜라보만이 아니라 **앱·서비스 사용법, 기업 뉴스·사고(예: 개인정보 유출), 제품 비교, 매장 방문기**도 포함한다. 광고·협찬 여부와 무관하다 (공식 출처 이미지는 출처 표기 후 사용 가능 → ref §3-4 ①).
 
 **② 공식 이미지를 어디서 가져오나 (우선순위)**
 
@@ -348,7 +343,7 @@ out.join(' | ') + ' dup:' + (dup.join(',') || 'none')
 
 **④ 금지**
 
-- ⛔ **Flow로 실제 캐릭터·로고를 생성하지 않는다** — 참고 이미지를 넣었어도 마찬가지다. 결과물이 권리자가 허락한 적 없는 2차 이미지가 되고, 형태가 틀린 캐릭터는 팬 독자에게 바로 들킨다
+- ⛔ **Flow로 실제 캐릭터·로고를 생성하지 않는다** — 참고 이미지를 넣었어도 마찬가지다(권리자가 허락한 적 없는 2차 이미지가 된다)
 - ⛔ 공식 이미지를 Flow로 변형·합성해 본문에 올리지 않는다 (공식 이미지는 원본 그대로, 생성 이미지는 캐릭터 없이 — 둘을 섞지 않는다)
 - 식별 가능한 일반인 얼굴이 크게 나온 공식 사진은 쓰지 않는다
 
@@ -370,13 +365,12 @@ const B = l => Array.from(document.querySelectorAll('button')).find(b => (b.getA
 const ag = B('Flow 에이전트'), st = B('설정 트리거');
 'agent:' + (ag ? ag.getAttribute('aria-pressed') : 'NONE') + ' chip:' + (st ? st.textContent.trim() : 'NONE') + ' vp:' + innerWidth + 'x' + innerHeight
 ```
-- `agent:true` 면 그 버튼을 눌러 끈다(ON이면 프롬프트가 채팅 세션으로 넘어가 전량 실패 → ref §5-1).
-- **(v8.6 · 2026-12-21 Flow 화면 변경) Flow 에이전트가 기본 ON 이다.** ON 이면 입력창 안내문이 「목표 설명」으로 바뀌고 `설정 트리거` 칩이 **빈 글자**로 보인다 — 이것을 "설정 칩·입력바가 없다"로 읽고 B 슬롯을 생략하지 않는다(12/21 3번 사고). 순서: ① `agent:true` 면 `Flow 에이전트` 버튼 `.click()` ② 1.5초 뒤 위 JS 를 **다시** 실행 ③ `agent:false` 이고 `chip` 이 `🍌 Nano Banana 3 crop_9_16 x2` 처럼 모델 이름을 보이면 정상(입력창 안내문은 「무엇을 만들고 싶으신가요?」). ④ 기본 비율이 9:16 이므로 아래대로 16:9 로 바꾼다. 끈 뒤에도 칩이 빈 글자면 그때만 원본 스크린샷 1장으로 확인하고 보고한다.
+- **Flow 에이전트가 기본 ON 이다**(켠 채 제출하면 프롬프트가 채팅 세션으로 넘어가 전량 실패 → ref §5-1). ON 이면 입력창 안내문이 「목표 설명」으로 바뀌고 `설정 트리거` 칩이 **빈 글자**로 보인다 — 이것을 "설정 칩·입력바가 없다"로 읽고 B 슬롯을 생략하지 않는다. 순서: ① `agent:true` 면 `Flow 에이전트` 버튼 `.click()` ② 1.5초 뒤 위 JS 를 **다시** 실행 ③ `agent:false` 이고 `chip` 이 `🍌 Nano Banana 3 crop_9_16 x2` 처럼 모델 이름을 보이면 정상(입력창 안내문은 「무엇을 만들고 싶으신가요?」). ④ 기본 비율이 9:16 이므로 아래대로 16:9 로 바꾼다. 끈 뒤에도 칩이 빈 글자면 그때만 원본 스크린샷 1장으로 확인하고 보고한다.
 - 이 버튼은 매 실행 다시 켜져 있을 수 있다 — 프로젝트를 열 때마다 확인한다.
 - `chip` 이 **아래 우선순위의 모델 + `x2`** 면 통과. 아니면 `설정 트리거` `.click()` → 원본 스크린샷 1장 → 모델 드롭다운에서 우선순위대로 고른다. 비율 **16:9**, 장수 **x2**, 모드 **이미지**. 칩 선택 즉시 반영(저장 버튼 없음).
-- **(v8.3) 모델 우선순위** — 모델마다 패널 하단 **「생성 시 0 크레딧이 사용됩니다」** 를 확인하고, 0크레딧인 것 중 위에서부터 고른다.
-  1. `Nano Banana Pro` — 목록에 있고 0크레딧일 때만. 2026-12-11부터 목록에서 사라졌다. 다시 나타나면 이것을 쓴다.
-  2. `Nano Banana 3` — 2026-12-11 실측 0크레딧, 출력 1344×756. **현재 기본 선택.**
+- **모델 우선순위** — 모델마다 패널 하단 **「생성 시 0 크레딧이 사용됩니다」** 를 확인하고, 0크레딧인 것 중 위에서부터 고른다.
+  1. `Nano Banana Pro` — 목록에 있고 0크레딧일 때만(지금은 목록에 없다. 다시 나타나면 이것을 쓴다).
+  2. `Nano Banana 3` — 출력 1344×756. **현재 기본 선택.**
   3. `Nano Banana 2.1` → `Nano Banana 2` — 위 둘이 없거나 크레딧이 들 때.
   - `Lite` 는 쓰지 않는다. 0크레딧 모델이 하나도 없으면 B 슬롯을 A·C로 바꾸고 보고한다.
   - 보고에는 사용한 모델을 매번 적고, 목록이 바뀌었으면 「Flow 모델 목록: …」 한 줄을 남긴다.
@@ -414,21 +408,20 @@ const a = Array.from(document.querySelectorAll('img')).filter(i => i.naturalWidt
 ```
 → 이어서 `screenshot`(scale 없이) 1장. 뷰포트가 넓으면 4장(2프롬프트분)이 한 화면에 들어온다.
 
-**채택 판정 — 2장 중 1장. 아래 「결함 7항목」(v8.0) 중 하나라도 걸리면 그 후보는 탈락**
+**채택 판정 — 2장 중 1장. 아래 「결함 7항목」 중 하나라도 걸리면 그 후보는 탈락**
 
 | # | 결함 | 확인 방법 |
 |---|---|---|
 | 1 | **신체 결손·복제** — 머리·목·팔이 없음, 손가락 6개, 같은 얼굴이 두 번 | 인물마다 머리→손 순서로 본다 |
-| 2 | **가짜 브랜드 글자** — 앞치마·컵·상자·간판에 실제 브랜드를 닮은 문자 (2026-11-28: 직원 앞치마) | 의복·포장·간판의 문자 |
-| 3 | **엉터리 한글·가짜 글자 (v8.4 무관용)** — 크기·초점과 상관없이 한글 자모로 보이는 글자가 있으면 실제 말이 되는지 읽는다. 하나라도 말이 안 되면 탈락 (2026-11-28 히어로 현수막, 2026-12-13 사용자 지적) | 간판·현수막·안내문·화면·포장·옷의 글자를 원본 크기로 읽는다 |
-| 4 | **뭉개진·지워진 얼굴** — 행인 얼굴이 흐림 처리된 것처럼 번짐 (2026-11-28 후보 3번) | 배경 인물 얼굴 |
+| 2 | **가짜 브랜드 글자** — 앞치마·컵·상자·간판에 실제 브랜드를 닮은 문자 | 의복·포장·간판의 문자 |
+| 3 | **엉터리 한글·가짜 글자 (무관용)** — 크기·초점과 상관없이 한글 자모로 보이는 글자가 있으면 실제 말이 되는지 읽는다. 하나라도 말이 안 되면 탈락 | 간판·현수막·안내문·화면·포장·옷의 글자를 원본 크기로 읽는다 |
+| 4 | **뭉개진·지워진 얼굴** — 행인 얼굴이 흐림 처리된 것처럼 번짐 | 배경 인물 얼굴 |
 | 5 | **장소 오인** — 다른 나라 사진으로 보임 / Nowhere | "다른 나라 기사에 넣어도 어색하지 않은가" |
 | 6 | **실물 오류** — 한국 고유 형태(도어락·지하철·케이크·버스)가 서구형 | 본문 묘사와 대조 |
 | 7 | **광고 화보 톤** — 완벽 대칭, 과포화, 매끈한 피부, 무결점 진열 | "폰으로 찍었다고 믿겠는가" |
 
 - 두 장 다 탈락이면 결함을 **물리적으로 막는 문장**을 넣은 수정 프롬프트로 1회만 재생성. 그래도 안 되면 그 슬롯은 A·C로 바꾸거나 생략.
-- **(v8.4) 한글 판독은 그리드 썸네일로 끝내지 않는다.** 업로드 후 §7.5에서 원본 파일 URL(`/wp-content/uploads/…webp`)을 임시 탭으로 열어 원본 크기 스크린샷으로 다시 읽는다. 한 글자라도 엉터리면 그 1장만 교체하고 舊 미디어는 「삭제 대기」.
-- 세부가 꼭 필요하면 Flow 탭이 아니라 **업로드 후 미리보기(§7.5)** 에서 크게 본다. 미리보기에서 결함이 발견되면 그 1장만 교체하고 舊 미디어는 「삭제 대기」.
+- **한글 판독은 그리드 썸네일로 끝내지 않는다.** 업로드 후 §7.5에서 원본 파일 URL(`/wp-content/uploads/…webp`)을 임시 탭으로 열어 원본 크기 스크린샷으로 다시 읽는다. 그 밖의 세부도 Flow 탭이 아니라 **업로드 후 미리보기(§7.5)** 에서 크게 본다. 한 글자라도 엉터리이거나 미리보기에서 결함이 발견되면 그 1장만 교체하고 舊 미디어는 「삭제 대기」.
 
 ### 5-4. 캡처 (1회 호출)
 
@@ -449,7 +442,7 @@ for (let k = 0; k < pick.length; k++) {
 out.join(' | ')     // 정상: 1344x756->1194 (Nano Banana 3) · 1376x768->1226 (Pro)
 ```
 - `1344x756`(Nano Banana 3)·`1376x768`(Pro)이 아니면 엉뚱한 카드다 — `pick` 재확인. 캡처 후에는 Flow 탭 navigate·새로고침 금지(`_img*` 소실).
-- **(v8.3) 업로드 크기**: Flow 컷은 우측 150px만 자르고 늘리지 않는다 → Nano Banana 3이면 **1194×756**, Pro면 1226×768. A 실사진·C 모션은 1226×768 그대로다. 5번 GSC 규격 점검은 두 값을 모두 정상으로 본다.
+- **업로드 크기**: Flow 컷은 우측 150px만 자르고 늘리지 않는다 → Nano Banana 3이면 **1194×756**, Pro면 1226×768. A 실사진·C 모션은 1226×768 그대로다. 5번 GSC 규격 점검은 두 값을 모두 정상으로 본다.
 
 ---
 
@@ -524,7 +517,7 @@ const G = {evClass: C(c0, /evidence-capture/g) + '>' + C(c, /evidence-capture/g)
 'st:' + d.status + ' fm:' + d.featured_media + ' stock:' + n + ' pts:' + pts.map(p => Math.round(p / c0.length * 100) + '%') + ' srcsetN:' + Object.entries(window._srcset).map(([k, v]) => k + '=' + v.srcset.split(',').length) + '\n' + Object.entries(G).map(([k, v]) => k + ':' + v).join(' ')
 ```
 
-**저장 조건 (하나라도 어긋나면 저장 금지)**: `evClass`·`evName`·`h2`·`table` 좌우 같음 · `ezToc 0>0` · `fig` 짝 일치 · `stock 0` · `dupImg 0` · `noAlt 0` · `vidAttr 0` · `photoCap`·`offCap` 각각 두 수 같음 · `noSrcset`·`noWH`·`noLoad` 0 · `srcsetN` 이미지마다 2 이상(mp4는 1이 정상 — 1이면 몇 초 뒤 재조회) · **`brandOff` 가 `n/a` 이거나 1 이상** — 브랜드 글인데 0이면 저장 금지, STEP 8-A로 「공식 이미지 미확보」 보고·알림 (v8.4).
+**저장 조건 (하나라도 어긋나면 저장 금지)**: `evClass`·`evName`·`h2`·`table` 좌우 같음 · `ezToc 0>0` · `fig` 짝 일치 · `stock 0` · `dupImg 0` · `noAlt 0` · `vidAttr 0` · `photoCap`·`offCap` 각각 두 수 같음 · `noSrcset`·`noWH`·`noLoad` 0 · `srcsetN` 이미지마다 2 이상(mp4는 1이 정상 — 1이면 몇 초 뒤 재조회) · **`brandOff` 가 `n/a` 이거나 1 이상** — 브랜드 글인데 0이면 저장 금지, STEP 8-A로 「공식 이미지 미확보」 보고·알림.
 
 ### 7-2. 저장 + 상태 복구 + 대표이미지 (1회)
 
@@ -597,7 +590,7 @@ const v = document.querySelector('article video'); if (!v) 'no video'; else { v.
 
 ### 8-B. 완료 보고 (글별 표)
 - 글 제목·Post ID·상태(시작→종료, 복구 여부)
-- 슬롯 표: 슬롯 · 유형(A/B/C) · media ID · 위치 % · 훅 문장 · 출처(실사진: 저작자·라이선스·페이지 / 모션: 템플릿·용량·검수 / Flow: 채택 번호·결함 7항목 결과)
+- 슬롯 표: 슬롯 · 유형(O/A/B/C) · media ID · 위치 % · 훅 문장 · 출처(실사진: 저작자·라이선스·페이지 / 모션: 템플릿·용량·검수 / Flow: 채택 번호·결함 7항목 결과)
 - STEP 2 분류, 가드 결과 요약, 대표이미지 결과, 스톡 교체 수
 - Flow 모델·크레딧 표시(폴백 여부) · Openverse 시도 결과(시도했을 때)
 - 다음 회차로 넘긴 모션 · 이번에 이어서 끝낸 모션(대기열 ID)

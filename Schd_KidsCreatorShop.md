@@ -11,7 +11,7 @@
   - 기존 컬렉션 제목 바꾸기: 제목은 사용자 확정본이다.
   - 블로그 글 수정, git 커밋, 자격증명 출력. 허브 글은 초안 파일까지만 만들고 임시저장·발행은 하지 않는다(STEP 8-H).
   - **11번·9번의 파일과 큐**(`creator_shop\` · `naver_blog\` 전체)를 고치거나 그 큐에 작업을 넣는 것. 예외는 STEP 1의 키즈 큐 서버 켜기 요청(`naver_blog\tasks\run\{RUN}_kids_server.json`) 하나뿐 — 12번 STEP 0 ⑧과 같다.
-- **상품을 고르는 원칙**: 글마다 1위 상품 1개(2026-11-26 사용자 선택). 1위가 쇼핑 커넥트에서 빠졌으면 같은 글의 다음 순위 상품. 이름이 비슷하다는 이유만으로 다른 상품을 등록하지 않는다(11번 2026-11-19 액정보호필름 사례). `match` 결과가 맞지 않으면 그 글은 건너뛰고 리포트에 적는다.
+- **상품을 고르는 원칙**: 글마다 1위 상품 1개. 1위가 쇼핑 커넥트에서 빠졌으면 같은 글의 다음 순위 상품. 이름이 비슷하다는 이유만으로 다른 상품을 등록하지 않는다. `match` 결과가 맞지 않으면 그 글은 건너뛰고 리포트에 적는다.
 
 ## 1. 경로와 도구
 
@@ -37,7 +37,7 @@
   - 서버가 꺼져 있으면 `{CR}\naver_blog\tasks\run\{RUN}_kids_server.json` ← `{"script":"kids_server_start.py"}`(9번 서버가 키즈 서버를 켠다) → 60초 뒤 키즈 로그에 `서버 시작`이 생기면 계속.
   - 작업을 넣고 5분 안에 `pending`에서 사라지지 않으면 STEP 9로 가서 `⛔ 키즈 큐 서버·확장 응답 없음`을 알리고 끝낸다(넣은 작업 파일은 남겨 둔다 — 켜지면 이어서 처리된다).
 
-## 2. 컬렉션 기준표 (2026-11-26 사용자 확정)
+## 2. 컬렉션 기준표 (사용자 확정)
 
 | 번호 | 제목 | 담는 기준(부모가 사는 상황) | 시즌 |
 |---|---|---|---|
@@ -50,18 +50,18 @@
 
 - **기본 1개 + 겹쳐 담기**(`state.also`): 한 글의 1위는 2~6번 중 기본 1곳에 담고, 성격이 겹치면 한 곳 더 담는다(예: 자석블럭 → 2 + 3). 시즌 달에는 1번에도 자동으로 담긴다.
 - 이미 아는 제품군은 `state.group_to_collection`을 그대로 쓴다. 처음 보는 제품군만 판단한다. 판단할 때 글의 `category`(`유아 4~7세`·`초등 8~10세`·`선물 시즌`)를 참고한다.
-- 1번 제목의 '리뷰 2만 개'는 2026-11-26 첫 7편의 분석 리뷰 합계(20,001개)다. 글이 늘면 합계도 늘어나므로 제목은 그대로 둔다.
+- 1번 제목의 '리뷰 2만 개'는 첫 7편의 분석 리뷰 합계(20,001개)다. 글이 늘면 합계도 늘어나므로 제목은 그대로 둔다.
 - 표에 없는 7번 이후 컬렉션(STEP 6에서 새로 만든 것)은 `state.collections`에 있다. 판단할 때 그것도 함께 본다.
 
 ## STEP 0. 같은 날 12번이 끝날 때까지 기다리기
 
-이 루틴은 02:40에 시작하지만 12번(02:00 시작)은 보통 2~3시간이 걸린다. 같은 날 12번이 쓴 글을 빠뜨리지 않으려고 먼저 12번 상태를 본다.
+같은 날 12번(02:00 시작)이 쓴 글을 빠뜨리지 않으려고 먼저 12번 상태를 본다.
 
 1. `kcshop.py status12 {날짜 YYYYMMDD}` (RUN에 `b`가 붙어도 날짜만 넣는다)
    - `done`(12번 `run_state.step` 8 이상 = 현황표 갱신 끝) → STEP 1로.
    - `running` → 기다린다: 클라우드 Bash에서 `sleep 540`(9분) 뒤 다시 `status12`. 셸이 없으면 `device_stage_files`로 `KB\run_state.json`을 가져와 `run`·`step`을 직접 본다.
    - `not_started` → 03:20까지는 같은 방법으로 기다린다(예약 실행이 늦게 뜨는 경우). 03:20이 지나도 그대로면 12번이 오늘 안 돈 것으로 보고 STEP 1로 간다(리포트에 `⚠️ 오늘 12번 실행 없음`).
-2. **마감 06:50 KST**(12번 마감과 같다 · 2026-12-23 07:30→06:50): 06:50이 되어도 `done`이 아니면 기다림을 멈추고, 그때까지 임시저장된 글만 처리한다. 리포트에 `⚠️ 12번 {step} 단계에서 미완료 — 남은 글은 다음 회차에 담김`을 적는다(다음 회차가 `state.posts`에 없는 글을 자동으로 다시 잡는다).
+2. **마감 06:50 KST**(12번 마감과 같다): 06:50이 되어도 `done`이 아니면 기다림을 멈추고, 그때까지 임시저장된 글만 처리한다. 리포트에 `⚠️ 12번 {step} 단계에서 미완료 — 남은 글은 다음 회차에 담김`을 적는다(다음 회차가 `state.posts`에 없는 글을 자동으로 다시 잡는다).
 3. 기다리는 동안에는 크리에이터샵 작업을 넣지 않는다(12번의 수집·업로드 작업과 확장을 나눠 쓰지 않도록).
 
 ## STEP 1. 새 글 찾기
@@ -81,7 +81,7 @@
 
 ## STEP 3. 컬렉션 정하기 (처음 보는 제품군만)
 
-- **12번이 먼저 정한 번호를 이어받는다(2026-12-24)**: 12번이 글 끝 블록에 쓴 컬렉션(`meta.json`의 `shop_collection.no`)은 `new`가 `collection`에 미리 채워 둔다. 글이 이미 그 컬렉션을 가리키므로, 제품군과 분명히 어긋날 때만 바꾸고 리포트에 적는다.
+- **12번이 먼저 정한 번호를 이어받는다**: 12번이 글 끝 블록에 쓴 컬렉션(`meta.json`의 `shop_collection.no`)은 `new`가 `collection`에 미리 채워 둔다. 글이 이미 그 컬렉션을 가리키므로, 제품군과 분명히 어긋날 때만 바꾸고 리포트에 적는다.
 
 `plan.json`에서 `collection`이 `null`인 글은 2번 기준표(+ `state.collections`의 새 컬렉션)로 판단해 번호를 넣는다(필요하면 `also`에 겹쳐 담을 번호 1개). 판단 기준은 "4~10세 아이를 둔 부모가 어떤 상황에서 이 물건을 찾는가"다.
 - 맞는 컬렉션이 **없으면** `state.collections`에 새 항목 `{"no": {다음 번호}, "title": "{새 제목}", "collectionId": null, "criteria": "{담는 기준}", "posts": []}`을 추가하고, 그 글의 `collection`에 새 번호를 넣는다. 같은 회차에 같은 상황의 글이 여럿이면 같은 번호로 묶는다.
@@ -95,14 +95,14 @@
 ## STEP 4. 상품 등록
 
 `kcshop.py queue-register {RUN}` → `wait` 반복. 결과 `inbox\kcshop_{RUN}\register_*.json`에서
-- `missing`이 있으면 그 이름만 한 번 다시 넣는다(`queue-register`를 다시 부르지 말고 `kcshop_{RUN}_19_retry.json`을 만든다 — 형식은 `register` 작업과 같고 `out`은 `register_9.json`, `search_queries`는 **기호(+ [] ())를 뺀 앞 낱말 2~3개**, `match_tokens`에 상품명의 특징 낱말 2~3개). 2026-11-26 첫 회차에 '빌리네집 비누 크런치 + 말랑이…'가 긴 검색어로는 안 잡히고 '빌리네집 비누 크런치'로 잡혔다.
+- `missing`이 있으면 그 이름만 한 번 다시 넣는다(`queue-register`를 다시 부르지 말고 `kcshop_{RUN}_19_retry.json`을 만든다 — 형식은 `register` 작업과 같고 `out`은 `register_9.json`, `search_queries`는 **기호(+ [] ())를 뺀 앞 낱말 2~3개**, `match_tokens`에 상품명의 특징 낱말 2~3개. 예: '빌리네집 비누 크런치 + 말랑이…' → '빌리네집 비누 크런치').
 - `registered`에 우리가 고르지 않은 상품(액세서리 등)이 새로 생겼으면 **지우지 말고** 리포트에 `⚠️ 잘못 등록 의심: {상품명} — 삭제 승인 필요`로 적는다.
 
 ## STEP 5. 컬렉션 담기
 
 `kcshop.py queue-add {RUN}` → `wait` 반복 → (새 컬렉션이 있으면 STEP 6을 먼저 끝내고) `kcshop.py apply {RUN}`.
 - `apply` 출력의 `added`에서 컬렉션마다 `saved: true`와 `missing`이 비었는지 확인한다.
-  - `missing`이 남은 컬렉션은 그 상품만 한 번 다시 넣는다: `kcshop_{RUN}_2{번호}_add.json` ← `{"type":"cshop","step":"collection_create","mode":"add","url":"https://cshop.naver.com/my/collections/{collectionId}","inbox":"kcshop_{RUN}","out":"add_{번호}.json","wait_ms":4500,"search_wait_ms":3500,"shop_id":"{creatorShopId}","collection_title":"{제목}","names":["{상품명 그대로}"],"queries":["{브랜드 등 앞 낱말 1~2개}"]}` (2026-11-26: 담기 창 검색도 '빌리네집' 한 낱말로 잡혔다). 다시 `apply` — 같은 회차를 여러 번 `apply`해도 결과가 합쳐져 같은 값이 나온다.
+  - `missing`이 남은 컬렉션은 그 상품만 한 번 다시 넣는다: `kcshop_{RUN}_2{번호}_add.json` ← `{"type":"cshop","step":"collection_create","mode":"add","url":"https://cshop.naver.com/my/collections/{collectionId}","inbox":"kcshop_{RUN}","out":"add_{번호}.json","wait_ms":4500,"search_wait_ms":3500,"shop_id":"{creatorShopId}","collection_title":"{제목}","names":["{상품명 그대로}"],"queries":["{브랜드 등 앞 낱말 1~2개}"]}`. 다시 `apply` — 같은 회차를 여러 번 `apply`해도 결과가 합쳐져 같은 값이 나온다.
   - `saved`가 false면 그 컬렉션 작업만 한 번 다시 넣는다(같은 작업, 이름 끝에 `_r`).
 - 컬렉션 하나는 최대 50개다. 45개를 넘으면 리포트에 `📦 {제목} 45개 넘음 — 나누기 제안`을 적는다.
 
@@ -125,7 +125,7 @@ STEP 3에서 `collectionId`가 `null`인 컬렉션을 추가했으면 이 회차
 
 작업 파일 `kcshop_{RUN}_40_check.json` ← `{"type":"cshop","step":"probe","url":"https://cshop.naver.com/wishnote_","inbox":"kcshop_{RUN}","out":"check.json","wait_ms":3000,"fetch":["https://gw-brandconnect.naver.com/creator-shop/query/creator-shops/1019624575833632/collections?limit=20","https://gw-brandconnect.naver.com/creator-shop/query/creator-shops/1019624575833632/products?limit=20"]}` → `wait` 뒤 컬렉션별 `productCount`가 `state.collections[].posts` 수와 맞는지, 상품 `paging.total`이 `state.posts` 중 `shop_name`이 있는 글 수와 맞는지 본다(차이가 나면 이유를 확인해 리포트에 적는다). 루틴 상태는 실제로 컬렉션에 담겼는지로 판단한다 — 작업이 돌았다는 것만으로 성공이라고 하지 않는다.
 
-## STEP 8-H. 컬렉션 허브 글 초안 (2026-12-24 사용자 지시)
+## STEP 8-H. 컬렉션 허브 글 초안
 
 컬렉션 하나를 통째로 소개하는 정리 글의 초안을 만든다. 검색에서 이 글로 들어온 사람을 우리 글과 컬렉션으로 나눠 보내는 글이다. **파일만 만든다** — 큐에 넣거나 임시저장·발행하지 않는다(공개 순서가 하루 1편으로 짜여 있어 올릴지는 사용자가 정한다).
 - **하는 때**: STEP 8까지 끝났고 06:30 전일 때만. 회차당 **1편**. 실패해도 이 루틴의 `result`에는 영향을 주지 않는다(리포트에만 적는다).

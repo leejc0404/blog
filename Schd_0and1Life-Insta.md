@@ -1,6 +1,6 @@
 # Schd_0and1Life-Insta — 블로그 글 → 인스타 릴스 제작·전달 루틴 (v5.2 · 2026-12-23)
 
-내용 기준은 지침 `0and1Life-Insta.md`가 정하고, 이 문서는 순서와 명령만 정한다. 옛 판(v2~v4.9) 규칙은 쓰지 않는다.
+내용 기준은 지침 `0and1Life-Insta.md`가 정하고, 이 문서는 순서와 명령만 정한다.
 
 **하는 일**: 블로그 글 1편에서 사람들이 궁금해할 것을 골라 20~30초 릴스로 풀어, 사용자가 바로 게시할 수 있게 전달한다. 목적은 블로그 유입이다.
 
@@ -60,7 +60,7 @@ curl -s "https://0and1life.com/wp-json/wp/v2/posts?status=publish&per_page=20&or
 3. `python3 tts.py` → Edge 음성 `ko-KR-SunHiNeural` 문장별 음성, `tts/timing.json`, `tts/words.json`, 총 길이와 음절 수. 30초나 190음절을 넘으면 덜 궁금한 질문부터 뺀다.
 4. **일레븐랩스**는 대본이 STEP 5 시험까지 통과한 뒤, 남은 크레딧이 넉넉할 때만 쓴다.
    - 조건: 남은 크레딧 − 글자 수 ≥ 300, 그리고 그 값을 다음 충전까지 남은 날로 나눠 하루 150 이상. 읽는 글이 175음절 이하일 것(넘으면 뒤로 갈수록 빨라진다). 하나라도 아니면 Edge 음성 그대로.
-   - 설정(사용자 확정): `eleven_multilingual_v2` · Suzy `RiILOnUDO6p7SKXkjTWr` · speed 1.2 · 대본 전체 1회 · 결과 1개. 받은 음성은 볼륨 외에 가공하지 않고, 다시 생성하지 않는다. 조립은 `relay\el\`의 `tts_el_full.py` → `level_sentences.py` → `mix.py`.
+   - 설정: `eleven_multilingual_v2` · Suzy `RiILOnUDO6p7SKXkjTWr` · speed 1.2 · 대본 전체 1회 · 결과 1개. 받은 음성은 볼륨 외에 가공하지 않고, 다시 생성하지 않는다. 조립은 `relay\el\`의 `tts_el_full.py` → `level_sentences.py` → `mix.py`.
 
 ## STEP 4. 화면과 렌더 (지침 4)
 
