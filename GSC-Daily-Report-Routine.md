@@ -273,7 +273,7 @@ GET /wp-json/wp/v2/posts?status={draft|future|publish|pending|trash}&per_page=30
 
 ### 8. 신규 사용자 / 스팸 흔적 🔴(신규 관리자) / 🟡(신규 일반 사용자)
 
-**확인 (v3 — REST 우선)**: `GET /wp-json/wp/v2/users?per_page=20&context=edit` — `context=edit` 를 붙여야 `email`·`roles`가 나온다. 정상은 **사용자 1명(본인, `leejcfo@gmail.com` / `administrator` + `bbp_keymaster`)** 이며 회원가입 차단(users_can_register=false) 상태다.
+**확인 (v3 — REST 우선)**: `GET /wp-json/wp/v2/users?per_page=20&context=edit` — `context=edit` 를 붙여야 `email`·`roles`가 나온다. 정상은 **본인 계정 2개**(`leejcfo@gmail.com` / `administrator` · 0and1life는 + `bbp_keymaster`, `leejc0404@gmail.com` / `editor` · 2026-12-31 사용자 확인)이며 회원가입 차단(users_can_register=false) 상태다. 이 2개는 보고하지 않는다. 그 밖의 계정이 생겼거나 `leejc0404@gmail.com` 의 권한이 `administrator` 로 바뀌었으면 이상으로 보고한다.
 (REST가 막히면 https://koreaplug.com/wp-admin/users.php · https://0and1life.com/wp-admin/users.php)
 
 **해결책**: ① 새 사용자의 권한을 확인한다 — 관리자면 침해 가능성이 높다 ② wp-admin > 설정 > 일반 > "누구나 등록할 수 있음" 체크가 풀려 있는지 확인하고, 켜져 있으면 해제 ③ 최근 게시글·페이지에 낯선 항목이 생겼는지 확인 ④ 관리자 계정이 추가됐다면 비밀번호 변경과 모든 세션 로그아웃을 권고한다. **사용자 삭제는 직접 하지 않고 사용자에게 맡긴다.** → `사용자필요`

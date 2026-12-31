@@ -24,7 +24,7 @@ PC 셸(`device_bash`)이 없으면 `device_stage_files`로 받아 클라우드�
 
 ## STEP 0. 준비
 
-1. 지침을 끝까지 읽는다: `curl -s "https://raw.githubusercontent.com/leejc0404/blog/main/0and1Life-Insta.md?cb=$(date +%s)"`. 첫 줄이 v5.2 미만이면 PC의 `blog\0and1Life-Insta.md`를 읽고 알림에 `📐 지침 커밋 필요`.
+1. 지침은 PC 판 `blog\0and1Life-Insta.md`를 끝까지 읽는다. 먼저 PC 셸에서 GitHub 판과 비교한다: `cd "$HOME/mnt/Claude/blog" && curl -sf "https://raw.githubusercontent.com/leejc0404/blog/main/0and1Life-Insta.md?cb=$(date +%s)" -o "$HOME/guide_gh.md" && { diff -q --strip-trailing-cr "$HOME/guide_gh.md" 0and1Life-Insta.md >/dev/null && echo 같음 || echo 다름; } || echo "GitHub 못 읽음"`. `다름`이면 알림에 `📐 지침 커밋 필요`를 적는다. 어느 경우든 PC 판을 따른다.
 2. 시작 시각(KST)을 기억한다. PC 셸에서:
 ```bash
 cd "$HOME/mnt/Claude/instagram/relay" && python3 ig.py me && python3 v5/measure.py && python3 v5/series.py
