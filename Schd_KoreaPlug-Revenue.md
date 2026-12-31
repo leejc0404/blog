@@ -198,6 +198,7 @@ curl -s -o /dev/null -w "WP %{http_code}\n" -u "$U:$P" "https://koreaplug.com/wp
 ### 3-1. 승인된 항목 실행
 
 - `amazon\config.json` 의 `amazon_tag` 가 **비어 있으면 링크를 넣지 않는다.** 승인된 B 항목은 `state.json` 에 "가입 대기"로만 표시한다.
+- **끝난 행사 글에는 넣지 않는다**(2027-01-01 사용자 승인). 제목·본문의 행사 종료일이 TODAY 보다 앞이면 승인된 자리라도 넣지 않고 `승인.md` 그 줄 끝에 ` → 보류(행사 종료 {종료일})` 를 적는다. 다음 회차에는 다시 시도하지 않는다. 해마다 열리는 행사라도 글이 새 연도로 고쳐진 뒤에만 다시 후보로 올린다. 이미 들어간 상품 블록은 빼지 않는다.
 - `amazon_tag` 가 있으면 승인된 자리마다:
   1. 백업 → 그 글의 지정 위치(H2 아래 첫 문단 뒤)에 상품 블록을 넣는다. 링크는 검색 링크 형식 `https://www.amazon.com/s?k={검색어}&tag={amazon_tag}` 를 쓰고 `rel="sponsored nofollow noopener"` 를 붙인다. **가격·별점·재고를 본문에 적지 않는다**(아마존 정책상 실시간이 아닌 가격 표기 금지).
   2. 그 글에 고지 문구가 없으면 첫 상품 블록 바로 위에 한 줄 넣는다: `As an Amazon Associate, KoreaPlug earns from qualifying purchases.`
@@ -205,7 +206,7 @@ curl -s -o /dev/null -w "WP %{http_code}\n" -u "$U:$P" "https://koreaplug.com/wp
 
 ### 3-2. 상품 자리 찾기 (최대 `B_PROPOSE_PER_RUN`곳)
 
-1. 클릭이 나는 글부터 본다: 최근 서치콘솔 28일 표(없으면 `koreaplug-revenue\state.json` 의 마지막 값)에서 클릭 상위 글 중 `placements.csv` 에 아직 없는 글.
+1. 클릭이 나는 글부터 본다: 최근 서치콘솔 28일 표(없으면 `koreaplug-revenue\state.json` 의 마지막 값)에서 클릭 상위 글 중 `placements.csv` 에 아직 없는 글. **행사 종료일이 지났거나 7일 안에 끝나는 행사 글은 건너뛴다**(`자리없음` 으로 적지 않고 그냥 넘긴다).
 2. 글 본문(REST)을 읽고 **독자가 그 순간 실제로 물건이 필요한 문장**을 찾는다. 예: 전압·플러그(→ Type C/F 어댑터), 하루 종일 지도·번역 사용(→ 보조배터리), 겨울 산행(→ 아이젠·핫팩), 찜질방·여행 세면(→ 여행용 파우치), K-뷰티 쇼핑 글(→ 그 제품군). **억지로 끼우지 않는다** — 글이 상품을 필요로 하지 않으면 그 글은 "자리 없음"으로 기록한다.
 3. `amazon\placements.csv` 에 행을 추가한다(헤더: `id,slug,h2,moment,product_type,amazon_query,shorts_slug,status,added`). `status` 는 `후보`. 같은 상품을 다룰 쇼츠가 있거나 만들 예정이면 `shorts_slug` 에 적는다.
 4. `승인.md` 의 `## B. 아마존` 아래에 `- [x] B-{YYYYMMDD}-{nn} | {slug} | {h2} | {product_type} | 검색어 "{amazon_query}"` 로 추가한다.
