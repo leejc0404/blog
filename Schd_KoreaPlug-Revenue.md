@@ -223,7 +223,7 @@ curl -s -o /dev/null -w "WP %{http_code}\n" -u "$U:$P" "https://koreaplug.com/wp
 
 아마존 어소시에이트(`koreaplug-20`) 판매 현황을 확인한다. 첫 판매 3건 기한은 **2027-04-18**이다.
 
-1. 앱 안 브라우저로 `https://affiliate-program.amazon.com/home` 을 열어 Summary(Total Ordered Items · Total Items Shipped · Clicks · Total Earnings)를 읽는다. 필요하면 View Full Report로 최근 30일 보고서를 본다.
+1. Claude in Chrome(자기 탭 그룹의 새 탭, 끝나면 닫는다)으로 `https://affiliate-program.amazon.com/home` 을 열어 Summary(Total Ordered Items · Total Items Shipped · Clicks · Total Earnings)를 읽는다. 필요하면 View Full Report로 최근 30일 보고서를 본다.
 2. 로그인 화면이 나오면 아무것도 누르지 않고 이 단계를 건너뛴다. STEP 9 보고 맨 위에 **"아마존 어소시에이트 로그인 필요"**를 적는다.
 3. 결과를 `state.json.amazon.sales` 에 `{checked: TODAY, ordered, shipped, clicks, earnings}` 로 덮어쓰고, `log.md` 해당 회차 줄에 `판매 {ordered}건·클릭 {clicks}` 를 덧붙인다.
 4. 직전 값보다 ordered 가 늘었으면 STEP 9 알림 맨 앞에 **"🎉 아마존 판매 발생"**을 적는다. 첫 판매라면 지급 방식을 Payoneer/Wise 미국 계좌로 바꾸라고 함께 적는다.
