@@ -71,6 +71,7 @@
 | 쇼츠 공정 (2026-12-12 모션그래픽) | `{CR}\shorts\` | `대본만들기.md`(SSOT · v2.0) · `motion\`(키트) · `bgm\` · `episodes.csv` · `out_{slug}_mg\` · `upload_{slug}.bat` · `shorts_upload.py`(비공개 업로드) — 옛 `pipeline.py`·`queue\`·`broll\` 는 쓰지 않음 |
 | 글 점검 도구 | `{CR}\gsc-ctr\rm_check.py` · `gsc-ctr\work\pubcheck.py` | Rank Math 근사 점검 · 공개 페이지(구글봇) 점검 — 옛 CTR 루틴 자산을 그대로 쓴다 |
 | 자격증명 | `{CR}\pw.txt` | `KOREAPLUG_WP_USER` · `KOREAPLUG_WP_APP_PASSWORD` — 값 출력 금지 |
+| 분석 대장 (2026-12-31) | `{CR}\blog\reports\KoreaPlug-분석대장.md` | 지금까지 한 분석 · 바꿔 본 것 · 판정 대기. 아래 「분석 대장」 규칙 |
 
 설정값(사용자만 수정):
 ```
@@ -94,6 +95,17 @@ Korea_Plug 채널은 **jc 계정으로 로그인된 Chrome** 에 있다. 이 Chr
 2. `https://studio.youtube.com/channel/UCUfedjYdbmQoSVVU5ELcjpg/videos/short` 를 연다.
 3. 화면 오른쪽 위에 `Korea_Plug` 가 보이는지 확인한다. 안 보이거나 "권한이 없습니다"가 나오면 `계정 전환` 에서 Korea_Plug 를 한 번 더 고른 뒤 2번을 다시 연다. 그래도 안 되면 `유튜브 미확인` 으로 적는다.
 4. 채널 전환 말고는 계정 로그인·로그아웃·채널 만들기·설정 저장을 하지 않는다. 로그인 화면이 나오면 아무것도 누르지 않는다.
+
+---
+
+## 분석 대장 (2026-12-31 사용자 지시)
+
+같은 분석과 같은 변경을 되풀이하지 않기 위한 규칙이다.
+
+- **새 제안 전에 읽는다.** STEP 1-2 · 3-2의 새 제안, STEP 7의 원인 설명, 이 문서를 고치자는 제안을 만들기 전에 `{CR}\blog\reports\KoreaPlug-분석대장.md`를 읽는다. 「2. 바꿔 본 것과 결과」에 이미 결과가 난 변경은 다시 제안하지 않는다. 「3. 판정을 기다리는 것」에 걸린 항목은 판정 전에 건드리지 않는다.
+- **한 일은 적는다.** 원인 분석을 했거나 글 여러 편에 걸친 새 종류의 변경을 시작했으면 대장 「1. 분석 기록」 맨 위에 한 줄(날짜 · 물은 것 · 결론 · 원문 위치)을 더한다. 승인함의 개별 항목 실행은 적지 않는다(`log.md`로 충분하다).
+- **일요일(STEP 7)** 에는 대장 「3. 판정을 기다리는 것」에서 판정일이 지난 줄을 `report-{TODAY}.md`의 「사용자 할 일」에 적는다. 판정 자체는 `Routine_KoreaPlug-Verdict.md`가 한다.
+- 대장의 줄은 지우지 않는다. git 커밋은 사용자가 한다.
 
 ---
 
