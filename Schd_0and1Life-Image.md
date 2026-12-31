@@ -485,7 +485,7 @@ window.addEventListener('message', async e => {
 const POST_ID = 0, SLOTS = [{n: '1', type: 'photo', h2: '섹션 제목 일부', cap: ''}];
 const d = await fetch('/wp-json/wp/v2/posts/' + POST_ID + '?context=edit&_fields=content,featured_media,status,date', {headers: {'X-WP-Nonce': window._nonce}}).then(r => r.json());
 const before = d.content.raw; window._finalContent = before; window._postId = POST_ID; window._origStatus = d.status; window._curFeatured = d.featured_media;
-window._byTag = {}; window._uploadedIds.forEach(u => { const m = u.tag.match(/-(hero|\d)\.webp$/); if (m) window._byTag[m[1]] = u; });
+window._byTag = {}; window._uploadedIds.forEach(u => { const m = u.tag.match(/-(hero|\d)(?:-\d{4})?\.webp$/); if (m) window._byTag[m[1]] = u; });
 const capH = t => t ? '\n    <figcaption style="font-size:13px;color:#777;margin-top:6px">' + t + '</figcaption>' : '';
 const imgH = (u, lazy) => '<img class="wp-image-' + u.id + '"' + (lazy ? ' loading="lazy" decoding="async"' : '') + ' style="width:100%;display:block;height:auto;border-radius:8px;" src="' + u.url + '" alt="' + u.alt + '" />';
 // (v8.6) 유튜브 — 공개 페이지는 플레이어, 편집 화면(blob:)은 썸네일. 오류 153 방지
@@ -494,7 +494,7 @@ const ytH = (id, t) => { const e = s => s.replace(/&/g, '&amp;').replace(/</g, '
     + "<a href='https://www.youtube.com/watch?v=" + id + "' target='_blank' rel='noopener' aria-label='유튜브에서 보기'><img src='https://i.ytimg.com/vi/" + id + "/hqdefault.jpg' alt=''><span><i></i></span></a>"
     + "<script>try{if(/^http/.test(parent.location.protocol))location.replace('https://www.youtube-nocookie.com/embed/" + id + "?rel=0')}catch(e){}</scr" + "ipt>";
   return '<iframe srcdoc="' + e(doc) + '" title="' + e(t) + '" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>'; };
-const mv = window._mv || {}; let c = before; const skipped = [];
+const mv = window._mv || {}; let c = before, off = 0; const skipped = [];
 // 뒤 슬롯부터 넣어야 앞 인덱스가 밀리지 않는다
 const pts = SLOTS.map(s => { const h = [...c.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)].find(m => m[1].includes(s.h2)); return h ? c.indexOf('</p>', h.index) + 4 : -1; });
 SLOTS.map((s, i) => [s, pts[i]]).sort((a, b) => b[1] - a[1]).forEach(([s, at]) => {
@@ -507,37 +507,45 @@ SLOTS.map((s, i) => [s, pts[i]]).sort((a, b) => b[1] - a[1]).forEach(([s, at]) =
   if (s.type === 'video' && s.vid) blk = '<figure class="ol-video" style="margin:20px 0">\n    <div style="position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000">' + ytH(s.vid, s.vtitle) + '</div>' + capH(s.cap) + '\n  </figure>';
   if (s.type === 'embed' && s.ig) blk = '<figure class="ol-video" style="margin:20px 0">\n    <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/' + s.ig + '/" data-instgrm-version="14" style="max-width:540px;width:100%;margin:0 auto"></blockquote>\n    <script async src="https://www.instagram.com/embed.js"></script>' + capH(s.cap) + '\n  </figure>';
   if (!blk) return skipped.push(s.n + ':' + s.type);
+  if (s.type === 'official') off++;
   c = c.slice(0, at) + '\n  ' + blk + c.slice(at);
 });
-// 스톡 교체 — 첫째는 히어로(fetchpriority, lazy 금지), 둘째부터는 남은 본문 이미지
-const hero = window._byTag['hero']; let k = 0;
+// 스톡 교체 — 첫째는 히어로(fetchpriority, lazy 금지), 둘째부터는 올렸지만 SLOTS에 넣지 않은 본문 이미지
+const hero = window._byTag['hero'], rest = Object.keys(window._byTag).filter(t => t !== 'hero' && !SLOTS.some(s => s.n === t)).sort().map(t => window._byTag[t]); let k = 0;
 if (hero) c = c.replace(/<img[^>]*>/g, t => {
-  if (!/unsplash\.com|pexels\.com|pixabay\.com|FEATURED_IMAGE/.test(t) || ++k > 1) return t;
-  t = t.replace(/src="[^"]*"/, 'src="' + hero.url + '"').replace(/alt="[^"]*"/, 'alt="' + hero.alt + '"');
-  t = /class="/.test(t) ? t.replace(/class="([^"]*)"/, 'class="$1 wp-image-' + hero.id + '"') : t.replace('<img', '<img class="wp-image-' + hero.id + '"');
+  if (!/unsplash\.com|pexels\.com|pixabay\.com|FEATURED_IMAGE/.test(t)) return t;
+  const first = ++k === 1, u = first ? hero : rest.shift(); if (!u) return t;
+  t = t.replace(/src="[^"]*"/, 'src="' + u.url + '"').replace(/alt="[^"]*"/, 'alt="' + u.alt + '"');
+  t = /class="/.test(t) ? t.replace(/class="([^"]*)"/, 'class="$1 wp-image-' + u.id + '"') : t.replace('<img', '<img class="wp-image-' + u.id + '"');
+  if (!first) return /loading=/.test(t) ? t : t.replace('<img', '<img loading="lazy" decoding="async"');
   return /fetchpriority=/.test(t) ? t.replace(/\sloading="lazy"/, '') : t.replace('<img', '<img fetchpriority="high"');
 });
-window._newContent = c;
-const n = (s, re) => (s.match(re) || []).length, A = before, B = c;
+window._newContent = c; window._off = off; window._skipped = skipped;
+// 검증 — 헤더를 병합·정규화한 뒤에도 window._guard() 를 다시 불러 저장 허가(_saveOk)를 새로 받는다
+window._guard = () => {
+const n = (s, re) => (s.match(re) || []).length, A = window._finalContent, B = window._newContent;
 const G = {evC: [n(A, /evidence-capture/g), n(B, /evidence-capture/g)], blocks: [n(A, /<!-- wp:/g), n(B, /<!-- wp:/g)],
   ezToc: [n(A, /ez-toc-/g), n(B, /ez-toc-/g)], toc: [n(A, /\[ez-toc\]/g), n(B, /\[ez-toc\]/g)], h1: [n(A, /<h1/g), n(B, /<h1/g)],
   h2: [n(A, /<h2/g), n(B, /<h2/g)], table: [n(A, /<table/g), n(B, /<table/g)], img: [n(A, /<img/g), n(B, /<img/g)],
-  stock: [n(A, /unsplash\.com|FEATURED_IMAGE/g), n(B, /unsplash\.com|FEATURED_IMAGE/g)]};
+  stock: [n(A, /unsplash\.com|pexels\.com|pixabay\.com|FEATURED_IMAGE/g), n(B, /unsplash\.com|pexels\.com|pixabay\.com|FEATURED_IMAGE/g)]};
 const flags = {figPair: n(B, /<figure/g) === n(B, /<\/figure>/g), dupImg: (B.match(/src="[^"]*"/g) || []).length - new Set(B.match(/src="[^"]*"/g)).size,
   noAlt: n(B, /<img(?![^>]*alt=)/g), noWpCls: (B.match(/<img[^>]*>/g) || []).filter(x => /(0and1life|evidence)-/.test(x) && !/wp-image-\d+/.test(x)).length,
   heroLazy: (B.match(/<img[^>]*>/g) || []).filter(x => /fetchpriority="high"/.test(x) && /loading="lazy"/.test(x)).length,
   absCap: n(B, /<figcaption[^>]*position\s*:\s*absolute/g), fixed26: n(B, /font-size:26px/g), svgAdded: n(B, /<svg/g) - n(A, /<svg/g),
   video: n(B, /class="ol-(motion|video)"/g)};
-const same = ['evC', 'blocks', 'toc', 'h1', 'h2', 'table'].every(x => G[x][0] === G[x][1]);
+const same = ['blocks', 'toc', 'h1', 'h2', 'table'].every(x => G[x][0] === G[x][1]) && G.evC[1] === G.evC[0] + window._off;   // 이번에 넣은 공식 이미지 수만큼만 는다
 const ok = same && G.ezToc[1] === 0 && flags.figPair && !flags.dupImg && !flags.noAlt && !flags.noWpCls && !flags.heroLazy
   && !flags.absCap && !flags.fixed26 && flags.svgAdded === 0 && flags.video <= 1;
 window._saveOk = ok;
-(ok ? 'GUARD PASS' : 'GUARD FAIL') + ' skipped:' + (skipped.join(',') || 'none') + ' | '
-  + Object.entries(G).map(([a, v]) => a + ' ' + v[0] + ' to ' + v[1]).join(' ; ') + ' | ' + Object.entries(flags).map(([a, v]) => a + ' ' + v).join(' ; ')
+return (ok ? 'GUARD PASS' : 'GUARD FAIL') + ' skipped:' + (window._skipped.join(',') || 'none') + ' | '
+  + Object.entries(G).map(([a, v]) => a + ' ' + v[0] + ' to ' + v[1]).join(' ; ') + ' | ' + Object.entries(flags).map(([a, v]) => a + ' ' + v).join(' ; ');
+};
+window._guard()
 ```
 
 - `GUARD FAIL`이면 저장하지 않는다. 원인을 고쳐 다시 조립한다.
-- 히어로 figure가 **제목 오버레이형(A형 · `figure > figcaption > h1`)**이면 그대로 둔다. 제목이 단색 박스에 따로 있는 B형이거나 `position:absolute` 캡션(C형)이면 → 부록 §7-2.6·§7-2.6b로 병합·정규화한 뒤 다시 검증한다.
+- 히어로 figure가 **제목 오버레이형(A형 · `figure > figcaption > h1`)**이면 그대로 둔다. 제목이 단색 박스에 따로 있는 B형이거나 `position:absolute` 캡션(C형)이면 → 부록 §7-2.6·§7-2.6b로 병합·정규화한 뒤 부록 2.9와 `window._guard()`로 다시 검증한다. `GUARD PASS`가 나와야 7-2로 저장할 수 있다.
+- 출력의 `stock` 뒤쪽 숫자가 0이 아니면 바꿀 본문 이미지가 모자라 스톡이 남은 것이다. 저장은 하되 STEP 8에 `스톡 {n}장 남음`을 🔴로 적는다. 스톡 자리에 쓸 본문 이미지는 `SLOTS`에 넣지 않는다.
 - 헤더 메타 줄의 "읽는 데 약 N분"은 B·C형을 정규화할 때만 뺀다. A형 글에서는 보고만 한다.
 
 **7-2. 저장 + 상태 보존 + 대표이미지 + 재확인 (한 호출)**

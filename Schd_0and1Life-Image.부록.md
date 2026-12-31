@@ -638,9 +638,9 @@ window._norm
 const before = window._finalContent, after = window._newContent;
 const cnt = (s, re) => (s.match(re) || []).length;
 window._evGuard = {
-  evClass: cnt(before, /evidence-capture/g) + '->' + cnt(after, /evidence-capture/g),  // 좌우 같아야 함
-  evName:  cnt(before, /\/evidence-/g)      + '->' + cnt(after, /\/evidence-/g),       // 좌우 같아야 함
-  pubSrc:  cnt(before, /go[-_.]kr/g)        + '->' + cnt(after, /go[-_.]kr/g),         // 좌우 같아야 함
+  evClass: cnt(before, /evidence-capture/g) + '->' + cnt(after, /evidence-capture/g),  // 이번에 넣은 official 수(window._off)만큼만 늘어야 함
+  evName:  cnt(before, /\/evidence-/g)      + '->' + cnt(after, /\/evidence-/g),       // 이번에 넣은 evidence- 파일 수만큼만 늘어야 함
+  pubSrc:  cnt(before, /go[-_.]kr/g)        + '->' + cnt(after, /go[-_.]kr/g),         // 줄면 안 됨(이번에 넣은 공식 이미지 파일명·주소만큼은 늘 수 있다)
   blocks:  cnt(before, /<!-- wp:/g)         + '->' + cnt(after, /<!-- wp:/g),          // 좌우 같아야 함
   ezToc:   cnt(before, /ez-toc-/g)          + '->' + cnt(after, /ez-toc-/g),           // 양쪽 다 0이어야 함 (렌더링 흔적)
   tocSc:   cnt(before, /\[ez-toc\]/g)      + '->' + cnt(after, /\[ez-toc\]/g),       // (2026-11-27) 목차 숏코드 — 좌우 같아야 함(보통 1->1)
@@ -668,7 +668,7 @@ window._evGuard = {
   videoOk: (after.match(/<video[^>]*>/g) || []).filter(x => !/autoplay/.test(x) || !/muted/.test(x) || !/playsinline/.test(x) || !/poster="/.test(x)).length, // (v7.3) 0이어야 함
   svgAdded: cnt(after, /<svg/g) - cnt(before, /<svg/g)          // (v7.3) 0이어야 함 — 인라인 SVG를 새로 넣지 않는다
 };
-Object.entries(window._evGuard).map(([k, v]) => k + ': ' + v).join('\n')
+window._guard() + '\n' + Object.entries(window._evGuard).map(([k, v]) => k + ': ' + v).join('\n')   // 첫 줄이 GUARD PASS 여야 7-2 저장이 풀린다
 ```
 
 ⛔ 위 검증(2.6·2.6b를 수행한 뒤의 재검증)에서 코드 주석의 기대값과 하나라도 어긋나면 **저장하지 않는다.** 원인을 해결한 뒤 다시 만든다.

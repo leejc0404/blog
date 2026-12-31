@@ -7,7 +7,7 @@
 > - 클라우드에서 막히는 곳: `huggingface.co` · `generativelanguage.googleapis.com` · 일부 기관 사이트. `rembg` 모델(GitHub)·npm·pip·Edge 음성은 된다. 판매처 이미지 서버 `shop-phinf.pstatic.net` 은 클라우드(403)·PC 셸(000) 둘 다 막힐 때가 있다 — 클라우드 curl 을 먼저 한 번 해 보고, 안 되면 STEP S 3번 '상세 이미지 가져오기'로.
 > - 폴더 접근 요청은 하지 않는다. 사람이 없는 시간에 실행된다 — 승인이 필요한 호출을 불필요하게 하지 않는다.
 
-**이 루틴이 하는 일**: 9번(aipick-weekly)·12번(kidspick-weekly)이 만든 **리뷰 분석 글의 상품**으로 20초 안팎 세로 영상을 만들어 **같은 이름의 캡션 txt 와 함께** 구글 드라이브에 올린다. **15번은 분홍 양 '몽이' 가족이 사는 이야기**, **16번은 엄마가 말하는 가족 장면 이야기(실사)** 다. 목표는 하나 — **첫 1.5초에 멈추게 하고, 끝에서 상품을 누르게** 하는 것. 보는 사람은 구매력 있는 40~60대(kids 는 부모·조부모)다.
+**이 루틴이 하는 일**: 9번(aipick-weekly)·12번(kidspick-weekly)이 만든 **리뷰 분석 글의 상품**으로 20초 안팎 세로 영상을 만들어 **같은 이름의 캡션 txt 와 함께** PC 작업 폴더에 둔다(네이버 클립 업로드는 18번 크롬 확장). **15번은 분홍 양 '몽이' 가족이 사는 이야기**, **16번은 엄마가 말하는 가족 장면 이야기(실사)** 다. 목표는 하나 — **첫 1.5초에 멈추게 하고, 끝에서 상품을 누르게** 하는 것. 보는 사람은 구매력 있는 40~60대(kids 는 부모·조부모)다.
 
 **지금 쓰는 사용자 결정** — 아래가 문서의 다른 줄과 다르면 아래가 우선한다.
 
@@ -45,13 +45,13 @@
 - **'리뷰리뷰' 하지 않는다** — 후기를 한 줄씩 읽어 주는 대본 금지. 순위·리뷰 수만 읊지 않는다. 한 사람의 짧은 이야기로 만든다.
 - **마트 전단·가격 비교 글은 만들지 않는다** — 제목에 `(네이버 리뷰` 가 있는 리뷰 분석 글만. 건너뛸 때 알림 없음.
 - **훅**: 0프레임부터 움직이고 첫 1.5초에 멈추게 한다. kids 는 부모의 걱정·바람을 묻고, 꾸짖는 말·부정 명령("뛰지 마")·그 나이 아이에게 실제로 하지 않을 말은 쓰지 않는다.
-- **드라이브까지만**: 영상 `{이름}.mp4` + 캡션 `{이름}.txt` 를 한 쌍으로 올린다(STEP 8). 크기 때문에 화질을 낮추거나 재압축하지 않는다.
+- **PC 폴더까지만**: 영상 `{이름}.mp4` + 캡션 `{이름}.txt` 를 한 쌍으로 둔다(STEP 8). 크기 때문에 화질을 낮추거나 재압축하지 않는다.
 - **붙여넣기용 설명**: 완료 알림과 채팅 답변 맨 끝에 항상(STEP 9).
 - **업로드 제목 맨 앞 = 검색어.** `upload.json.title`·캡션 txt 첫 줄은 **블로그 글의 제목 키워드 `KW`** 로 시작한다. `KW` = 소재 폴더 `meta.json.title_kw`(없으면 블로그 제목의 첫 쉼표 앞 구절 · 예: `청아한복`, `변기 부속품 교체`). 글자·띄어쓰기를 바꾸지 않고 그대로, 바로 뒤에 쉼표, 그 뒤에 지금까지 쓰던 말을 잇는다. 영상 화면의 제목·대본·훅은 지금 그대로다(화면에 상품 이름을 넣지 않는 15번 규칙도 그대로) — 바뀌는 것은 올리는 글의 제목뿐이다. 형식·구성이 또 바뀌어도 이 줄은 남긴다(클립 조회의 대부분이 네이버 통합 검색에서 온다). 문서의 다른 줄·견본과 다르면 이 줄이 우선한다.
 - **화면 가림 구역**(1080×1920): 글자·상품·숫자는 **x 80~900 · y 320~1440** 안에만. y 1440 아래에는 아무 글자도 두지 않는다(스티커 자리). 몽이 키트의 자막·끝 카드·제목은 이미 이 안에 맞춰져 있다 — 자리를 옮기지 않는다.
 
 **절대 지키는 것**
-- **네이버 클립에는 올리지 않는다.** 완성 영상과 캡션 txt 는 구글 드라이브 `naver_clip` 폴더에만 올린다(비공개 개인 폴더 — 공유 설정을 바꾸지 않는다). 네이버 클립 게시는 사용자의 PC 크롬 확장이 스스로 08:00 공개로 예약한다(`Schd_ClipUpload.md`). 이 루틴은 확장을 실행하거나 조작하지 않는다.
+- **네이버 클립에는 올리지 않는다.** 완성 영상과 캡션 txt 는 PC 작업 폴더에만 둔다(구글 드라이브에도 올리지 않는다). 네이버 클립 게시는 사용자의 PC 크롬 확장이 스스로 08:00 공개로 예약한다(`Schd_ClipUpload.md`). 이 루틴은 확장을 실행하거나 조작하지 않는다.
 - 9번·12번의 파일(`naver_blog\`, `kids_blog\`)·큐·블로그 글·크리에이터샵은 **읽기만** 한다.
 - 삭제(PC 파일·클립·네이버 콘텐츠)는 하지 않는다. 필요해 보이면 알림으로 묻는다.
 - 좋아요·팔로우·댓글·DM 금지(레퍼런스 스캔은 읽기 전용).
@@ -75,7 +75,7 @@
 | 견본 영상 | `{CR}\naver_clip\2026-12-24_aipick_top-load-washer\v6_mong\` | 사용자가 확정한 느낌 — `2026-12-24_aipick_top-load-washer_v3.mp4` · 표정 모음 `mong_character_sheet.png` |
 | 내레이션(초안 · 16번 완성본) | `{CR}\naver_clip\_tools\scene_story_v1\narr.py` | Edge SunHi, 낱말 시각 기록 — 대본을 고치고 시험하는 동안, 16번 완성본, 그리고 STEP V 조건이 안 될 때 |
 | 내레이션(15번 완성본) | ElevenLabs MCP(STEP V) · 정리 `{CR}\naver_clip\_tools\el\el_level.py` | 설정은 STEP V 표 · 회차 폴더 `eleven\`(`full.mp3`·`words.json`·`sentences.json`·`narr_el.wav`·`manifest.json`) |
-| 업로드 폴더 | 구글 드라이브 `naver_clip` (folder id `1TKOhyXntKPEDlLSLGla8IgN8rwCa1AOs` · https://drive.google.com/drive/folders/1TKOhyXntKPEDlLSLGla8IgN8rwCa1AOs) | 파일 이름 `{YYYY-MM-DD}_{src}_{영문 slug}.mp4` = PC 작업 폴더 이름 + `.mp4` (예: `2026-11-28_aipick_neck-warmer.mp4`) · **캡션은 영상과 같은 이름에 확장자만 `.txt`** · **영상 크기 제한 없음** — 경로는 STEP 8 ③ |
+| 올릴 한 쌍 | PC `{CR}\naver_clip\{작업 폴더}\` 맨 위 | 파일 이름 `{YYYY-MM-DD}_{src}_{영문 slug}.mp4` = PC 작업 폴더 이름 + `.mp4` (예: `2026-11-28_aipick_neck-warmer.mp4`) · **캡션은 영상과 같은 이름에 확장자만 `.txt`** · 영상 크기 제한 없음(STEP 8) |
 | 12번 공개 기록 | `https://rss.blog.naver.com/wishnote_.xml` 의 `pubDate`(KST) · 소재 폴더는 `kids_blog\out\*\제목.txt` 로 맞춤 | 16번 소재 선택(STEP 1-K) — 읽기만 |
 | 장면 이야기 키트(16번 기본 S-D) | `{CR}\naver_clip\_tools\scene_story_v1\` — `narr.py`(문장 목록 `L`·간격 `GAP` → Edge 음성 · 첫 시작 `t=0.3` · `timing.json`·`narr.wav`) · `render.py`(PIL 30fps · 장면 목록 `S` 와 끝 장면 가격 문구를 회차마다 바꾼다) | 견본 회차 `naver_clip\2026-12-19_kids_magnetic-chess-story\dad_story\` |
 
@@ -346,49 +346,27 @@ sed -i "/^m=mus/i q_=np.ones(N)\nfor a,b in json.load(open('mute.json')): q_[int
 - ledger(15번): `clips["aipick:{폴더}:story"] = {date, status:"ready", structure:"MONG", format:"mong_v1", title, kw, hook:"{첫 문장}", bg:["living","laundry",…], mood, seed, cuts:{전환 수}, hero:"{바뀐 가족}", dur_s, audio:"edge"|"elevenlabs", audio_credits, lead_s, ai_images:0, blind:"{점수}"}`.
 - ledger(16번): `clips["kids:{폴더}:{1위 key}"]` 에 `structure:"D" · format:"scene_story_v1" · audio:"edge" · lead_s:0.3 · ai_images:n · hook · title · kw · dur_s · blind`.
 
-## STEP 8. 업로드 — 구글 드라이브 (네이버 클립에는 올리지 않는다)
-1. 파일 이름 `NAME = {작업 폴더 이름}.mp4`(예: `2026-11-29_kids_dino-toy.mp4` — 날짜 = 이 회차 실행일 KST, slug = 영문 소문자·하이픈).
-2. Google Drive 커넥터로 폴더 `1TKOhyXntKPEDlLSLGla8IgN8rwCa1AOs` 의 자식 목록을 읽어 같은 이름이 있는지 본다. 있으면 덮어쓰거나 지우지 않고 `…_v2.mp4`(그다음 `_v3`)로 올린다.
-3. **영상 크기 제한 없음 — 크기에 맞춰 경로를 고른다.** 영상의 길이·화질·비트레이트는 렌더에서 정한 그대로 둔다. 먼저 PC 작업 폴더의 `reel-final.mp4` 크기(바이트)와 SHA-256 을 PC 셸에서 잰다(`device_commit_files` 로 내려간 파일은 클라우드 사본과 해시가 다를 수 있다 — 해시는 **올릴 그 파일**에서 잰다).
-   - **③-A 커넥터(약 7MB 이하)** 몽이 영상은 보통 5~8MB 라 먼저 이 길로 한 번 해 본다: 클라우드 사본을 `create_file`(`parentId` = 위 폴더, `contentMimeType: "video/mp4"`, `disableConversionToGoogleType: true`, `base64Content` = 파일 참조 `sha256:{그 파일의 해시}:{절대경로}`)로 올린다.
-   - **③-B 브라우저(③-A 한도 초과 또는 ③-A 가 '한도 초과'로 거절)**:
-     1. 클라우드에서 `reel-final.mp4` 를 `/mnt/user-data/outputs/clip-{날짜}-{src}/{NAME}` 으로 복사한다. **`file_upload` 경로는 이 클라우드 출력 경로**다(PC 경로 `C:\…` 는 "읽을 수 없는 파일"로 거절된다).
-     2. Claude in Chrome: `tabs_context_mcp` → 새 탭에서 `https://drive.google.com/drive/folders/1TKOhyXntKPEDlLSLGla8IgN8rwCa1AOs` 를 연다.
-     3. 파일 선택 창이 뜨지 않게 `javascript_tool` 로 먼저 막는다: `window.__origClick = HTMLInputElement.prototype.click; HTMLInputElement.prototype.click = function(){ if (this.type === 'file') { window.__lastFileInput = this; if (!this.isConnected) { this.style.display='none'; document.body.appendChild(this); } return; } return window.__origClick.apply(this, arguments); }`
-     4. 화면의 `새로 만들기`(+ 신규) → 메뉴 `파일 업로드` 를 누른다(창은 막혀 있어 열리지 않고 숨은 `input[type=file]` 만 생긴다). `find` 로 그 `file-input` 의 ref 를 찾아 `file_upload`(paths = 1번 경로)로 올린다.
-     5. 오른쪽 아래 '업로드 완료'가 보일 때까지 기다린 뒤 `HTMLInputElement.prototype.click = window.__origClick` 로 되돌리고 탭을 닫는다. ⚠️ `file_upload` 한 호출 한도는 **3.8MB** 다 — 영상이 이보다 크면 ③-B 를 건너뛰고 바로 ③-B2.
-   - **③-B2 분할 결합(③-A 가 거절한 때)** — 재압축 없이 올린다:
-     1. 클라우드: 세션 시작 폴더(`/home/claude`) 아래 새 폴더에서 `split -b 3500000 -d -a1 reel-final.mp4 {slug}.part`(출력 폴더의 파일은 `file_upload` 가 거절할 때가 있다) → `cat {slug}.part* | sha256sum` 이 원본 해시와 같은지 확인.
-     2. Claude in Chrome 새 탭에서 드라이브 폴더를 열고 `javascript_tool` 로 ③-B 3번의 클릭 막기 + 조각 수만큼 `<input type=file id=cpart{i} aria-label="cpart{i} upload">` 를 붙인다(화면 왼쪽 위 고정).
-     3. `find` 로 각 input ref → `file_upload` 로 조각을 하나씩(한 호출 3.8MB 미만).
-     4. `javascript_tool`: `window.__f = new File([...조각 files], '{NAME}', {type:'video/mp4'})` → `crypto.subtle.digest('SHA-256', …)` 값이 원본 해시와 같은지 **같음/다름만** 반환(해시 문자열을 그대로 돌려받으면 도구가 막는다).
-     5. `신규` → `파일 업로드`(창은 막혀 있음) → `window.__lastFileInput` 에 `DataTransfer` 로 `__f` 를 넣고 `change` 이벤트 → 오른쪽 아래 '업로드 완료' 확인.
-     6. 클릭 원복·임시 input 제거 → 탭 닫기 → `search_files` 로 이름·바이트 확인. `drive.route = "browser-split"`.
-   - **③-C 사용자 몫(③-B·③-B2 를 모두 쓸 수 없을 때)**: 영상은 PC 작업 폴더에 `{NAME}` 으로 둔다. 이것은 **실패가 아니다** — ledger `status: "ready_manual_upload"`, 알림 첫 줄에 `📤 드라이브 수동 업로드 필요 {NAME} ({크기}MB)` 를 쓴다.
-   - 올린 뒤(③-A·③-B) Google Drive 커넥터 `search_files`(`parentId = '{폴더 id}' and title contains '{slug}'`)로 이름·크기(바이트)가 올린 파일과 맞는지 확인한다.
-4. ③-A·③-B·③-B2 가 오류로 실패하면 같은 경로로 1회 재시도 → 그래도 실패면 다음 경로(③-A → ③-B → ③-B2 → ③-C)로 내려간다. ③-C 에 이르면 PC 작업 폴더의 영상은 그대로 두고 알림에 이유를 한 줄 적는다.
-5. **캡션 txt — 영상과 한 쌍.** 드라이브에 올린 영상 이름에서 `.mp4` 를 `.txt` 로 바꾼 이름을 쓴다(영상이 `…_v2.mp4` 면 캡션도 `…_v2.txt`).
-   - 내용 = STEP 9 의 붙여넣기용 블록과 똑같이: `upload.json.title` → 빈 줄 → `upload.json.description` 전체(마지막 줄 = 광고·수수료 고지). `제목:`·상품명 안내·파일 설명 같은 다른 말은 넣지 않는다. UTF-8.
-   - PC 작업 폴더 맨 위에도 **최종 영상과 캡션을 같은 이름 한 쌍**으로 둔다(예: `2026-12-27_aipick_lift-up-bed.mp4` + `.txt` · 다시 만든 편은 `…_v2.mp4` + `…_v2.txt`). 18번이 이 한 쌍을 올린다.
-   - 올리기: Google Drive 커넥터 `create_file`(`title` = txt 이름, `parentId` = 위 폴더, `contentMimeType: "text/plain"`, `disableConversionToGoogleType: true`, `textContent` = 내용). `disableConversionToGoogleType` 을 빼면 구글 문서로 바뀌므로 꼭 넣는다. 같은 이름의 txt 가 이미 있으면 다시 올리지 않는다.
-   - 영상이 ③-C(수동)로 끝나도 캡션 txt 는 올린다. 영상을 `_v2` 로 다시 올리면 캡션도 `_v2` 로 새로 올린다.
-   - `search_files` 로 mp4·txt 두 이름이 함께 있는지 확인한다. txt 실패는 1회 재시도 → 그래도 안 되면 영상은 완료로 두고 알림에 `📝 캡션 txt 업로드 실패 — PC 작업 폴더에 있음` 을 적는다(실행 기록 `result: "부분"`).
-6. `upload.json` 에 `drive = {name, file_id, url, route: "connector"|"browser"|"browser-split"|"manual", bytes}` 와 `caption = {name, file_id}` 를 더하고, ledger `upload = {drive_name, drive_url, date, route}`·`status = "uploaded"`(시험 7 미만이면 `"uploaded_low"` · ③-C 면 `"ready_manual_upload"`).
-7. **15번·16번 모두 확장이 올리므로 사용자가 폰에서 다시 올리지 않는다(두 번 올라가는 것 방지).** 아래는 확장이 멈춘 날에만 쓰는 직접 올리는 방법: 드라이브에서 영상을 폰에 받아 네이버 앱으로 클립 업로드 → **이미지 스티커**: 올리기 전 편집 화면 '스티커 → 정보 스티커 → 쇼핑'에서 `upload.json.product.short`(또는 `connect_pid`)로 상품 1개를 고르고 **스티커 자리(왼쪽 아래, 끝 ▼ 화살표 바로 아래)** 에 놓는다 → '새 동영상' 화면의 **정보태그**에도 같은 상품(정보태그는 왼쪽 아래 상품 이름 버튼으로 붙는다) → `upload.json` 의 제목·설명·해시태그 붙여넣기 · 커버 = 1.6초 장면 · 전체 공개는 끄고 먼저 확인 · AI 활용 켜기(음성이 AI) · **광고·협찬 표시는 반드시 켜진 그대로**. 이미 올린 클립은 '수정 → 고급'에서 스티커를 붙인다.
-8. ⛔ 드라이브 공유 설정 변경·파일 삭제·다른 폴더 이동 금지. 네이버 로그인·클립 게시 금지.
+## STEP 8. 올릴 한 쌍 두기 (PC 폴더 · 네이버 클립에는 올리지 않는다)
+1. 이름 `NAME = {작업 폴더 이름}`(예: `2026-11-29_kids_dino-toy` — 날짜 = 이 회차 실행일 KST, slug = 영문 소문자·하이픈). 같은 이름이 이미 있으면 덮어쓰거나 지우지 않고 `…_v2`(그다음 `_v3`)로 둔다.
+2. PC 작업 폴더 맨 위에 **최종 영상과 캡션을 같은 이름 한 쌍**으로 둔다: `reel-final.mp4` 를 `{NAME}.mp4` 로 복사 + `{NAME}.txt`. 18번(크롬 확장)이 이 한 쌍을 06:10 부터 올린다. 영상은 재압축하지 않는다.
+   - 캡션 txt 내용 = STEP 9 의 붙여넣기용 블록과 똑같이: `upload.json.title` → 빈 줄 → `upload.json.description` 전체(마지막 줄 = 광고·수수료 고지). `제목:`·상품명 안내·파일 설명 같은 다른 말은 넣지 않는다. UTF-8.
+   - 영상을 `_v2` 로 다시 만들면 캡션도 `_v2` 로 새로 둔다.
+3. 확인: mp4 가 `reel-final.mp4` 와 바이트 수가 같고, txt 가 비어 있지 않으며 마지막 줄이 고지 문구인지 본다. 어긋나면 1회 다시 → 그래도 안 되면 실패 알림.
+4. ledger `upload = {name, date, route:"pc"}`·`status = "uploaded"`(시험 7 미만이면 `"uploaded_low"`).
+5. **15번·16번 모두 확장이 올리므로 사용자가 폰에서 다시 올리지 않는다(두 번 올라가는 것 방지).** 확장이 멈춘 날에는 18번이 알리고, 확장 창에서 폴더 이름을 넣어 직접 실행한다(`Schd_ClipUpload.md`).
+6. ⛔ 구글 드라이브에 올리지 않는다. 네이버 로그인·클립 게시 금지.
 
 ## STEP 9. 알림 (PushNotification 1회 · 한글)
 - **15번 완료**:
-  `🎬 {N}. 네이버 클립 {날짜} {src} — {short} {길이}초 · 드라이브 업로드 완료 {파일 이름}`
+  `🎬 {N}. 네이버 클립 {날짜} {src} — {short} {길이}초 · PC 폴더에 저장 {파일 이름}`
   `📝 소재: {블로그 제목}(공개 {MM/DD HH:MM} · RSS)`
   `🐑 이야기: "{첫 화면 제목}" — {줄기 한 줄}`
   `🎵 {mood} · 🔊 음성: ElevenLabs Suzy · 크레딧 {쓴 양} · 남은 {n}` 또는 `🔊 음성: Edge({사유})`
   `🧪 시험: 누르기 {b}/10{ · 걸림돌}`
   `🖥 업로드: PC 크롬 확장이 08:00 공개로 예약 — 폰에서 다시 올리지 마세요`
-  `🔗 {드라이브 파일 주소}` + 붙여넣기용 블록
-- **16번 완료**: `🎬 16. 네이버 클립 {날짜} kids — {short} {길이}초 · 드라이브 업로드 완료 {파일 이름}` + `📝 소재: {블로그 제목}(공개 {MM/DD HH:MM} · RSS)` · `👶 대상: {아이 나이} · {상황}(근거 {리뷰 n건·카테고리})` · `🧑 이야기: 엄마({상황} 리뷰 {n}개) — 훅 "{첫 문장}"` · `🖼 이미지: 판매처 {n}장 · Flow 실사 {n}장{ · 바꾼 모델}` · `🔊 음성: Edge(16번 기본 · v2.15)` · `🧪 시험: 버튼 {b}/10{ · 걸림돌}` · `🖥 업로드: PC 크롬 확장이 08:00 공개로 예약 — 폰에서 다시 올리지 마세요` · `🔗 {드라이브 파일 주소}` + 붙여넣기용 블록.
+  + 붙여넣기용 블록
+- **16번 완료**: `🎬 16. 네이버 클립 {날짜} kids — {short} {길이}초 · PC 폴더에 저장 {파일 이름}` + `📝 소재: {블로그 제목}(공개 {MM/DD HH:MM} · RSS)` · `👶 대상: {아이 나이} · {상황}(근거 {리뷰 n건·카테고리})` · `🧑 이야기: 엄마({상황} 리뷰 {n}개) — 훅 "{첫 문장}"` · `🖼 이미지: 판매처 {n}장 · Flow 실사 {n}장{ · 바꾼 모델}` · `🔊 음성: Edge(16번 기본 · v2.15)` · `🧪 시험: 버튼 {b}/10{ · 걸림돌}` · `🖥 업로드: PC 크롬 확장이 08:00 공개로 예약 — 폰에서 다시 올리지 마세요` + 붙여넣기용 블록.
 - **붙여넣기용 블록**(15·16번 공통 · 완료 알림 맨 끝 + 실행 끝 채팅 답변 맨 끝 · 채팅에서는 코드 블록): 제목 문장 → 빈 줄 → `upload.json.description` 전체(소개 · 가격 줄 · 꿀팁 · 태그 · **마지막 줄 광고·수수료 고지**). 복사할 부분 안에 `제목:`·`스티커·정보태그 상품:` 같은 말을 넣지 않는다(게시물에 그대로 올라간다). 대본 문장은 쓰지 않는다.
-- 수동 업로드(STEP 8 ③-C): 완료 형식 그대로, 첫 줄만 `📤 {N}. 네이버 클립 {날짜} {src} — {short} {길이}초 · 드라이브 수동 업로드 필요 {파일 이름} ({크기}MB)` + `📁 PC: naver_clip\{작업 폴더}\{파일 이름}`.
 - 소재 없음·쉼: 알림 보내지 않는다(실행 기록만).
 - 실패: `⏸️ {N}. 네이버 클립 {날짜} {src} — {단계}에서 멈춤: {사유 한 줄}`.
 
@@ -412,7 +390,7 @@ sed -i "/^m=mus/i q_=np.ones(N)\nfor a,b in json.load(open('mute.json')): q_[int
 | (16번) Flow 로그인 필요·생성 실패·0크레딧 아님 | 1번만 시도(한도·크레딧 때문이면 맨 위 '16번만'의 무료 모델 전환 1번) → 판매처 사진 중 상황이 보이는 컷으로 대신, 알림에 한 줄 |
 | (16번) 판매처 상세 이미지를 브라우저로 못 가져옴(차단·로그인·실패) | 1번만 시도 → Flow → 문장을 있는 이미지에 맞게 바꾸기, `concepts.md`·알림에 한 줄 |
 | 9번·12번이 아직 쓰는 중 | 그 폴더 건너뜀 |
-| 그 밖(소재 없음·RSS·드라이브·캡션 txt) | 해당 STEP 에 적힌 대로(STEP 1·1-K · STEP 8 ③~⑤) |
+| 그 밖(소재 없음·RSS·캡션 txt) | 해당 STEP 에 적힌 대로(STEP 1·1-K · STEP 8) |
 
 ## ⚠️ 전제조건 (사용자 몫)
 
@@ -428,8 +406,8 @@ sed -i "/^m=mus/i q_=np.ones(N)\nfor a,b in json.load(open('mute.json')): q_[int
 | 상품 사진 사용(판매자 상세 사진) 가능 여부 — 쇼핑 커넥트 이용 조건 | ⬜ 확인 권장 |
 
 ## 원라이너
-**15번**: 어제 공개 글(안 되면 14일 안) → 상품 리뷰의 공통점·이야기 재료 묶기 → 다섯 칸 줄기(사건·믿음·뒤집힘·걸림돌·바뀐 사람)·두 줄 제목 → `narr.py` 6~8문장 → `story.js` 장면 4~6개·전환 10번 안팎(문장 시각에 사건) + 실물 사진 → `snap.jpg` 점검 → 음성 STEP V → `music.py` BGM → `rend.py final` → 저장(7 · 올리는 제목은 `KW,` 로 시작) → 드라이브 영상 + 캡션 txt(8) → 알림·붙여넣기 블록(9) → 실행 기록. 화면에 `광고` 글자 없음 · 설명 마지막 줄 고지와 앱 광고 표시는 필수.
-**16번**: RSS 로 어제 공개 글(클립 있으면 쉼)(1-K) → **대상 카드(글·리뷰·상품의 나이대와 상황)** → 1위 리뷰에서 가족 장면 하나와 실패 고르기 → 1인칭 10문장 안팎 → Flow 실사 4장 안팎(엄마 · 밝은 표정 · 같은 옷) + 판매처 실물 사진 → `scene_story_v1` 로 Edge 음성(0.3초 시작)·렌더 → 1초 간격 시트 검수 → 저장(7 · 올리는 제목은 `KW,` 로 시작) → 드라이브 영상 + 캡션 txt(8) → 알림(9) → 실행 기록.
+**15번**: 어제 공개 글(안 되면 14일 안) → 상품 리뷰의 공통점·이야기 재료 묶기 → 다섯 칸 줄기(사건·믿음·뒤집힘·걸림돌·바뀐 사람)·두 줄 제목 → `narr.py` 6~8문장 → `story.js` 장면 4~6개·전환 10번 안팎(문장 시각에 사건) + 실물 사진 → `snap.jpg` 점검 → 음성 STEP V → `music.py` BGM → `rend.py final` → 저장(7 · 올리는 제목은 `KW,` 로 시작) → PC 폴더에 영상 + 캡션 txt 한 쌍(8) → 알림·붙여넣기 블록(9) → 실행 기록. 화면에 `광고` 글자 없음 · 설명 마지막 줄 고지와 앱 광고 표시는 필수.
+**16번**: RSS 로 어제 공개 글(클립 있으면 쉼)(1-K) → **대상 카드(글·리뷰·상품의 나이대와 상황)** → 1위 리뷰에서 가족 장면 하나와 실패 고르기 → 1인칭 10문장 안팎 → Flow 실사 4장 안팎(엄마 · 밝은 표정 · 같은 옷) + 판매처 실물 사진 → `scene_story_v1` 로 Edge 음성(0.3초 시작)·렌더 → 1초 간격 시트 검수 → 저장(7 · 올리는 제목은 `KW,` 로 시작) → PC 폴더에 영상 + 캡션 txt 한 쌍(8) → 알림(9) → 실행 기록.
 
 ---
 
