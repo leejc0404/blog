@@ -1,4 +1,4 @@
-# KoreaPlug 자동 이미지 삽입 태스크 (v8.7)
+# KoreaPlug 자동 이미지 삽입 태스크 (v8.9)
 
 > 막혔을 때 쓰는 보조 절차·코드·예시 프롬프트는 **`Schd_KoreaPlug-Image_ref.md`** 에 있다. 매 실행마다 읽지 않는다. 본문에 `→ ref` 표시가 있는 곳만, 막혔을 때 `grep -n` 으로 그 절만 찾아 읽는다.
 
@@ -162,26 +162,40 @@ window._txt.length + ' ' + window._txt.slice(0, 950)
 - 슬롯마다 §0 순서(①→④)로 판정해 기록: `window._slotPlan = {hero:'B', 1:'O', 2:'A', 3:'C'}` · 훅 문장 · 피사체. 브랜드 글이면 `window._brandPost = '{브랜드명}'`.
 - 파일명: 공식 `koreaplug-official-{slug}-{n}.webp` · Flow `koreaplug-{slug}-{n}.webp` · 실사진 `koreaplug-photo-{slug}-{n}.webp` · 모션 `koreaplug-motion-{slug}-{n}.mp4` + `-{n}-poster.webp` (`n` = 1·2·3·hero).
 
-### 3-3. Flow(B) 프롬프트 — 사실감 규칙 (v8.0 통합판)
+### 3-3. Flow(B) 프롬프트 — 사실감 규칙 (v8.9)
 
-한 프롬프트 = 아래 7블록을 모두 담은 영어 단락. **길이 제한은 없다** — 장면, 인물의 위치·자세·옷, 손동작, 물건의 재질·형태, 빛의 방향, 배경까지의 거리감을 처음 보는 사람이 그대로 그릴 수 있을 만큼 상세하게 쓴다. 짧게 줄이려고 블록이나 디테일을 빼지 않는다. 예시 전문은 → ref §3-3 「프롬프트 예시 (v7.1)」(길이는 참고하지 않는다).
+목표는 "여행자가 스마트폰으로 찍은 진짜 같은 사진"이다. 한 프롬프트 = 아래 7블록을 모두 담은 영어 한 단락. **미사여구 없이 간결하게 쓰되, 실물 형태 묘사는 줄이지 않는다.** 장면·인물 묘사의 예는 → ref §3-3 「프롬프트 예시 (v7.1)」(장면 묘사만 참고한다. 그 안의 홍보 톤·마무리 문장은 쓰지 않는다).
 
-1. **장소·시각**: 실제 도시·장소 + 밝은 낮(`on a bright, sunny December afternoon`). 야간·흐림은 글 주제가 그 시간대일 때만, 4장 중 최대 1장.
-2. **사건 1개**: 훅 문장을 동작으로 — 건네는 순간, 카드를 대는 순간, 가리키며 웃는 순간. "…가 놓여 있다"로 끝나면 버린다. 긴장 동사(막 ~하는, 김이 오르는, 기울어진) 1개 이상.
-3. **사람**: 중간 거리 ¾ 측면, 웃거나 대화, `not looking at the camera`. 외국인 방문객 1명(`a foreign visitor`, 국적·인종 묘사 없음). 몸통이 보이는 인물에 `X only` 금지 → `face simply turned away` 형식(→ ref §3-3 ③).
-4. **한국 지표 2개 이상(물리 묘사)**: 버스전용차선(파란 도색)·초록 시내버스 / 층층 간판(평평한 색면) / 동 번호 큰 고층 아파트 / 스테인리스 수저·반찬 / 플라스틱 스툴 / 분홍 임산부석 / 단청·기와 / 은행잎. 실재 장소면 **혼동 후보를 정하고 그곳에만 있는 지리 요소**를 넣는다(설악=원경의 동해와 속초; → ref §3-2B ⑤). 국가·지명을 부정문에 쓰지 않는다.
-5. **초점 1곳 + 생활 흔적 1개**: `X is the sharpest thing in the frame, slightly off-centre` + 실제 현장에만 있는 자국 1개 — 유리의 손자국·김 서림, 구겨진 영수증, 가격 스티커, 테이프 붙은 안내문, 바닥의 물기, 약간 비뚤어진 크림 장식.
-6. **글자 처리 (한글 무관용)**: Flow는 한글을 거의 항상 엉터리로 그린다. 그래서 **글자가 생길 수 있는 표면을 프레임에서 없애고, 어디에 어떻게 숨는지 문장으로 정한다.** ① 간판·현수막·안내문: 카메라가 간판을 등지게 하거나(`shop fronts seen from the side so their signs face away from the camera`), 프레임 밖으로 내보낸다(`the shop signs are above and outside the frame`). 멀리 작게 두는 것은 쓰지 않는다 — 작아도 엉터리 자모가 보인다. ② 휴대폰·모니터 화면: 비스듬히 돌려 반사광으로 가린다(`phone screen angled toward the window, showing only glare`). ③ 컵·봉투·포장·옷: 무지(`plain unprinted paper cup`, `plain unbranded coat`). ④ 실제 한글이 보여야 의미가 있는 장면이면 Flow를 쓰지 않고 ①·② 이미지로 바꾼다(§0).
-7. **촬영·제외 문장 (그대로 붙인다)**:
-```
-Bright, airy and inviting mood, gentle natural daylight, fresh true-to-life colours, cheerful everyday atmosphere, casual snapshot taken by a visitor on a recent smartphone, eye-level handheld framing with a very slightly tilted horizon, most of the scene in focus, everyday clutter partly cut off at the edges of the frame, plain unbranded clothing, aprons and packaging with no lettering, no Korean or Latin lettering anywhere in the frame, no hangul characters, shop signs and banners turned away or outside the frame, background people naturally out of focus but not smudged or blurred out, every person a distinct individual, complete natural human anatomy with no missing or cropped body parts, no headless figures, no floating clothing, no readable paragraphs, no UI text, no logos, no watermark, no 3d render, no illustration, no cinematic colour grading, no HDR look, no studio lighting, no moody dark tones, no posed model looking at camera, no stock photo look
-```
-   - 금지어: `cinematic`·`hyperrealistic`·`8k`·`masterpiece`·`dramatic/studio lighting`·카메라·렌즈 브랜드·`the only bright accent`. 얕은 심도는 음식·손 접사에서만.
+**작성 전에 정할 것**: ⓐ 이 사진이 전해야 할 글의 메시지 한 문장(예: 산에 가기 전에 날씨를 먼저 확인한다) ⓑ 그 메시지를 글 없이도 알 수 있게 하는 동작과 시선.
 
-**전송 전 자가 점검 6문항** (하나라도 아니면 고쳐 쓴다)
-① 한 문장으로 "무슨 일이 벌어지는가"가 말해지는가 ② 한국 지표를 지우면 다른 나라 사진이 되지 않는가 ③ 다른 나라 여행 기사에 넣으면 어색한가(장소 오인) ④ 여행자가 폰으로 찍었다고 믿겠는가 ⑤ 저기 가서 저렇게 해 보고 싶어지는가 ⑥ 프레임 안에 글자가 생길 표면(간판·현수막·화면·포장·옷)이 정면으로 남아 있지 않은가.
+1. **장소·시각**: 실제 도시·장소와 밝은 낮. 야간·흐림은 글 주제가 그 시간대일 때만, 4장 중 최대 1장.
+2. **사건 1개**: 글의 메시지를 드러내는 사건 하나. **한 사람에게는 동작 하나만** 준다(예: 호스트는 산을 가리키고, 여행자는 올려다본다). 가리키는 손과 시선은 메시지의 대상을 향한다. 장비 착용·손질은 그것이 글의 주제일 때만 중심 동작으로 쓴다. "…가 놓여 있다"로 끝나면 버린다.
+3. **사람**: 중간 거리 ¾ 측면, 웃거나 대화, `not looking at the camera`. 외국인 방문객 1명(`a foreign visitor`, 국적·인종 묘사 없음). 몸통이 보이는 인물에 `X only` 금지 → `face simply turned away` 형식(→ ref §3-3 ③). 장면에 없는 배경 인물을 추가하지 않는다.
+4. **한국 지표 2개 이상(물리 묘사)**: 버스전용차선(파란 도색)·초록 시내버스 / 층층 간판(평평한 색면) / 동 번호 큰 고층 아파트 / 스테인리스 수저·반찬 / 플라스틱 스툴 / 분홍 임산부석 / 단청·기와 / 은행잎. "Korean"이라는 형용사로 대체하지 않는다. 실재 장소면 **혼동 후보를 정하고 그곳에만 있는 지리 요소**를 넣는다(설악=원경의 동해와 속초; → ref §3-2B ⑤). 국가·지명을 부정문에 쓰지 않는다.
+5. **소품 형태 + 초점 1곳 + 생활 흔적 1개**
+   - 장비·도구는 이름만 쓰지 말고 재질·구조·놓인 모양까지 쓴다. 예: `a pair of slip-on hiking microspikes lying flat, black rubber harness with small chains and short steel teeth underneath`
+   - 형태를 모르면 추측하지 않는다 — 웹에서 실물을 확인하고, 확인하지 못하면 그 소품을 빼거나 ② 실사진으로 바꾼다. 메시지에 필요 없는 소품은 넣지 않는다.
+   - `X is the sharpest thing in the frame, slightly off-centre`
+   - 흔적 예: 유리의 손자국·김 서림, 구겨진 영수증, 바닥의 물기.
+6. **글자 처리 (한글 무관용)**: Flow는 한글을 거의 항상 엉터리로 그린다. 글자가 생기기 쉬운 표면은 프레임 밖으로 크롭하거나 각도·몸·물건으로 자연스럽게 가린다(세트장처럼 전부 지우지 않는다). ① 간판·현수막·안내문: 등지게 하거나 측면으로, 또는 프레임 밖. 멀리 작게 두는 것은 금지. ② 휴대폰·모니터: 비스듬히 돌려 반사광만 보이게 하거나 화면이 아래로 향하게 둔다. ③ 컵·포장·옷: 상표가 드러나지 않는 구도를 우선하고, 필요하면 무지로 처리한다. ④ 실제 한글이 보여야 의미가 있는 장면이면 Flow를 쓰지 않고 ①·② 이미지로 바꾼다(§0).
+7. **마무리 질감 (복사해 붙이지 말고 장면에 맞게 2~3문장으로 조합)**
+   - 구도: `casual unposed smartphone snapshot, eye-level handheld framing with a very slightly tilted horizon, everyday clutter partly cut off at the edges`
+   - 빛·질감(1~2개 선택): `slight natural overexposure near bright windows` / `mixed indoor-outdoor white balance` / `realistic skin textures and clothing folds` / `gentle digital grain` / `slightly unpolished everyday colors`
+   - 텍스트 배제(1문장): `plain unbranded surfaces with no readable text or logos`
+   - 해부학·화풍 부정어(headless, floating clothing, 3d render, HDR 등)는 넣지 않고 §5-3에서 검수한다.
 
-alt 텍스트(영문 60~100자)도 함께 만든다. 대표이미지는 히어로(없으면 슬롯1).
+**히어로일 때**
+- 배치 기준(작성자 판단용): 얼굴·손·핵심 소품은 화면 높이의 위에서 15~60% 안. 위아래는 각각 약 12% 잘릴 수 있고, 아래쪽은 제목이 덮으며, 오른쪽 끝 약 11%는 §5-4에서 잘린다.
+- **위 숫자·퍼센트는 영어 프롬프트에 적지 않는다.** 위치·여백 언어로 풀어 쓴다. 예: `keeping faces, hands, and the main prop in the upper-middle area, with generous headroom above and empty background space along the right edge and lower third`
+- 산꼭대기처럼 꼭 보여야 하는 것은 그 위에도 여백을 두라고 쓴다.
+- 일상 소품이 가장자리에 걸리는 것은 괜찮지만, 핵심 소품은 오른쪽 끝과 아래쪽에 두지 않는다.
+
+**금지**: `cinematic`·`hyperrealistic`·`8k`·`masterpiece`·`dramatic/studio lighting`·카메라·렌즈 브랜드·`the only bright accent`·반복되는 홍보 톤(`bright airy cheerful` 등). 얕은 심도는 음식·손 접사에서만. 실제 캐릭터·로고 생성 금지. 빈 거리·빈 객실 같은 사람 없는 장면 금지.
+
+**전송 전 자가 점검 8문항** (하나라도 아니면 고쳐 쓴다)
+① 한 문장으로 "무슨 일이 벌어지는가"가 말해지는가 ② 글 제목 없이 봐도 메시지가 읽히는가 ③ 한 사람에게 동작이 하나뿐인가 ④ 한국 지표를 지우면 다른 나라 사진이 되고, 다른 나라 기사에 넣으면 어색한가 ⑤ 장비·도구의 형태를 구체적으로 썼는가 ⑥ 홍보 화보가 아니라 여행자가 폰으로 찍었다고 믿겠는가 ⑦ 글자가 생길 표면이 없으면서도 구도가 자연스러운가 ⑧ (히어로) 배치를 숫자 없이 위치·여백 표현으로 썼고, 얼굴·손·핵심 소품이 가리거나 잘리지 않는 위치인가
+
+alt 텍스트(영문 60~100자, 사진에 실제로 보이는 장면만)도 함께 만든다. 대표이미지는 히어로(없으면 슬롯1).
 
 ---
 
@@ -417,8 +431,10 @@ const a = Array.from(document.querySelectorAll('img')).filter(i => i.naturalWidt
 | 3 | **엉터리 한글·가짜 글자 (무관용)** — 크기·초점과 상관없이 한글 자모로 보이는 글자가 있으면 실제 말이 되는지 읽는다. 하나라도 말이 안 되면 탈락 | 간판·현수막·안내문·화면·포장·옷의 글자를 원본 크기로 읽는다 |
 | 4 | **뭉개진·지워진 얼굴** — 행인 얼굴이 흐림 처리된 것처럼 번짐 | 배경 인물 얼굴 |
 | 5 | **장소 오인** — 다른 나라 사진으로 보임 / Nowhere | "다른 나라 기사에 넣어도 어색하지 않은가" |
-| 6 | **실물 오류** — 한국 고유 형태(도어락·지하철·케이크·버스)가 서구형 | 본문 묘사와 대조 |
+| 6 | **실물 오류** — 한국 고유 형태(도어락·지하철·케이크·버스)가 서구형, 또는 장비·도구 형태가 실물과 다름 | 본문 묘사와 대조 |
 | 7 | **광고 화보 톤** — 완벽 대칭, 과포화, 매끈한 피부, 무결점 진열 | "폰으로 찍었다고 믿겠는가" |
+
+**2장 중 고르는 순서**: ① 결함에 걸리는 것을 먼저 뺀다 ② 메시지가 더 바로 읽히는 것 ③ 동작이 더 자연스러운 것 ④ (히어로) 제목에 덜 가리는 것. 장비·도구는 `zoom` 없이 §7.5 원본 파일에서 확대해 형태를 확인한다.
 
 - 두 장 다 탈락이면 결함을 **물리적으로 막는 문장**을 넣은 수정 프롬프트로 1회만 재생성. 그래도 안 되면 그 슬롯은 A·C로 바꾸거나 생략.
 - **한글 판독은 그리드 썸네일로 끝내지 않는다.** 업로드 후 §7.5에서 원본 파일 URL(`/wp-content/uploads/…webp`)을 임시 탭으로 열어 원본 크기 스크린샷으로 다시 읽는다. 그 밖의 세부도 Flow 탭이 아니라 **업로드 후 미리보기(§7.5)** 에서 크게 본다. 한 글자라도 엉터리이거나 미리보기에서 결함이 발견되면 그 1장만 교체하고 舊 미디어는 「삭제 대기」.
