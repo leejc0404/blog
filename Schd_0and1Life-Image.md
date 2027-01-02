@@ -1,4 +1,4 @@
-# 0and1Life 자동 이미지 삽입 태스크 (v8.6 — 실행 본문)
+# 0and1Life 자동 이미지 삽입 태스크 (v8.9 — 실행 본문)
 
 > 📔 **[예비아빠 일기]** 일기 글은 비공개(`private`)라 STEP 1의 draft·future 조회에 안 잡힌다. STEP 1 직후 `posts?status=private&categories=32&per_page=5&context=edit` 를 한 번 더 조회해 slug 가 `pregnancy-*-weeks-dad-diary` 이고 `[FEATURED_IMAGE_URL]` 이 남은 글을 대상에 넣는다. 이 글은 `blog\0and1Life-Diary.md` 3절(한국적 삽화 1장)을 §2·STEP 2 장수 규칙보다 우선해 적용하고 상태는 그대로 둔다. 대상이 일기뿐이어도 0건으로 끝내지 않는다.
 
@@ -159,12 +159,13 @@ txt.slice(0, 2000) + '\n=====\n' + marks.sort((a, b) => parseInt(a) - parseInt(b
 
 뒷부분이 필요하면 `txt.indexOf('섹션 제목')`부터 1,500자씩 더 읽는다. 전체를 반복해서 읽지 않는다.
 
-본문에서 아래 네 가지를 적는다(STEP 8에 그대로 쓴다).
+본문에서 아래 다섯 가지를 적는다(STEP 8에 그대로 쓴다).
 
 1. **실물 대상**: 글에 나오는 제품·앱·서비스·회사·장소·기관의 정확한 이름(예: `G마켓 꼭 멤버십 라이프+`, `디즈니+`)
 2. **훅 문장 2개**: 독자가 가장 놀랄 문장을 원문 그대로 적는다. 숫자가 충돌하거나 손해가 확정되는 문장이다.
 3. **계절·시간·장소**: 글 날짜의 계절(11~2월은 겨울 옷차림·난방), 등장 장소(거실·편의점·은행 창구·병원 접수대 등)
 4. **삽입 후보 위치**: 슬롯 1 = 훅 문장이 있는 섹션의 굵은 답 문단 뒤. 증빙 figure ±5%pt 안은 피한다.
+5. **핵심 독자**: 이 글을 검색해 읽을 당사자 한 사람(나이대·성별·처한 상황·글의 분위기) → §3-D ⓪
 
 그다음 §2 표 순서대로 슬롯 종류를 정한다.
 
@@ -243,9 +244,23 @@ window.opener.postMessage({dataUrl: url, filename: 'evidence-' + SLUG + '-' + N 
 
 ### 3-D. Flow 촬영컷 (`photo`) — 글 표현형 프롬프트
 
-> 사람·얼굴·화면·로고 참조를 그려도 된다(손만 나오는 컷·화면을 가린 컷으로 고정하지 않는다). 프롬프트는 **길고 자세하게**, 무엇보다 **그 글의 핵심 장면을 직접 보여 주게** 쓴다.
+> 사람·얼굴·화면·로고 참조를 그려도 된다(손만 나오는 컷·화면을 가린 컷으로 고정하지 않는다). 프롬프트는 **군더더기 없이**, 무엇보다 **그 글의 핵심 장면을 직접 보여 주게** 쓴다.
 >
-> 판정 질문 두 개: **"이 사진만 보고 이 글의 그 상황·그 대상이라고 바로 알겠는가?"**, **"실제로 찍은 사진처럼 보이는가?"**
+> 판정 질문 세 개: **"이 사진만 보고 이 글의 그 상황·그 대상이라고 바로 알겠는가?"**, **"이 글의 독자가 자기 이야기라고 느끼겠는가?"**, **"실제로 찍은 사진처럼 보이는가?"**
+
+**⓪ 핵심 독자 정하기 (장면보다 먼저)**
+
+글을 읽을 **당사자 한 사람**을 정하고, 사진 속 인물은 그 사람으로 그린다.
+
+| 항목 | 정하는 법 |
+|---|---|
+| 나이대 | 글이 적은 대상 → 없으면 그 상황을 가장 흔히 겪는 연령. 예: 알바 두 곳 = 20대 중반, 육아휴직 = 30대, 퇴직·연금 = 50~60대 |
+| 성별 | 글이 정해 주면 따른다. 아니면 글 ID가 홀수면 여성, 짝수면 남성 |
+| 상황 | 지금 어디서 무엇을 하다가 이 글을 찾았는가. 예: 두 번째 알바 가기 전 휴식 |
+| 분위기 | 이득·경고·정보 중 하나 → 표정을 맞춘다(빛과 색은 밝게). 신청하면 되는 길이 있는 글은 이득으로 본다 |
+
+- 대학생·직업 같은 신분은 글에 없으면 강조하지 않는다(과 점퍼·교재·학교 표시 금지). 나이대가 느껴지는 옷차림과 소품으로만 보여 준다.
+- **핵심 조건 단서 1개**: 글의 상황을 설명 없이 알게 하는 눈에 보이는 단서를 정한다. 예: 투잡 = 입고 있는 매장 조끼 + 가방에 든 다른 색 앞치마. 책상·서류·계산기만으로는 단서가 아니다. 히어로는 아래쪽을 제목이 덮으므로 단서를 **화면 위쪽~가운데**에 둔다.
 
 **① 글 → 장면 설계 (프롬프트를 쓰기 전에 한국어로 먼저 정한다)**
 
@@ -253,58 +268,63 @@ STEP 3에서 적은 실물 대상·훅 문장·계절·장소로 슬롯마다 �
 
 | 칸 | 정하는 것 | 예: #3185 강남언니 유출 글 |
 |---|---|---|
-| 누가 | 독자와 닮은 사람. 나이대·성별·옷차림·표정. **얼굴 허용** | 30대 초반 한국 여성, 회색 니트, 걱정스러운 표정 |
+| 누가 | ⓪에서 정한 핵심 독자. 나이대·성별·옷차림·표정. **얼굴 허용** | 30대 초반 한국 여성, 회색 니트, 걱정스러운 표정 |
 | 무엇을 | 글이 말하는 **바로 그 행동·순간** | 유출 안내를 보고 앱에서 내 정보 조회 결과를 확인 |
 | 어디서 | 글의 장소 + ③ 한국 실물 디테일 2~3개 | 겨울 오후 아파트 식탁, 전기밥솥·멀티탭 |
 | 대상 | 글의 브랜드·제품·서류·기관. 브랜드면 §3-F 공식 로고 참조 | 강남언니 앱 첫 화면(로고 참조) |
-| 분위기 | 글 톤(이득·경고·정보)에 맞는 빛·색 | 흐린 날 부드러운 빛, 차분하지만 긴장된 표정 |
+| 분위기 | 글 톤(이득·경고·정보)에 맞는 표정, 빛·색은 밝게 | 밝은 낮의 빛, 차분히 확인하는 표정 |
 | 구도 | 히어로 = 상황 전체(중경·사람+공간), 본문 = 섹션 핵심(근접·대상 또는 표정) | 본문: 어깨 너머로 폰 화면과 손 |
 
 - 사람 수·구도·카메라 거리·각도는 장면에 맞게 자유롭게 고른다. 손만 나오는 컷으로 고정하지 않는다.
-- 두 장(히어로·본문)은 **사람·구도·거리가 겹치지 않게** 한다.
+- 두 장(히어로·본문)은 **⓪의 같은 핵심 독자(나이대·성별)**로 그리되 **장소·구도·거리가 겹치지 않게** 한다.
 
-**② 프롬프트 작성 규칙 (영문 · 700~1,300자 · 아래 순서로 문단을 나눠 쓴다)**
+**② 프롬프트 작성 규칙 (영문 · 간결한 서술문)**
+
+- **길이는 정하지 않는다.** ① 6칸의 내용과 ④의 필요한 해법이 빠짐없이 들어가면 끝낸다. 분량을 채우려는 미사여구·소품·동작은 넣지 않는다.
+- 항목 이름표(`[Shot]` 등) 없이 **이어지는 영어 문장**으로 쓴다. 입력할 때는 **줄바꿈 없이 한 문단**으로 넣는다(Flow 입력창에서 Enter가 전송으로 처리될 수 있다).
+- 쓰는 순서: 촬영 방식 → 장소·시간 → 인물·행동 → 대상 → 상황 → 빛 → 글자 배제 1문장.
 
 ```
-[Shot] Photorealistic documentary-style photo, [shot size: wide / medium / close-up / over-the-shoulder], [camera height & angle], [lens feel: natural 35mm / 50mm look], [depth of field].
-[Place] [season] [time of day] in a real Korean [place]: [Korean details 2-3], [lived-in details 2].
-[People] [number] Korean [age] [gender], [clothing matching season], [facial expression that matches the article's mood], [pose/action caught mid-moment], natural skin texture, realistic hands.
-[Subject] [the article's object/brand/document, exactly what is visible; if a reference image is attached: "copied exactly from the reference image, sharp and legible"].
-[Story] One sentence saying what is happening and why it matters, in plain words (e.g. "She has just realized her clinic consultation notes may have been leaked and is checking the app").
-[Light & color] [light source and quality], true-to-life colors, normal exposure.
-[Exclusions] no gibberish or fake text, no extra logos other than the reference, no watermark, no celebrity look-alike, no surreal elements, no floating objects, no 3D render look, no heavy cinematic grading.
+Photorealistic documentary-style photo, [shot size], [camera height & angle], [natural 35mm or 50mm look], [depth of field]. In a real Korean [place] on a [season] [time of day], with [1-2 Korea-specific details] and [1-2 lived-in details], [an ordinary Korean person: age, gender, season-appropriate clothing, expression] is [the exact action], [the article's object or document, exactly what is visible], because [what is happening and why it matters]. [light source and quality], true-to-life colors. Plain unbranded surfaces with no extra text or logos.
 ```
 
-- 글자가 화면·종이에 보여야 하면 **참조 이미지가 있을 때만** "legible"을 쓴다. 참조가 없으면 그 글자 영역은 `out of focus` 또는 프레임 밖으로 둔다.
-- 손해·경고성 글: `overcast day`, `soft diffused light`, 표정은 `concerned / thoughtful`. 이득 글: `bright daylight`, `relieved / pleased`.
+- **제외어는 마지막 한 문장만** 쓴다: `Plain unbranded surfaces with no extra text or logos.` 참조 이미지가 있으면 `No extra text or logos other than those in the reference image.`로 바꾼다. 워터마크·3D 렌더 느낌·과한 색보정·실존 인물 닮음 등은 프롬프트에 적지 않고 ⑤에서 검수한다. (예외: §3-E의 캐릭터·로고·굿즈 배제 문구는 반드시 넣는다.)
+- 글자가 화면·종이에 보여야 하면 **참조 이미지가 있을 때만** "legible"을 쓴다. 참조가 없으면 글자 면이 보이지 않게 구도를 잡는다(뒤집어 둔 종이·멀리 둔 서류·프레임 밖). "흐리게"라는 말만으로는 글자 모양이 남을 수 있다.
+- 피부: 중경은 `natural skin texture, ordinary candid face`까지만 쓴다. `visible pores`는 얼굴·손이 크게 잡히는 근접 컷에서만 쓴다.
+- **톤은 기본이 밝음이다:** `warm bright daylight, light airy colors`. 표정은 글의 결말에 맞춘다. 길·혜택·방법을 알려 주는 글은 `relieved, happy smile`, 절차 안내 글은 `light satisfied smile`, 손해·경고 글만 `attentive, slightly concerned`로 하되 빛과 색은 밝게 둔다. 어두운 방·흐린 색감·처진 자세로 우울하게 만들지 않는다.
+- **시간·조명:** 기본은 낮의 자연광·밝은 실내광이다. 글의 핵심 맥락이 **퇴근 후·야간**(야간 전기요금, 저녁 TV·가전, 야근, 편의점 야간 이용 등)일 때만 거실등·스탠드·형광등 같은 현실적인 실내등 장면을 쓴다. 이때도 얼굴과 대상은 밝게 보이게 하고, 극적인 어둠·네온·역광 연출은 쓰지 않는다.
 - 실존 인물(연예인·정치인·광고 모델)을 닮게 하거나 이름을 넣지 않는다. 아동은 글이 아동을 다룰 때만 넣는다.
-- ⛔ 그대로 금지: 공중에 뜬 물체, 초현실 은유, 범용 은유(모래시계·저울·전구·돼지저금통·악수), 밤 장면·단일 조명.
+- ⛔ 장면으로 설계하지 않는다: 공중에 뜬 물체, 초현실 은유, 범용 은유(모래시계·저울·전구·돼지저금통·악수).
 - alt는 한국어 60자 안팎으로 **장면을 사실대로** 쓴다(예: "식탁에서 강남언니 앱 첫 화면을 확인하는 여성").
 
-**③ 한국 실물 디테일 사전 (장소별로 2~3개 골라 쓴다)**
+**③ 한국 실물 디테일 사전 (한국 특유 1~2개 + 생활 흔적 1~2개만 고른다)**
 
-| 장소 | 디테일 |
-|---|---|
-| 아파트 거실 | 벽걸이 TV와 셋톱박스, 원목 거실장, 패브릭 소파와 니트 담요, 베란다 확장 창, 에어컨 스탠드 |
-| 주방·식탁 | 인덕션, 전기밥솥, 락앤락 반찬통, 원목 식탁, 멀티탭 |
-| 편의점 | 계산대 카드 단말기, 비닐봉투 걸이, 핫바 온장고, 1+1 스티커는 흐리게 |
-| 은행·관공서 창구 | 번호표 발권기, 투명 아크릴 칸막이, 대기 의자 줄, 서류 받침대 |
-| 병원 접수 | 접수 창구 유리, 대기 번호 화면(흐리게), 소독제 펌프 |
-| 사무실 | 파티션 책상, 듀얼 모니터, 사원증 목걸이, 텀블러, 포스트잇 |
-| 카페·스터디카페 | 원목 테이블, 노트북, 아이스 아메리카노 플라스틱 컵, 콘센트 타워 |
-| 대중교통 | 지하철 손잡이, 버스 하차벨, 교통카드 단말기 |
+| 장소 | 한국 특유 디테일 (오인 방지) | 생활 흔적 |
+|---|---|---|
+| 아파트 거실 | 강마루·장판 바닥, 흰 몰딩과 벽지, 베란다 이중창 새시, 벽걸이 TV와 셋톱박스 | 니트 담요, 충전 케이블, 리모컨 |
+| 주방·식탁 | 전기밥솥, 김치냉장고, 인덕션, 2구 접지 콘센트 | 반찬통, 멀티탭, 무지 장바구니 |
+| 편의점 | 컵라면 온수기 옆 창가 취식대, 핫바 온장고, 카드 단말기 | 무지 비닐봉투, 구겨진 영수증 |
+| 은행·관공서 창구 | 번호표 발권기, 투명 아크릴 칸막이, 줄지은 대기 의자 | 서류 받침대, 비치 볼펜 |
+| 병원 접수 | 접수 창구 유리, 대기 번호 화면(흐리게) | 소독제 펌프, 벗어 든 겉옷 |
+| 사무실 | 파티션 책상, 사원증 목걸이 | 텀블러, 포스트잇, 손목 받침 |
+| 카페·스터디카페 | 1인 칸막이 좌석, 좌석마다 2구 콘센트 | 일회용 컵, 의자에 걸친 패딩 |
+| 대중교통 | 지하철 스크린도어, 버스 하차벨, 교통카드 단말기 | 에코백, 이어폰 |
+| 아파트 현관·복도 | 엘리베이터 옆 층별 안내판(글자는 흐리게), 디지털 도어록 | 택배 상자(무지), 장바구니 |
+
+- 상표가 보이는 물건은 이름을 적지 않고 `plain unbranded`로 쓴다.
+- 표에서 골라 넣되 장면에 필요 없는 소품은 빼서 화면을 비워 둔다.
 
 **④ AI 티 점검표 (프롬프트를 다 쓴 뒤 한 번 대조한다)**
 
 | AI 티 | 해법 |
 |---|---|
-| 화면·종이·간판의 의미 없는 글자 | 참조 이미지로 정확히 그리거나, 초점 밖·프레임 밖으로 뺀다 |
-| 너무 정돈된 공간 | 생활 흔적 2개를 명시(충전 케이블·영수증·텀블러·의자에 건 겉옷) |
+| 화면·종이·간판의 의미 없는 글자 | 참조 이미지로 정확히 그리거나, 글자 면을 뒤집거나 멀리·프레임 밖으로 뺀다 |
+| 너무 정돈된 공간 | 생활 흔적 1~2개를 명시(충전 케이블·영수증·텀블러·의자에 건 겉옷) |
 | 계절·시간이 글과 다름 | 글 날짜의 계절 옷차림·소품(11~2월 니트·패딩·가습기·귤 / 6~8월 반팔·선풍기) |
 | 모델 같은 얼굴·포즈 | `ordinary person, candid moment, not looking at the camera`, 표정을 글 상황에 맞게 구체적으로 |
-| 플라스틱 피부·완벽한 손 | `natural skin texture, visible pores, realistic hands, short unpolished nails` |
+| 플라스틱 피부·완벽한 손 | 공통 `natural skin texture, realistic hands` · 근접 컷만 `visible pores, short unpolished nails` 추가 |
 
-**④ 원본 확대 검수 (채택 전 필수)** — 그리드 썸네일만 보면 손가락·화면 글자 이상을 놓친다. `zoom` 도구는 Flow 탭을 망가뜨리므로 쓰지 않는다. 대신 원본 픽셀을 캔버스로 확대해 덮어 보고 스크린샷 1장을 찍는다.
+**⑤ 원본 확대 검수 (채택 전 필수)** — 그리드 썸네일만 보면 손가락·화면 글자 이상을 놓친다. `zoom` 도구는 Flow 탭을 망가뜨리므로 쓰지 않는다. 대신 원본 픽셀을 캔버스로 확대해 덮어 보고 스크린샷 1장을 찍는다.
 
 ```javascript
 // 그리드 탭에서 실행 — IDX: 후보 인덱스 2개, BOX: 확인할 영역 비율 [x, y, w, h] (손·화면 부분)
@@ -323,7 +343,7 @@ document.body.appendChild(ov); 'overlay on'
 // 스크린샷 1장으로 판정한 뒤: document.getElementById('ol-inspect').remove()
 ```
 
-검수 항목: 손가락 개수·관절, 얼굴·눈·치아·귀의 왜곡과 실존 인물 닮음, 화면·간판의 가짜 글자(참조 글자는 철자 일치), 물건 모양 왜곡, 한국 기물인지 여부, **글의 그 장면으로 읽히는지**. 둘 다 탈락이면 **'더 극적으로'가 아니라 '더 구체적으로(누가·무엇을·대상)'** 고쳐 1회만 다시 만든다. 그래도 안 되면 그 슬롯은 비운다.
+검수 항목: 손가락 개수·관절, 얼굴·눈·치아·귀의 왜곡과 실존 인물 닮음, 화면·간판의 가짜 글자(참조 글자는 철자 일치), 참조 외 로고·상표, 워터마크, 3D 렌더 느낌, 과한 영화식 색보정, 뜬 물체, 어둡게 뭉개진 얼굴·대상, 물건 모양 왜곡, 한국 기물인지 여부, **글의 그 장면으로 읽히는지**, ⓪의 나이대·상황으로 보이고 핵심 조건 단서가 보이는지. 둘 다 탈락이면 **'더 극적으로'가 아니라 '더 구체적으로(누가·무엇을·대상)'** 고쳐 1회만 다시 만든다. 그래도 안 되면 그 슬롯은 비운다.
 
 ### 3-E. 캐릭터·브랜드 팝업 글 (`ad`·`official`·`embed`)
 
@@ -340,7 +360,7 @@ document.body.appendChild(ov); 'overlay on'
 
 **지키는 것**
 - Flow(이미지·동영상)로 캐릭터·로고·굿즈를 **생성하지 않는다.** 공식 이미지를 Flow 참조로 올려 캐릭터·로고를 다시 만드는 것도 하지 않는다. 캐릭터·로고가 필요한 자리는 ⓐ~ⓓ 공식 실사를 출처와 함께 그대로 쓴다.
-- Flow 참조 이미지는 **공간·조명·색감·현장 분위기용으로만** 쓴다. 공식 현장 사진을 참조로 올릴 수 있지만, 프롬프트에 `no characters, no mascots, no logos, no branded merchandise`를 넣는다. 결과물에 캐릭터·로고·굿즈 형태가 보이면 채택하지 않는다(3-D ④ 원본 확대 검수에서 확인).
+- Flow 참조 이미지는 **공간·조명·색감·현장 분위기용으로만** 쓴다. 공식 현장 사진을 참조로 올릴 수 있지만, 프롬프트에 `no characters, no mascots, no logos, no branded merchandise`를 넣는다. 결과물에 캐릭터·로고·굿즈 형태가 보이면 채택하지 않는다(3-D ⑤ 원본 확대 검수에서 확인).
 - 개인 블로그·카페·개인 SNS 사진은 쓰지 않는다(작성자 허락 없음). 현장 실사가 필요하면 ⓒ 공식 계정 임베드를 쓴다.
 - 공식 이미지 안의 로고·캐릭터는 그대로 둔다. 크롭으로 자르거나 지우거나 고치지 않는다.
 - 캡션에 출처를 반드시 적는다.
@@ -363,9 +383,9 @@ document.body.appendChild(ov); 'overlay on'
 
 1. **참조 이미지 확보**: §3-A로 올린 공식 로고 이미지(`evidence-{slug}-hero.webp` 등)를 쓴다. Flow 탭에서 `window.open(WP media-new)` → 그 탭에서 미디어 `source_url`을 같은 출처로 그려 `window.opener.postMessage({refLogo: dataURL(png)}, 'https://flow.google.com')`.
 2. **Flow 업로드**: `프롬프트 상자에 소재 추가` → 팝업의 `미디어 업로드` 버튼을 누르기 직전에 `HTMLInputElement.prototype.click`을 가로채 `DataTransfer`로 파일을 넣는다(OS 파일 창이 뜨지 않는다). 업로드 후 팝업 목록에서 그 항목을 **클릭하면 바로 프롬프트에 붙는다**(입력바 안 1100x696 썸네일로 확인).
-3. **프롬프트**(§3-D ② 문단 순서대로 쓰고 `[Subject]` 문단에 아래 화면 문장을 넣는다):
-   `The phone screen clearly shows the app launch screen from the reference image: [배경색] background with the exact logo mark and the Korean wordmark [브랜드명] centered, copied exactly from the reference, sharp and legible, with a thin status bar on top.` 금지 목록은 `no other text, no extra logos, no fake user interface elements`로 바꾼다.
-4. **검수**: 3-D ④ 원본 확대로 **로고 모양·워드마크 철자**를 본다. 한 글자라도 틀리면 채택하지 않는다(1회 재생성, 그래도 틀리면 §3-D 일반 촬영컷).
+3. **프롬프트**(§3-D ② 순서대로 쓰고 대상을 쓰는 자리에 아래 화면 문장을 넣는다):
+   `The phone screen clearly shows the app launch screen from the reference image: [배경색] background with the exact logo mark and the Korean wordmark [브랜드명] centered, copied exactly from the reference, sharp and legible, with a thin status bar on top.` 마지막 배제 문장은 `No other text, extra logos or fake user interface elements.`로 바꾼다.
+4. **검수**: 3-D ⑤ 원본 확대로 **로고 모양·워드마크 철자**를 본다. 한 글자라도 틀리면 채택하지 않는다(1회 재생성, 그래도 틀리면 §3-D 일반 촬영컷).
 5. 앱 첫 화면(스플래시)·로고까지만 그린다. 가짜 앱 내부 화면(목록·버튼·개인정보)은 만들지 않는다.
 6. 파일명은 **삭제한 미디어와 같은 이름을 다시 쓰지 않는다** — 같은 URL이면 브라우저·CDN 캐시에 옛 사진이 남는다. 교체 업로드는 `-{MMDD}` 꼬리를 붙인다(예: `0and1life-{slug}-1-1213.webp`).
 
@@ -422,7 +442,7 @@ res + ' len:' + document.querySelector('.ProseMirror').textContent.trim().length
 
 **5-3. 완료 대기**: 30초 폴링(6×5초)을 쓴다. CDP 상한이 45초라 그 이상 기다리지 않는다. 미완료면 같은 호출을 반복한다. 두 번 연속 값이 같거나 타임아웃이 나면 스크린샷 1장으로 확인한다.
 
-**5-4. 채택**: ⓐ `outline` 마킹(0 빨강·1 연두·2 하늘·3 자홍)과 그리드 스크린샷 1장으로 인덱스를 확인한다. 최신 결과가 인덱스 0이다. ⓑ 후보 쌍마다 3-D ④ 원본 확대 검수를 한다. ⓒ 채택한다. ⛔ `computer:zoom` 금지.
+**5-4. 채택**: ⓐ `outline` 마킹(0 빨강·1 연두·2 하늘·3 자홍)과 그리드 스크린샷 1장으로 인덱스를 확인한다. 최신 결과가 인덱스 0이다. ⓑ 후보 쌍마다 3-D ⑤ 원본 확대 검수를 한다. ⓒ 채택한다. ⛔ `computer:zoom` 금지.
 
 **5-5. 캡처 — 그리드 탭에서 바로**
 
